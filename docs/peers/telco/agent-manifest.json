@@ -62,7 +62,8 @@
     "agentTools": [
       "get_bereavement_rules",
       "get_org_state"
-    ]
+    ],
+    "bridge": "./bridge/action-bridge.html"
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",

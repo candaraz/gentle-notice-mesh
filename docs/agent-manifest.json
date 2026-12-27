@@ -26,9 +26,9 @@
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
-    "https://cdn.jsdelivr.net",
-    "https://cdn.statically.io",
-    "https://raw.githubusercontent.com"
+    "https://raw.githack.com",
+    "https://rawcdn.githack.com",
+    "https://esm.sh"
   ],
   "peer_policy": {
     "mode": "closed",

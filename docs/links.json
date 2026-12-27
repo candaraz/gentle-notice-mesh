@@ -2,9 +2,9 @@
   "version": 1,
   "networks": {
     "gentle_notice_mesh": {
-      "bank_desk": "https://cdn.jsdelivr.net/gh/candaraz/gentle-notice-mesh@main/docs/peers/bank/bank_desk",
-      "telco_desk": "https://cdn.statically.io/gh/candaraz/gentle-notice-mesh@main/docs/peers/telco/telco_desk",
-      "utility_desk": "https://raw.githubusercontent.com/candaraz/gentle-notice-mesh/main/docs/peers/utility/utility_desk"
+      "bank_desk": "https://raw.githack.com/candaraz/gentle-notice-mesh/main/docs/peers/bank/bank_desk",
+      "telco_desk": "https://rawcdn.githack.com/candaraz/gentle-notice-mesh/main/docs/peers/telco/telco_desk",
+      "utility_desk": "https://esm.sh/gh/candaraz/gentle-notice-mesh@main/docs/peers/utility/utility_desk"
     }
   }
 }

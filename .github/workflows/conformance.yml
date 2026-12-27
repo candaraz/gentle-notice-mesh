@@ -1,0 +1,65 @@
+name: Official conformance checker (scripted-only, no API key)
+
+# Runs the official Cognizant conformance checker, pinned to the audited
+# commit a5efcf59148eebb7f37a97874532f9f6d03637df, in an isolated
+# GitHub Actions VM with Chrome and network access.
+# Scripted model only: no API key, no real-model request, no secrets, $0.
+# Minimal permissions: read-only contents; this job never checks out or
+# writes to any repository and has no access to other projects.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "docs/**"
+      - ".github/workflows/conformance.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: conformance
+  cancel-in-progress: true
+
+jobs:
+  checker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Clone official checker at audited commit
+        run: |
+          git clone --filter=blob:none https://github.com/cognizant-ai-labs/agentic-web.git official
+          cd official
+          git checkout a5efcf59148eebb7f37a97874532f9f6d03637df
+          test "$(git rev-parse HEAD)" = "a5efcf59148eebb7f37a97874532f9f6d03637df"
+      - name: Locate Chrome
+        id: chrome
+        run: |
+          CHROME="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME"
+          echo "chrome=$CHROME" >> "$GITHUB_OUTPUT"
+          "$CHROME" --version
+          node --version
+      - name: Files-only check against public deployment
+        run: |
+          mkdir -p "$RUNNER_TEMP/home"
+          cd official
+          env -i PATH="$PATH" HOME="$RUNNER_TEMP/home" TMPDIR="$RUNNER_TEMP" \
+            node conformance/check_site.mjs https://candaraz.github.io/gentle-notice-mesh/ \
+            --files-only 2>&1 | tee ../checker-files-only-public.txt
+        continue-on-error: true
+      - name: Scripted-only check (no API key, real-model skipped)
+        run: |
+          mkdir -p "$RUNNER_TEMP/home"
+          cd official
+          env -i PATH="$PATH" HOME="$RUNNER_TEMP/home" TMPDIR="$RUNNER_TEMP" \
+            CHROME="${{ steps.chrome.outputs.chrome }}" \
+            node conformance/check_site.mjs https://candaraz.github.io/gentle-notice-mesh/ \
+            --scripted-only 2>&1 | tee ../checker-scripted-only-public.txt
+        continue-on-error: true
+      - name: Print checker output
+        if: always()
+        run: |
+          echo "===== files-only ====="
+          cat checker-files-only-public.txt || true
+          echo "===== scripted-only ====="
+          cat checker-scripted-only-public.txt || true

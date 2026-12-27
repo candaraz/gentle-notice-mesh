@@ -1,0 +1,120 @@
+[proof] LOCAL_DESKS: desks on http://127.0.0.1:8101/8102/8103 (separate origins)
+=== Agent-to-agent proof (decline) — scripted LOCAL model, real runtime, real cross-origin desks ===
+coordinator: http://127.0.0.1:8080/ (local copy of the deployed site; desks remote)
+[net] 200 http://127.0.0.1:8080/
+[net] 200 http://127.0.0.1:8080/styles.css
+[net] 200 http://127.0.0.1:8080/app.js
+[net] 200 http://127.0.0.1:8080/site.js
+[net] 200 http://127.0.0.1:8080/lib/gentle-notice-core.js
+[net] 200 http://127.0.0.1:8080/state.js
+[net] 200 http://127.0.0.1:8080/links.json
+[net] 200 http://127.0.0.1:8080/favicon.svg
+[net] 200 http://127.0.0.1:8080/runtime/index.js
+[net] 200 http://127.0.0.1:8080/runtime/trace.js
+[net] 200 http://127.0.0.1:8080/runtime/kernel.js
+[net] 200 http://127.0.0.1:8080/runtime/actions.js
+[net] 200 http://127.0.0.1:8080/runtime/engine.js
+[net] 200 http://127.0.0.1:8080/runtime/ui.js
+[net] 200 http://127.0.0.1:8080/runtime/hocon.js
+[net] 200 http://127.0.0.1:8080/runtime/model.js
+[net] 200 http://127.0.0.1:8080/runtime/generated/graph.gen.mjs
+[net] 200 http://127.0.0.1:8080/runtime/openrouter-connect.js
+[net] 200 http://127.0.0.1:8080/runtime/byok.js
+[net] 200 http://127.0.0.1:8080/runtime/otari-connect.js
+[net] 200 http://127.0.0.1:8080/runtime/generated/validation.gen.mjs
+[net] 200 http://127.0.0.1:8080/runtime/remote.js
+[net] 200 http://127.0.0.1:8080/runtime/llm.js
+[net] 200 http://127.0.0.1:8080/runtime/runner.js
+[net] 200 http://127.0.0.1:8080/runtime/sandbox.js
+[net] 200 http://127.0.0.1:8080/runtime/cruse.js
+[net] 200 http://127.0.0.1:8080/runtime/mcp.js
+[net] 200 http://127.0.0.1:8080/runtime/execution-stream.js
+[net] 200 http://127.0.0.1:8080/runtime/turn-control.js
+[net] 200 http://127.0.0.1:8080/runtime/action-transport.js
+[net] 200 http://127.0.0.1:8080/runtime/web-crypto.js
+[net] 200 http://127.0.0.1:8080/runtime/cruse-render.js
+[net] 200 http://127.0.0.1:8080/runtime/turn-status.js
+[net] 200 http://127.0.0.1:8080/runtime/provider-error.js
+[net] 200 http://127.0.0.1:8080/runtime/provider-http-error.js
+[net] 200 http://127.0.0.1:8080/runtime/enter-key.js
+[net] 200 http://127.0.0.1:8080/runtime/trusted-types.js
+[net] 200 http://127.0.0.1:8080/runtime/in-use-line.js
+[net] 200 http://127.0.0.1:8080/runtime/form-actions.js
+[net] 200 http://127.0.0.1:8080/runtime/discovered-actions.js
+[net] 200 http://127.0.0.1:8080/agent-manifest.json
+[net] 200 http://127.0.0.1:8080/gentle_notice_mesh.network.json
+[net] 200 http://127.0.0.1:8080/links.json
+[net] 200 http://127.0.0.1:8080/site-actions.js
+[ui] runtime loaded; filling BYOK panel with scripted local router
+[net] 204 http://127.0.0.1:8792/v1/models
+[net] 200 http://127.0.0.1:8792/v1/models
+[net] 200 http://127.0.0.1:8080/
+[net] 200 http://127.0.0.1:8080/styles.css
+[net] 200 http://127.0.0.1:8080/site.js
+[net] 200 http://127.0.0.1:8080/app.js
+[net] 200 http://127.0.0.1:8080/lib/gentle-notice-core.js
+[net] 200 http://127.0.0.1:8080/state.js
+[net] 200 http://127.0.0.1:8080/links.json
+[net] 200 http://127.0.0.1:8080/runtime/index.js
+[net] 200 http://127.0.0.1:8080/runtime/trace.js
+[net] 200 http://127.0.0.1:8080/runtime/engine.js
+[net] 200 http://127.0.0.1:8080/runtime/kernel.js
+[net] 200 http://127.0.0.1:8080/runtime/hocon.js
+[net] 200 http://127.0.0.1:8080/runtime/byok.js
+[net] 200 http://127.0.0.1:8080/runtime/openrouter-connect.js
+[net] 200 http://127.0.0.1:8080/runtime/otari-connect.js
+[net] 200 http://127.0.0.1:8080/runtime/actions.js
+[net] 200 http://127.0.0.1:8080/runtime/ui.js
+[net] 200 http://127.0.0.1:8080/runtime/llm.js
+[scripted-model #1] agent=other tools=[] toolResults=0
+[net] 200 http://127.0.0.1:8080/runtime/sandbox.js
+[net] 200 http://127.0.0.1:8080/runtime/remote.js
+[net] 200 http://127.0.0.1:8080/runtime/runner.js
+[net] 200 http://127.0.0.1:8080/runtime/model.js
+[net] 200 http://127.0.0.1:8080/runtime/mcp.js
+[net] 200 http://127.0.0.1:8080/runtime/cruse.js
+[net] 200 http://127.0.0.1:8080/runtime/execution-stream.js
+[net] 200 http://127.0.0.1:8080/runtime/turn-control.js
+[net] 200 http://127.0.0.1:8080/runtime/action-transport.js
+[net] 200 http://127.0.0.1:8080/runtime/web-crypto.js
+[net] 200 http://127.0.0.1:8080/runtime/generated/graph.gen.mjs
+[net] 200 http://127.0.0.1:8080/runtime/generated/validation.gen.mjs
+[net] 200 http://127.0.0.1:8080/runtime/turn-status.js
+[net] 200 http://127.0.0.1:8080/runtime/enter-key.js
+[net] 200 http://127.0.0.1:8080/runtime/in-use-line.js
+[net] 200 http://127.0.0.1:8080/runtime/cruse-render.js
+[net] 200 http://127.0.0.1:8080/runtime/trusted-types.js
+[net] 200 http://127.0.0.1:8080/runtime/provider-error.js
+[net] 200 http://127.0.0.1:8080/favicon.svg
+[net] 200 http://127.0.0.1:8080/runtime/provider-http-error.js
+[net] 200 http://127.0.0.1:8080/runtime/form-actions.js
+[net] 200 http://127.0.0.1:8080/runtime/discovered-actions.js
+[net] 200 http://127.0.0.1:8080/agent-manifest.json
+[net] 200 http://127.0.0.1:8792/agent-manifest.json
+[net] 200 http://127.0.0.1:8080/gentle_notice_mesh.network.json
+[net] 200 http://127.0.0.1:8080/links.json
+[net] 200 http://127.0.0.1:8080/site-actions.js
+[ui] sending category-only request to front guide
+[net] 204 http://127.0.0.1:8792/v1/models
+[net] 200 http://127.0.0.1:8792/v1/models
+[scripted-model #2] agent=gentle_notice_guide (FRONT) tools=[situation_analyst, organisation_scout, packet_guardian, website_build_checklist, website_fetch_checklist, website_prepare_packet, website_get_state, peers_bank_bank_desk, peers_telco_telco_desk, peers_utility_utility_desk] toolResults=0
+[scripted-model] front guide delegates to partner tool: peers_bank_bank_desk
+[net] 204 http://127.0.0.1:8792/v1/chat/completions
+[net] 200 http://127.0.0.1:8792/v1/chat/completions
+[ui] consent card shown: 🔗 Contact Demo Bank bereavement desk on your behalf? | 127.0.0.1:8101 · est. ~242 tokens | “Category-only situation: relationship spouse, categories bank, country Indonesia, death certificate available, no will. Please return your b” | Allow | Always allow | Decline
+[proof] peer-origin requests BEFORE consent decision: 0
+[scripted-model #3] agent=gentle_notice_guide (FRONT) tools=[situation_analyst, organisation_scout, packet_guardian, website_build_checklist, website_fetch_checklist, website_prepare_packet, website_get_state, peers_bank_bank_desk, peers_telco_telco_desk, peers_utility_utility_desk] toolResults=1
+[scripted-model] front guide received partner result (90 chars), answering
+[ui] clicked Decline
+[net] 200 http://127.0.0.1:8792/v1/chat/completions
+[proof] peer-origin requests total: 0
+[ui] chat transcript (tail):
+I can help you notify organisations after a death, without retelling your story to each one. Tell me the situation in categories only — your relationship, which kinds of accounts they had, and whether you have the death certificate or a will. Never share names or document or account numbers here. I ask each organisation's own desk only after you approve a consent card, and deterministic code builds the checklist. The demo organisations are fictional; this is preparation help, not legal advice.
+I am the spouse. My partner had a bank account in Indonesia. We have the death certificate and no will. Please ask the Demo Bank desk what it needs.
+🔗 Contact Demo Bank bereavement desk on your behalf?
+127.0.0.1:8101 · est. ~242 tokens
+“Category-only situation: relationship spouse, categories bank, country Indonesia, death certificate available, no will. Please return your b”
+✕ Declined
+
+Here is what the Demo Bank desk returned for your category-only situation. The user declined to contact 127.0.0.1:8101. Proceed without it and note that to the user.
+AGENT-TO-AGENT DECLINE PROOF: PASS (peer never contacted)

@@ -29,7 +29,7 @@ class DeskActions {
         "documents, ordered steps, deadlines and the official channel. " +
         "Never send names or document/account numbers.",
       effect: "read",
-      availability: "shared",
+      availability: "bridge",
       callerOrigins: CALLERS,
       inputSchema: {
         type: "object",
@@ -52,7 +52,7 @@ class DeskActions {
       description: "Read this organisation's name, category, official " +
         "channel and demo status.",
       effect: "read",
-      availability: "shared",
+      availability: "bridge",
       callerOrigins: CALLERS,
       inputSchema: { type: "object", properties: {}, additionalProperties: false },
       execute: DeskActions.getOrgState,

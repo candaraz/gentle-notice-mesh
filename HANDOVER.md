@@ -105,3 +105,61 @@ node tools/org-kit.mjs examples/org.example.json /tmp/insurance-desk --core docs
 - Next: page-check from a reachable network / Han connecting a free host
   for desks; screenshots; video storyboard; Devpost draft polish.
   No final submission without Han.
+
+## Sprint 27 Dec 2026 (hosting + agent-to-agent + checker)
+
+- Desk origins now bank=raw.githack.com, telco=rawcdn.githack.com,
+  utility=esm.sh, pinned to commit 7a1870e (short pin: long pins made
+  partner tool names collide after runtime truncation). All serve
+  HTML/JS/JSON with correct content types + ACAO:* by curl, and desk
+  manifests again declare `actions.bridge`.
+- BUT in a real browser the bridge still cannot run from those origins:
+  both githack hosts serve an interstitial warning page for HTML
+  navigation/iframe (ads + "One more step"), and esm.sh sends
+  `Content-Security-Policy: sandbox`, which blocks bridge scripts.
+  jsDelivr/Statically/raw.githubusercontent serve HTML as text/plain;
+  gitcdn.link serves everything as text/html with no CORS. No-account
+  HTML hosting for the bridge is therefore exhausted as far as tested.
+- Two real bugs found and fixed by the agent-to-agent proof:
+  desk action `availability: "shared"` is invalid (runtime requires
+  "bridge") — the bridge died with "Invalid action policy" everywhere,
+  including org-kit output; and the coordinator CSP blocked loopback
+  BYOK routers (local models) — connect-src now allows 127.0.0.1/localhost.
+- Agent-to-agent proof (`tools/agent-to-agent-proof.mjs`, scripted LOCAL
+  model labelled as such, real runtime): with desks on three separate
+  loopback origins (LOCAL_DESKS=1) the full flow passes — consent card,
+  0 peer requests before decision, peer manifest/network/links fetched
+  cross-origin after Allow, peer agent runs in caller browser, calls
+  grounded `website_get_bereavement_rules` through the bridge iframe,
+  deterministic checklist returns to the guide; Decline = 0 peer
+  requests. Evidence: docs/evidence/agent-to-agent-{allow,decline}.log,
+  agent-to-agent-allow.png. Production-origin bridge remains blocked
+  by the hosting issue above.
+- Checker: local bubblewrap isolation cannot run Chrome on this VM
+  (AppArmor userns restriction, NoNewPrivs+seccomp, no systemd bus,
+  egress proxy credentials must not enter the sandbox). Added
+  .github/workflows/conformance.yml: official checker pinned to audited
+  commit a5efcf5 in an isolated GitHub Actions VM, files-only then
+  scripted-only against the public deployment, no API key, output as
+  artifact. Real-model check still requires Han's separate approval.
+
+## Manual step for Han (Android, ~5 minutes): real desk hosting
+
+Goal: three desk origins that serve HTML properly. Easiest: Cloudflare
+Pages (free, connect GitHub). Repeat per desk (bank/telco/utility) or
+once and tell Muse the project name pattern:
+1. Open dash.cloudflare.com in the phone browser, sign in / create free
+   account (never share password or codes in chat).
+2. Workers & Pages -> Create -> Pages -> Connect to Git -> GitHub ->
+   authorize -> pick candaraz/gentle-notice-mesh.
+3. Project name: gentle-notice-bank (then -telco, -utility).
+   Production branch: main. Build command: (empty).
+   Build output directory: docs/peers/bank (then telco / utility).
+4. Save and Deploy. Note the *.pages.dev URL for each desk and send
+   the three URLs to Muse; links/allowed_peers/CSP updates, bridge
+   verification and checker re-run are then automatic.
+Note: desk site-actions import ../../lib/gentle-notice-core.js, which is
+outside docs/peers/<desk>; if Pages output is only that folder the import
+breaks. Safer output directory: docs (whole site) with project names
+above; desk URL then is https://<project>.pages.dev/peers/bank/bank_desk.
+Muse will verify whichever layout is deployed.

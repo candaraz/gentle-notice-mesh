@@ -226,7 +226,7 @@ class DeskActions {
     actions.register({
       name: "get_bereavement_rules",
       description: "Build this organisation's deterministic bereavement checklist for a category-only situation. Never send names or document/account numbers.",
-      effect: "read", availability: "shared", callerOrigins: CALLERS,
+      effect: "read", availability: "bridge", callerOrigins: CALLERS,
       inputSchema: { type: "object", additionalProperties: false, properties: {
         relationship: { type: "string" },
         categories: { type: "array", items: { type: "string" } },
@@ -241,7 +241,7 @@ class DeskActions {
     actions.register({
       name: "get_org_state",
       description: "Read this organisation's name, category, official channel and demo status.",
-      effect: "read", availability: "shared", callerOrigins: CALLERS,
+      effect: "read", availability: "bridge", callerOrigins: CALLERS,
       inputSchema: { type: "object", properties: {}, additionalProperties: false },
       execute: DeskActions.getOrgState,
     });

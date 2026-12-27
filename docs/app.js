@@ -6,7 +6,7 @@
 
 import {
   extractSituation, buildChecklist, buildConsentPayload,
-  buildPreparationPacket, appendReceipt, verifyChain,
+  buildPreparationPacket, appendReceipt, verifyChain, sanitizeOrgRules,
 } from "./lib/gentle-notice-core.js";
 import { ORGANISATIONS, state, hooks } from "./state.js";
 
@@ -39,17 +39,22 @@ const CONDITION_LABELS = { always: null, if_has_will: "Needed because there is a
 const label = (map, v) => map[v] ?? String(v ?? "—").replaceAll("-", " ");
 
 // The complete, exact field set an organisation may receive, as rows.
+const FIELD_ROWS = {
+  relationship: (f) => ["Your relationship", label(RELATIONSHIP_LABELS, f.relationship)],
+  categories: (f) => ["Held in their name",
+    (f.categories ?? []).map((c) => label(CATEGORY_LABELS, c)).join(", ") || "Nothing selected"],
+  country: (f) => ["Country", f.country
+    ? f.country.replace(/\b\w/g, (c) => c.toUpperCase()) : "Not stated"],
+  hasWill: (f) => ["Will exists", label(YES_NO_LABELS, f.hasWill)],
+  hasDeathCertificate: (f) => ["Death certificate available", label(YES_NO_LABELS, f.hasDeathCertificate)],
+  timeframe: (f) => ["When they died", f.timeframe ? label(TIMEFRAME_LABELS, f.timeframe) : "Not stated"],
+};
+const FIELD_NAMES = { relationship: "relationship", categories: "other account categories",
+  country: "country", hasWill: "whether a will exists",
+  hasDeathCertificate: "death certificate status", timeframe: "timeframe" };
 function situationRows(fields) {
-  return [
-    ["Your relationship", label(RELATIONSHIP_LABELS, fields.relationship)],
-    ["Held in their name",
-      (fields.categories ?? []).map((c) => label(CATEGORY_LABELS, c)).join(", ") || "Nothing selected"],
-    ["Country", fields.country
-      ? fields.country.replace(/\b\w/g, (c) => c.toUpperCase()) : "Not stated"],
-    ["Will exists", label(YES_NO_LABELS, fields.hasWill)],
-    ["Death certificate available", label(YES_NO_LABELS, fields.hasDeathCertificate)],
-    ["When they died", fields.timeframe ? label(TIMEFRAME_LABELS, fields.timeframe) : "Not stated"],
-  ];
+  return Object.keys(FIELD_ROWS).filter((k) => k in fields)
+    .map((k) => FIELD_ROWS[k](fields));
 }
 const rowsHtml = (rows) => `<dl class="field-list">${rows.map(([k, v]) =>
   `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
@@ -62,7 +67,8 @@ function audit(type, detail) {
 }
 const AUDIT_LABELS = { "situation-minimised": "Situation minimised to categories",
   "peer-consent": "Consent decision", "checklist-built": "Checklist built",
-  "packet-confirmation": "Packet confirmation", "packet-prepared": "Packet prepared" };
+  "packet-confirmation": "Packet confirmation", "packet-prepared": "Packet prepared",
+  "peer-rules-flagged": "Desk rules flagged as instruction-like (withheld)" };
 function auditDetailText(r) {
   const d = r.detail ?? {};
   const parts = [];
@@ -95,16 +101,26 @@ function askModal({ title, bodyHtml, allowLabel = "Allow contact", denyLabel = "
     const deny = $("modal-deny");
     allow.textContent = allowLabel;
     deny.textContent = denyLabel;
+    const previouslyFocused = document.activeElement;
     backdrop.hidden = false;
-    backdrop.querySelector(".modal").scrollTop = 0;
+    backdrop.querySelector(".modal-body-scroll").scrollTop = 0;
     deny.focus({ preventScroll: true });
     const done = (value) => {
       backdrop.hidden = true;
       allow.onclick = deny.onclick = null;
       document.removeEventListener("keydown", onKey);
+      previouslyFocused?.focus?.({ preventScroll: true });
       resolve(value);
     };
-    const onKey = (e) => { if (e.key === "Escape") done(false); };
+    const onKey = (e) => {
+      if (e.key === "Escape") done(false);
+      if (e.key === "Tab") { // keep focus inside the dialog
+        const focusables = [deny, allow];
+        const idx = focusables.indexOf(document.activeElement);
+        e.preventDefault();
+        focusables[(idx + (e.shiftKey ? -1 : 1) + focusables.length) % focusables.length].focus();
+      }
+    };
     document.addEventListener("keydown", onKey);
     allow.onclick = () => done(true);
     deny.onclick = () => done(false);
@@ -119,6 +135,9 @@ async function consentCard(payload) {
       <strong>${esc(payload.origin)}</strong>. This is the complete payload —
       every field, nothing hidden. No names, no document or account numbers:</p>
       ${rowsHtml(situationRows(payload.fields))}
+      ${payload.excludedFields?.length ? `<p class="hint"><strong>Not shared with this desk</strong>
+      (not relevant to its rules): ${esc(payload.excludedFields.map((f) => FIELD_NAMES[f] ?? f).join(", "))}.
+      The categories field names only this desk's own category.</p>` : ""}
       <p class="hint">Request summary shown to the desk: “${esc(payload.summary)}”</p>
       <p class="hint">In this deterministic demo the page only downloads the desk's
       published rules and builds your checklist here; the fields above are what the
@@ -171,6 +190,7 @@ function renderChecklists() {
     const c = entry.checklist;
     return `<article class="checklist">
       <h3>${esc(c.organisation)}</h3>
+      ${c.peerWarning ? `<p class="disclaimer" role="alert">${esc(c.peerWarning)}</p>` : ""}
       <p class="first-action">First: ${esc(c.firstAction)}</p>
       <h4>Documents to prepare</h4>
       <ul>${c.documents.map((d) =>
@@ -250,7 +270,7 @@ async function preparePacket(link) {
     documents: packet.checklist.documents.length,
   });
   renderPacket(packet);
-  $("packet").scrollIntoView({ behavior: "smooth", block: "start" });
+  $("packet").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
 }
 
 // --- Deterministic demo flow ------------------------------------------------------
@@ -286,7 +306,7 @@ async function runDemo(event) {
     for (const org of toAsk) {
       const peerUrl = state.links.networks.gentle_notice_mesh[org.link];
       const payload = buildConsentPayload(
-        { name: org.name, origin: new URL(peerUrl).origin }, situation);
+        { name: org.name, origin: new URL(peerUrl).origin, category: org.category }, situation);
       const approved = await consentCard(payload);
       state.consent.set(org.link, approved ? "allowed" : "denied");
       audit("peer-consent", {
@@ -297,9 +317,15 @@ async function runDemo(event) {
       if (!approved) continue; // deny = no fetch at all
 
       const base = peerUrl.slice(0, peerUrl.lastIndexOf("/") + 1);
-      const rules = await fetch(new URL("rules.json", base), { credentials: "omit" })
+      const rawRules = await fetch(new URL("rules.json", base), { credentials: "omit" })
         .then((r) => { if (!r.ok) throw new Error(`rules fetch ${r.status}`); return r.json(); });
+      const { rules, adversarialFlags } = sanitizeOrgRules(rawRules);
+      if (adversarialFlags.length) audit("peer-rules-flagged", {
+        organisation: org.link, adversarialFlags });
       const checklist = buildChecklist(situation, rules);
+      checklist.peerWarning = adversarialFlags.length
+        ? "This desk's published rules contained instruction-like text. It was treated as data, withheld, and not followed; the checklist below uses only the desk's document/step list."
+        : null;
       state.checklists.set(org.link, {
         link: org.link, organisation: rules.organisation,
         origin: payload.origin, checklist,
@@ -312,7 +338,7 @@ async function runDemo(event) {
       renderChecklists();
     }
     if (state.checklists.size) {
-      $("checklists").scrollIntoView({ behavior: "smooth", block: "start" });
+      $("checklists").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
     }
   } catch (err) {
     $("checklists").innerHTML =

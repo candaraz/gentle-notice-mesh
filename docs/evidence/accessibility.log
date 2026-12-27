@@ -1,0 +1,18 @@
+=== Accessibility proof — deterministic page, headless Chrome ===
+[contrast] ink/card: 14.85:1 PASS (>=4.5)
+[contrast] muted/card: 7.43:1 PASS (>=4.5)
+[contrast] muted/paper: 6.82:1 PASS (>=4.5)
+[contrast] accent/card: 9.16:1 PASS (>=4.5)
+[contrast] white/accent button: 9.31:1 PASS (>=4.5)
+[contrast] ok/card: 6.32:1 PASS (>=4.5)
+[contrast] blocked/card: 6.44:1 PASS (>=4.5)
+[contrast] focus outline/paper: 6.76:1 PASS (>=4.5)
+[targets] 14 form controls/labels measured; under 44px: 0
+[zoom] mobile viewport no horizontal overflow: true
+[zoom] 200% zoom equivalent (195 CSS px wide) no horizontal overflow: true
+[keyboard] tab order: skip-link outline=1px auto -> relationship outline=3px solid -> INPUT outline=3px solid -> INPUT outline=3px solid -> INPUT outline=3px solid -> INPUT outline=3px solid -> INPUT outline=3px solid -> INPUT outline=3px solid
+[keyboard] visible 3px focus outline seen: true
+[motion] prefers-reduced-motion emulation active: true (CSS disables animation/transition/scroll-behavior)
+[proof] screenshot docs/evidence/accessibility-desktop.png
+[unknown] full screen-reader pass not tested; aria labels/live regions present in markup
+ACCESSIBILITY PROOF: PASS (contrast, targets, zoom, keyboard focus, reduced motion)

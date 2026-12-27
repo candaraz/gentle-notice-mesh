@@ -216,3 +216,32 @@ Muse will verify whichever layout is deployed.
   deterministic flow). Storyboard docs/VIDEO-STORYBOARD.md (Han's own voice).
 - Tests 20/20. Real-model check still NOT run (separate approval + $0 route
   research reported to Han). No freeze, no submission.
+
+## Adversarial + accessibility + field relevance (27 Dec 2026, Han GO)
+
+- Per-desk field relevance in core (`DESK_FIELD_POLICY`): bank receives six
+  fields (its rules branch on will/heirs); telco/utility receive five — will
+  status withheld, categories names only the desk's own category. Consent
+  card lists withheld fields; guide instructions and proof assertions updated.
+- Adversarial peer fixture LIVE-proven: fictional desk
+  (examples/adversarial-desk/) with injection/harvesting/cycle rules;
+  sanitizeOrgRules withholds instruction-like text with a visible warning,
+  checklist unchanged in structure, no identity data in DOM/requests.
+  Evidence docs/evidence/adversarial-*; tests 23/23.
+- Accessibility: contrast all text pairs >=4.5:1 (muted/blocked/focus
+  darkened), targets >=44px, skip link, focus trap + return focus in modal,
+  200% zoom no horizontal overflow, prefers-reduced-motion. Proof
+  tools/accessibility-proof.mjs + docs/evidence/accessibility.log.
+  Full screen-reader pass UNKNOWN (not claimed).
+- Consent modal Android: sticky footer actions, 52px buttons, bottom sheet
+  on mobile, safe-area padding; proven reachable at 390x844 in adversarial
+  proof screenshot.
+- Video: docs/VIDEO-STORYBOARD.md rewritten simple + docs/VIDEO-SCRIPT.md
+  big-text script for Han to read from the phone. Not recorded/uploaded.
+- Real-model: .github/workflows/real-model-check.yml prepared (manual
+  dispatch, secret-gated, clean skip without secret; Otari priority vs
+  production, Groq free-tier staging fallback). Groq $0 re-verified from
+  official docs 27 Dec 2026 (Developer upgrade needs payment method;
+  gpt-oss-120b free 10/100/8K/200K). No secret exists yet (gh secret list
+  empty); NOT executed. Han manual step: check Otari voucher, else create
+  Groq free account + project key and save as GitHub Actions secret.

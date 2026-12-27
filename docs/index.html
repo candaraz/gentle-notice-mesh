@@ -27,6 +27,7 @@
   </div>
 </header>
 
+<a class="skip-link" href="#situation-heading">Skip to the situation form</a>
 <main class="wrap layout">
   <section class="panel" aria-labelledby="situation-heading">
     <h2 id="situation-heading">1 · Your situation, in categories only</h2>
@@ -166,9 +167,11 @@
 </footer>
 
 <div id="modal-backdrop" class="modal-backdrop" hidden>
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <h2 id="modal-title"></h2>
-    <div id="modal-body"></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-body">
+    <div class="modal-body-scroll">
+      <h2 id="modal-title"></h2>
+      <div id="modal-body"></div>
+    </div>
     <div class="modal-actions">
       <button type="button" id="modal-deny">Deny</button>
       <button type="button" id="modal-allow" class="primary">Allow contact</button>

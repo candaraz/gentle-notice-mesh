@@ -1,0 +1,110 @@
+name: Real-model conformance check (manual, secret-gated, $0 routes only)
+
+# Prepared 27 Dec 2026 with Han's approval. Runs ONLY when Han dispatches it
+# manually AND a project-only credential exists as a GitHub Actions secret.
+# Priority: Otari (voucher credits) against the public deployment, whose
+# manifest already points at Otari. Fallback: Groq free tier against a
+# clearly-labelled STAGING copy served inside the CI VM (manifest router
+# rewritten to Groq, model openai/gpt-oss-120b). The key never enters the
+# repo, the page, or the log: the official checker substitutes it only at
+# the provider's exact model address. No secret = clean skip, no failure.
+# Groq $0 basis (official docs, re-verified 27 Dec 2026): upgrading to the
+# Developer tier requires a payment method, so the Free tier needs no card;
+# openai/gpt-oss-120b free limits 10 RPM / 100 RPD / 8K TPM / 200K TPD
+# (console.groq.com/docs/billing-faqs and /docs/rate-limits). One checker
+# run uses a handful of requests, far inside the free limits, and hitting a
+# limit returns 429 rather than a charge.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: real-model-check
+  cancel-in-progress: false
+
+jobs:
+  real-model:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      HAS_OTARI: ${{ secrets.CONFORMANCE_OTARI_API_KEY != '' }}
+      HAS_GROQ: ${{ secrets.CONFORMANCE_GROQ_API_KEY != '' }}
+    steps:
+      - name: Skip cleanly when no secret exists
+        if: env.HAS_OTARI != 'true' && env.HAS_GROQ != 'true'
+        run: |
+          echo "No CONFORMANCE_OTARI_API_KEY or CONFORMANCE_GROQ_API_KEY secret."
+          echo "Real-model check skipped by design. Nothing was run or charged."
+      - name: Check out this repository (staging copy source)
+        if: env.HAS_OTARI == 'true' || env.HAS_GROQ == 'true'
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Clone official checker at audited commit
+        if: env.HAS_OTARI == 'true' || env.HAS_GROQ == 'true'
+        run: |
+          git clone --filter=blob:none https://github.com/cognizant-ai-labs/agentic-web.git official
+          cd official
+          git checkout a5efcf59148eebb7f37a97874532f9f6d03637df
+          test "$(git rev-parse HEAD)" = "a5efcf59148eebb7f37a97874532f9f6d03637df"
+      - name: Locate Chrome
+        if: env.HAS_OTARI == 'true' || env.HAS_GROQ == 'true'
+        id: chrome
+        run: |
+          CHROME="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME"
+          echo "chrome=$CHROME" >> "$GITHUB_OUTPUT"
+          "$CHROME" --version
+          node --version
+      - name: Real-model check via Otari against public deployment
+        if: env.HAS_OTARI == 'true'
+        env:
+          CONFORMANCE_OTARI_API_KEY: ${{ secrets.CONFORMANCE_OTARI_API_KEY }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/home"
+          cd official
+          env -i PATH="$PATH" HOME="$RUNNER_TEMP/home" TMPDIR="$RUNNER_TEMP" \
+            CHROME="${{ steps.chrome.outputs.chrome }}" \
+            CONFORMANCE_OTARI_API_KEY="$CONFORMANCE_OTARI_API_KEY" \
+            node conformance/check_site.mjs https://candaraz.github.io/gentle-notice-mesh/ \
+            2>&1 | tee ../checker-real-model-otari.txt
+      - name: Build Groq staging copy (labelled staging, not production)
+        if: env.HAS_OTARI != 'true' && env.HAS_GROQ == 'true'
+        run: |
+          cp -r docs staging
+          python3 - <<'PY'
+          import json
+          m = json.load(open("staging/agent-manifest.json"))
+          m["llm_router"] = {"base_url": "https://api.groq.com/openai/v1",
+                             "mock": False,
+                             "byok_router": "https://api.groq.com/openai/v1"}
+          json.dump(m, open("staging/agent-manifest.json", "w"), indent=2)
+          n = json.load(open("staging/gentle_notice_mesh.network.json"))
+          n["llm_config"] = {"model": "openai/gpt-oss-120b",
+                             "model_name": "openai/gpt-oss-120b"}
+          json.dump(n, open("staging/gentle_notice_mesh.network.json", "w"), indent=2)
+          print("staging manifest router -> Groq, model openai/gpt-oss-120b")
+          PY
+          (cd staging && nohup python3 -m http.server 8899 --bind 127.0.0.1 >/dev/null 2>&1 &)
+          sleep 2
+          curl -sf http://127.0.0.1:8899/agent-manifest.json >/dev/null
+          echo "staging copy serving on loopback inside the CI VM only"
+      - name: Real-model check via Groq free tier against staging copy
+        if: env.HAS_OTARI != 'true' && env.HAS_GROQ == 'true'
+        env:
+          CONFORMANCE_GROQ_API_KEY: ${{ secrets.CONFORMANCE_GROQ_API_KEY }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/home"
+          cd official
+          env -i PATH="$PATH" HOME="$RUNNER_TEMP/home" TMPDIR="$RUNNER_TEMP" \
+            CHROME="${{ steps.chrome.outputs.chrome }}" \
+            CONFORMANCE_GROQ_API_KEY="$CONFORMANCE_GROQ_API_KEY" \
+            node conformance/check_site.mjs http://127.0.0.1:8899/ --local-site \
+            2>&1 | tee ../checker-real-model-groq-staging.txt
+      - name: Print checker output
+        if: always() && (env.HAS_OTARI == 'true' || env.HAS_GROQ == 'true')
+        run: |
+          cat checker-real-model-otari.txt 2>/dev/null || true
+          cat checker-real-model-groq-staging.txt 2>/dev/null || true

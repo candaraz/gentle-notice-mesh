@@ -1,45 +1,56 @@
-# Video storyboard & script — GentleNotice Mesh (< 2 minutes)
+# Video guide — GentleNotice Mesh (under 2 minutes, Han's own voice)
 
-Rules compliance: the video shows the project running in a browser and is
-explained by the entrant (Han) in his own voice — no AI narration. Public
-YouTube link goes in the Devpost submission. Target length 1:45–1:55.
-Record on Android (screen recording + voice), landscape if possible.
+Rules: the video shows the project running in a browser and is explained by
+Han himself — no AI narration. It must be public on YouTube; the link goes in
+the Devpost submission. Target 1:40–1:55. Everything is recorded on the
+Android phone: screen recording + Han speaking. No editing needed.
 
-## Script (Han's own voice, English, ~260 words ≈ 1:50 at a calm pace)
+**Big-text script to read from the phone: [VIDEO-SCRIPT.md](VIDEO-SCRIPT.md)**
+(open it on the phone, or print it; each line is one short, easy sentence).
+
+## The script (simple English, ~215 words ≈ 1:45 spoken slowly)
 
 | Time | On screen | Han says |
 |---|---|---|
-| 0:00–0:12 | Demo home page, title "Tell it once, gently." | "When someone dies, their family must repeat the same painful story to the bank, the phone company, the utility — every organisation, one by one. GentleNotice Mesh lets them tell it once." |
-| 0:12–0:30 | Situation form; categories ticked (bank, telco, utility); minimised situation panel | "The family describes the situation in categories only — relationship, kinds of accounts, whether a will or death certificate exists. No names, no document or account numbers. Code strips personal data from notes, and the notes never leave the page." |
-| 0:30–0:50 | Consent card for Demo Bank with the complete payload table and origin | "Each organisation publishes its own agent network. Before any contact, a consent card shows the exact origin and the complete payload — every field, nothing hidden. If the family denies, the desk is never contacted. We proved that: zero requests." |
-| 0:50–1:10 | Allow → checklist panel (documents, steps, blocked status) | "On approval, the desk's agent runs in the family's browser and calls its grounded action through a bridge on the desk's own origin. Deterministic code — not the model — builds the checklist from the organisation's published rules: documents, conditions, dependencies, deadlines." |
-| 1:10–1:25 | Three checklists; preparation packet; audit trail | "Three fictional demo desks, three separate origins, one story. The preparation packet submits nothing; identity details belong only on each organisation's own site. Every consent decision is a hash-chained receipt." |
-| 1:25–1:45 | Assistant panel (BYOK), then organisation kit example desk | "The assistant runs the published agent network with your own key; the model explains, code decides. And any organisation can join the mesh: one rules JSON through our kit becomes a complete publishable desk." |
-| 1:45–1:55 | README evidence / conformance line | "The official conformance checker passes its scripted page check on the public deployment; the real-model request is still to run, and we say so plainly. GentleNotice Mesh — tell it once, gently." |
+| 0:00–0:12 | Home page, title "Tell it once, gently." | "When someone dies, the family must tell the same sad story again and again. To the bank. To the phone company. To the power company. GentleNotice Mesh lets them tell it one time." |
+| 0:12–0:32 | Situation form, then minimised situation | "The family picks simple categories. Who they are. What accounts exist. Is there a will? Is there a death certificate? No names. No numbers. Code removes private data from notes. The notes never leave the page." |
+| 0:32–0:52 | Consent card (Demo Bank) with payload table | "Every organisation has its own agent. Before we contact it, this card shows the exact address, and every field we will send. Nothing is hidden. Each desk gets only the fields it needs. If the family says no, we send nothing. We tested this: zero requests." |
+| 0:52–1:12 | Tap Allow → checklist | "If they say yes, the desk agent runs in the family browser. It asks its own desk for the rules. Then simple code, not the AI model, builds the checklist. Documents. Steps. Deadlines. In the right order." |
+| 1:12–1:28 | Three checklists, packet, audit trail | "Three demo desks. Three different websites. One story. The packet sends nothing. Names and numbers go only to the real organisation. Every choice is saved in a safe receipt list." |
+| 1:28–1:45 | Assistant panel, then footer links | "The assistant uses your own key. The model explains. The code decides. Any organisation can join with one simple file. The official checker passes its scripted test on the live site. The real model test is still to come, and we say that clearly. GentleNotice Mesh. Tell it once, gently." |
 
-## Shot list (record in order, one take each is fine)
+## Recording steps (Android, one step per line)
 
-1. Open https://candaraz.github.io/gentle-notice-mesh/ — hold 3 s on the title.
-2. Scroll to the situation form (defaults are pre-filled); tap
-   "Ask the organisations — deterministic demo, no model, no key".
-3. Minimised situation panel appears — hold 3 s.
-4. Consent card (Demo Bank): hold 5 s so the payload table is readable;
-   tap "Allow contact". Repeat quickly for telco and utility.
-5. Checklists panel: slow scroll through the three checklists.
-6. Tap "Prepare packet" on the bank checklist, confirm, show the packet.
-7. Audit trail: show receipts and "Hash chain verified".
-8. Assistant panel: show the BYOK settings and honest-status note (do not
-   enter a real key on camera).
-9. End on the footer links (manifest / network / links).
+1. Charge the phone. Turn on Do Not Disturb.
+2. Open Chrome. Open https://candaraz.github.io/gentle-notice-mesh/
+3. Wait until the assistant line says "Assistant connected to this page."
+4. Open VIDEO-SCRIPT.md in a second tab, or keep it on paper.
+5. Swipe down from the top of the screen. Tap "Screen record".
+6. Choose "Record audio: Microphone". Tap Start.
+7. Wait 2 seconds. Then speak line 1 slowly, looking at the title.
+8. Tap "Ask the organisations". Speak line 2 while the form is visible.
+9. The consent card appears. Wait 3 seconds. Speak line 3.
+10. Tap "Allow contact". Repeat Allow for telco and utility, quickly.
+11. Scroll slowly through the three checklists. Speak line 4.
+12. Tap "Prepare packet" on the bank list. Tap "Yes, prepare it".
+13. Scroll to the audit trail. Speak line 5.
+14. Scroll to the assistant panel. Speak line 6. Do not type any key.
+15. Stop the screen recording.
+16. Watch it once. Check: your voice is clear, the page is visible,
+    no key and no private data on screen, under 2 minutes.
 
-## Android recording steps (one at a time, when Han is ready)
+## Retake tips
 
-1. Open the demo URL in Chrome on the phone; check it loads and the
-   assistant status reads "Assistant connected to this page."
-2. Start Android screen recording with microphone on; speak the script
-   above while doing the shot list. Keep it under 2 minutes.
-3. Stop, watch it back once: product visible, voice clear, no personal
-   data, no key visible.
-4. Upload to YouTube as **public** (title: "GentleNotice Mesh — Cognizant
-   Open Agentic Web Challenge"), then send the link to Muse for the
-   submission draft. Upload only with Han's explicit approval.
+- Too fast? Speak slower. Short lines, small pauses. Under 2 minutes is
+  enough; 1:45 is perfect.
+- One mistake is fine. Only retake if the voice is unclear or a key shows.
+- Quiet room, phone close to your mouth, fan off.
+- If a consent card is slow, keep talking — the wait looks natural.
+
+## Upload steps (later, only with Han's explicit approval)
+
+1. Open the YouTube app. Tap + then "Upload a video".
+2. Pick the recording. Title: "GentleNotice Mesh — Cognizant Open Agentic Web Challenge".
+3. Visibility: Public. Audience: "Not made for kids".
+4. Tap Upload. Wait until it finishes.
+5. Copy the video link. Send the link to Muse for the submission draft.

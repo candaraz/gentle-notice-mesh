@@ -183,3 +183,5 @@ page and no third-party scripts run on these origins.
 
 MIT for our code. Demo organisation rules are fictional, generic guidance —
 not any real organisation's policy and not legal advice.
+
+Adversarial peer fixture, per-desk field relevance and accessibility are proven in `docs/evidence/adversarial-peer.log` and `docs/evidence/accessibility.log` (fictional fixture desk, never linked from production). A secret-gated real-model workflow (`.github/workflows/real-model-check.yml`, Otari priority, Groq free-tier staging fallback) is prepared but has not been run: no credential exists yet.

@@ -144,8 +144,9 @@ const model = createServer((req, res) => {
         say(`[scripted-model] front guide delegates to partner tool: ${partner}`);
         // Short enough that the runtime consent card shows the COMPLETE
         // payload without truncating the quote.
-        return call(partner, { request:
-          `relationship: spouse; categories: ${DESK.category}; country: Indonesia; death certificate: yes; will: no; timeframe: within-a-month` });
+        return call(partner, { request: DESK.category === "bank"
+          ? `relationship: spouse; categories: bank; country: Indonesia; death certificate: yes; will: no; timeframe: within-a-month`
+          : `relationship: spouse; categories: ${DESK.category}; country: Indonesia; death certificate: yes; timeframe: within-a-month` });
       }
       const last = toolResults.at(-1)?.content || "";
       say(`[scripted-model] front guide received partner result (${last.length} chars), answering`);
@@ -336,8 +337,14 @@ async function main() {
       "document.querySelector('.ns-consent').innerText"));
     say("[ui] consent card shown: " + consentText.replace(/\n/g, " | ").slice(0, 500));
     const payloadFields = ["relationship: spouse", `categories: ${DESK.category}`,
-      "country: Indonesia", "death certificate: yes", "will: no",
+      "country: Indonesia", "death certificate: yes",
+      ...(DESK.category === "bank" ? ["will: no"] : []),
       "timeframe: within-a-month", DESK.host];
+    const leakedWill = DESK.category !== "bank" && /will:/.test(consentText);
+    say(leakedWill ? "[proof] FAIL: will status leaked to a desk whose rules do not use it"
+      : `[proof] field relevance: ${DESK.key} desk receives only relevant fields` +
+        (DESK.category === "bank" ? " (will status included: bank rules use it)"
+          : " (will status withheld)"));
     const missing = payloadFields.filter((f) => !consentText.includes(f));
     say(missing.length
       ? `[proof] consent payload INCOMPLETE, missing: ${missing.join(", ")}`
@@ -384,12 +391,12 @@ async function main() {
         : "[proof] no raw JSON visible in chat; checklist rendered as readable text");
       const deskReqs = peerReqs.filter((u) => u.includes(DESK.host) || /127\.0\.0\.1:810[123]/.test(u));
       const ok = peerReqBefore === 0 && deskReqs.length > 0 && modelCalls >= 3 &&
-        !missing.length && !rawJsonInChat;
+        !missing.length && !rawJsonInChat && !leakedWill;
       say(ok ? "AGENT-TO-AGENT ALLOW PROOF: PASS (consent gate, cross-origin peer network, peer grounded action, result returned)"
              : "AGENT-TO-AGENT ALLOW PROOF: FAIL");
       if (!ok) process.exitCode = 1;
     } else {
-      const ok = peerReqs.length === 0 && !missing.length;
+      const ok = peerReqs.length === 0 && !missing.length && !leakedWill;
       say(ok ? "AGENT-TO-AGENT DECLINE PROOF: PASS (peer never contacted)"
              : "AGENT-TO-AGENT DECLINE PROOF: FAIL (peer contacted after decline)");
       if (!ok) process.exitCode = 1;

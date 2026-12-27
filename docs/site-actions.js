@@ -7,6 +7,7 @@
 
 import {
   extractSituation, buildPreparationPacket, buildChecklist, buildConsentPayload,
+  sanitizeOrgRules,
 } from "./lib/gentle-notice-core.js";
 import { ORGANISATIONS, state, hooks } from "./state.js";
 
@@ -150,7 +151,7 @@ class SiteActions {
     const peerUrl = state.links?.networks?.gentle_notice_mesh?.[org.link];
     if (!peerUrl) return { ok: false, reason: "Organisation links not loaded yet." };
     const payload = buildConsentPayload(
-      { name: org.name, origin: new URL(peerUrl).origin }, state.situation);
+      { name: org.name, origin: new URL(peerUrl).origin, category: org.category }, state.situation);
     const approved = hooks.onConsentRequest
       ? await hooks.onConsentRequest(payload) : false;
     state.consent.set(org.link, approved ? "allowed" : "denied");
@@ -162,9 +163,15 @@ class SiteActions {
       return { ok: false, reason: "The visitor denied contact; nothing was fetched." };
     }
     const base = peerUrl.slice(0, peerUrl.lastIndexOf("/") + 1);
-    const rules = await fetch(new URL("rules.json", base), { credentials: "omit" })
+    const rawRules = await fetch(new URL("rules.json", base), { credentials: "omit" })
       .then((r) => { if (!r.ok) throw new Error(`rules fetch ${r.status}`); return r.json(); });
+    const { rules, adversarialFlags } = sanitizeOrgRules(rawRules);
     const checklist = buildChecklist(state.situation, rules);
+    if (adversarialFlags.length) {
+      checklist.peerWarning = "This desk's published rules contained instruction-like " +
+        "text. It was treated as data, withheld, and not followed.";
+      hooks.onAudit?.("peer-rules-flagged", { organisation: org.link, adversarialFlags });
+    }
     state.checklists.set(org.link, {
       link: org.link, organisation: rules.organisation,
       origin: payload.origin, checklist,

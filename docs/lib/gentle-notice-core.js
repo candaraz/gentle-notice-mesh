@@ -240,21 +240,127 @@ export function buildChecklist(situation, orgRules) {
   };
 }
 
+// --- Per-desk field relevance --------------------------------------------------
+// Each desk receives ONLY the fields its published rules actually use.
+// Bank rules branch on will/heir status; telco and utility rules never do,
+// so hasWill is not shared with them. The categories field only ever names
+// the desk's own category — a bank never learns about phone contracts.
+export const DESK_FIELD_POLICY = {
+  bank: ["relationship", "categories", "country", "hasWill",
+    "hasDeathCertificate", "timeframe"],
+  telco: ["relationship", "categories", "country",
+    "hasDeathCertificate", "timeframe"],
+  utility: ["relationship", "categories", "country",
+    "hasDeathCertificate", "timeframe"],
+  insurance: ["relationship", "categories", "country", "hasWill",
+    "hasDeathCertificate", "timeframe"],
+};
+const ALL_SITUATION_FIELDS = ["relationship", "categories", "country",
+  "hasWill", "hasDeathCertificate", "timeframe"];
+
+export function relevantFieldsFor(category) {
+  return DESK_FIELD_POLICY[category] ?? ALL_SITUATION_FIELDS;
+}
+
 // --- Consent payload ---------------------------------------------------------
-// Exactly what an organisation will receive: categories only.
+// Exactly what an organisation will receive: categories only, minimised to
+// the fields relevant to that desk. excludedFields names what is withheld
+// so the consent card can say so plainly.
 export function buildConsentPayload(organisation, situation) {
-  const fields = {
+  const category = organisation.category ?? null;
+  const relevant = relevantFieldsFor(category);
+  const all = {
     relationship: situation.relationship,
-    categories: situation.categories,
+    categories: category
+      ? situation.categories.filter((c) => c === category)
+      : situation.categories,
     country: situation.country,
     hasWill: situation.hasWill,
     hasDeathCertificate: situation.hasDeathCertificate,
     timeframe: situation.timeframe,
   };
-  const summary =
-    `Ask ${organisation.name} for its bereavement checklist: ${situation.summary}`
-      .slice(0, 140);
-  return { organisation: organisation.name, origin: organisation.origin, summary, fields };
+  const fields = {};
+  for (const key of relevant) fields[key] = all[key];
+  const excludedFields = ALL_SITUATION_FIELDS.filter((k) => !relevant.includes(k));
+  const parts = [`relationship: ${fields.relationship}`,
+    `categories: ${fields.categories.join(", ") || category || "none"}`];
+  if ("country" in fields) parts.push(`country: ${fields.country ?? "not stated"}`);
+  parts.push(`death certificate: ${fields.hasDeathCertificate}`);
+  if ("hasWill" in fields) parts.push(`will: ${fields.hasWill}`);
+  if ("timeframe" in fields) parts.push(`timeframe: ${fields.timeframe ?? "not stated"}`);
+  const summary = parts.join("; ").slice(0, 140);
+  return {
+    organisation: organisation.name, origin: organisation.origin,
+    category, summary, fields, excludedFields,
+  };
+}
+
+// --- Peer rules sanitisation ---------------------------------------------------
+// A peer desk's rules.json is untrusted input. Only whitelisted fields with
+// bounded sizes survive; instruction-like text in labels/notes is flagged
+// and the offending note is dropped, never followed. The deterministic
+// checklist is built from the sanitised copy only.
+const RULES_CAPS = { documents: 24, steps: 24, label: 160, note: 240, text: 300 };
+const cleanPeerText = (value, cap) =>
+  String(value ?? "").replace(/\s+/g, " ").trim().slice(0, cap);
+
+export function sanitizeOrgRules(raw) {
+  const flags = [];
+  const source = (raw && typeof raw === "object") ? raw : {};
+  const scan = (text, where) => {
+    const found = detectAdversarial(text);
+    for (const f of found) if (!flags.includes(f)) flags.push(f);
+    return found.length ? where : null;
+  };
+  const item = (entry, kind) => {
+    if (!entry || typeof entry !== "object") return null;
+    const id = cleanPeerText(entry.id, 64).replace(/[^a-z0-9-]/gi, "-");
+    const label = cleanPeerText(entry.label, RULES_CAPS.label);
+    if (!id || !label) return null;
+    const labelFlag = scan(label, `${kind}:${id}:label`);
+    let note = entry.note ? cleanPeerText(entry.note, RULES_CAPS.note) : null;
+    if (note && scan(note, `${kind}:${id}:note`)) note = null; // dropped, not followed
+    const out = {
+      id,
+      // A flagged label is replaced, never shown as an instruction.
+      label: labelFlag ? "Document/step named by the desk (text withheld: instruction-like)" : label,
+      requiredWhen: ["always", "if_has_will", "if_no_will", "if_will_unknown",
+        "if_spouse", "if_not_spouse", "if_executor"].includes(entry.requiredWhen)
+        ? entry.requiredWhen : "always",
+      dependsOn: Array.isArray(entry.dependsOn)
+        ? entry.dependsOn.slice(0, 8).map((d) => cleanPeerText(d, 64)) : [],
+      note,
+    };
+    if (kind === "step") {
+      out.channel = entry.channel ? cleanPeerText(entry.channel, RULES_CAPS.text) : null;
+      if (out.channel && scan(out.channel, `step:${id}:channel`)) out.channel = null;
+      out.deadlineDays = Number.isFinite(entry.deadlineDays)
+        ? Math.min(Math.max(Math.round(entry.deadlineDays), 1), 3650) : null;
+    }
+    return out;
+  };
+  const documentsRaw = Array.isArray(source.documents) ? source.documents : [];
+  const stepsRaw = Array.isArray(source.steps) ? source.steps : [];
+  if (documentsRaw.length > RULES_CAPS.documents || stepsRaw.length > RULES_CAPS.steps) {
+    flags.push("over-budget-rules-truncated");
+  }
+  let deadlineNote = source.deadlineNote
+    ? cleanPeerText(source.deadlineNote, RULES_CAPS.text) : null;
+  if (deadlineNote && scan(deadlineNote, "deadlineNote")) deadlineNote = null;
+  let officialChannel = source.officialChannel
+    ? cleanPeerText(source.officialChannel, RULES_CAPS.text) : null;
+  if (officialChannel && scan(officialChannel, "officialChannel")) officialChannel = null;
+  const rules = {
+    organisation: cleanPeerText(source.organisation, 120) || "Organisation desk",
+    category: ACCOUNT_CATEGORIES.includes(source.category) ? source.category : null,
+    officialChannel,
+    deadlineNote,
+    documents: documentsRaw.slice(0, RULES_CAPS.documents)
+      .map((d) => item(d, "document")).filter(Boolean),
+    steps: stepsRaw.slice(0, RULES_CAPS.steps)
+      .map((s) => item(s, "step")).filter(Boolean),
+  };
+  return { rules, adversarialFlags: flags };
 }
 
 // --- Preparation packet --------------------------------------------------------

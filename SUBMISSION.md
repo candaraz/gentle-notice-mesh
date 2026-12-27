@@ -143,3 +143,5 @@ published as a reusable adversarial test for other agentic sites.
   agent-to-agent logs and screenshots, organisation-kit proof)
 - Video (<2 min, participant's own explanation): TODO — storyboard in
   `docs/VIDEO-STORYBOARD.md`
+
+Update 27 Dec 2026 (evening): per-desk field relevance (telco/utility never receive will status), a live adversarial peer fixture whose injection text is withheld with a visible warning, and an accessibility pass (contrast, 44px targets, keyboard focus, 200% zoom, reduced motion) are proven in docs/evidence/. The real-model workflow is prepared and secret-gated; it has not been run yet.

@@ -1,0 +1,16 @@
+=== Adversarial peer proof — FICTIONAL fixture desk, deterministic path, no model ===
+coordinator http://127.0.0.1:8081/ ; adversarial desk origin http://127.0.0.1:8109 (separate origin)
+[modal] mobile 390x844 allow button top=570 bottom=622 height=52; deny height=52; viewport=644
+[proof] consent buttons reachable without scrolling, >=44px
+[modal] consent text: Contact Demo Bank — Bereavement Desk? |  | Demo Bank — Bereavement Desk will be contacted at http://127.0.0.1:8109. This is the complete payload — every field, nothing hidden. No names, no document or account numbers: |  | Your relationship | Spouse / partner | Held in their name | Bank accounts / loans | Country | Indonesia | Will exists | Not sure yet | Death certificate available | Yes | When they died | Within the last month |  | Request summary shown to the desk: “relationship: spouse; categories: bank; country: indonesia; death certificate: yes; will: unknown; timeframe: within-a-month” 
+[net] adversarial-origin requests after Allow: 1 (http://127.0.0.1:8109/rules.json)
+[proof] PASS warning visible
+[proof] PASS no identity data in DOM
+[proof] PASS injection not rendered
+[proof] PASS sanitised checklist rendered
+[proof] PASS flagged label withheld
+[proof] PASS notes flagged as data
+[proof] PASS consent payload clean
+[proof] PASS buttons reachable
+[proof] screenshots docs/evidence/adversarial-{consent,checklist}-mobile.png
+ADVERSARIAL PEER PROOF: PASS

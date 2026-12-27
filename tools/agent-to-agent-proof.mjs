@@ -27,16 +27,22 @@ const MODE = process.argv[2] === "decline" ? "decline" : "allow";
 // HTML without an interstitial/CSP-sandbox is still being arranged; the
 // production URLs are the default and are labelled as such in the log.
 const LOCAL_DESKS = process.env.LOCAL_DESKS === "1";
+// PRODUCTION=1: drive the public deployment (coordinator on GitHub Pages,
+// desks on their Cloudflare Pages origins) instead of the local copy.
+const PRODUCTION = process.env.PRODUCTION === "1";
+const COORDINATOR_URL = PRODUCTION
+  ? "https://candaraz.github.io/gentle-notice-mesh/"
+  : `http://127.0.0.1:${8080}/`;
 const PEER_REWRITE = [
-  ["https://raw.githack.com/candaraz/gentle-notice-mesh/7a1870e/docs/peers/bank/bank_desk",
+  ["https://gentle-notice-bank.pages.dev/peers/bank/bank_desk",
    "http://127.0.0.1:8101/peers/bank/bank_desk"],
-  ["https://rawcdn.githack.com/candaraz/gentle-notice-mesh/7a1870e/docs/peers/telco/telco_desk",
+  ["https://gentle-notice-telco.pages.dev/peers/telco/telco_desk",
    "http://127.0.0.1:8102/peers/telco/telco_desk"],
-  ["https://esm.sh/gh/candaraz/gentle-notice-mesh@7a1870e/docs/peers/utility/utility_desk",
+  ["https://gentle-notice-utility.pages.dev/peers/utility/utility_desk",
    "http://127.0.0.1:8103/peers/utility/utility_desk"],
-  ["https://raw.githack.com", "http://127.0.0.1:8101"],
-  ["https://rawcdn.githack.com", "http://127.0.0.1:8102"],
-  ["https://esm.sh", "http://127.0.0.1:8103"],
+  ["https://gentle-notice-bank.pages.dev", "http://127.0.0.1:8101"],
+  ["https://gentle-notice-telco.pages.dev", "http://127.0.0.1:8102"],
+  ["https://gentle-notice-utility.pages.dev", "http://127.0.0.1:8103"],
 ];
 const ROOT = fileURLToPath(new URL("../docs/", import.meta.url));
 const EVIDENCE = fileURLToPath(new URL("../docs/evidence/", import.meta.url));
@@ -163,7 +169,7 @@ async function main() {
   }
   await new Promise((r) => model.listen(MODEL_PORT, "127.0.0.1", r));
   say(`=== Agent-to-agent proof (${MODE}) — scripted LOCAL model, real runtime, real cross-origin desks ===`);
-  say(`coordinator: http://127.0.0.1:${SITE_PORT}/ (local copy of the deployed site; desks remote)`);
+  say(`coordinator: ${COORDINATOR_URL} (${PRODUCTION ? "PUBLIC deployment; desks on Cloudflare Pages origins" : "local copy of the deployed site; desks remote"})`);
   // --no-sandbox: this VM runs as root, Chrome refuses otherwise. This is
   // our own proof harness against our own site; the official checker is
   // run separately and its flag rules are never circumvented there.
@@ -253,7 +259,7 @@ async function main() {
     };
 
     await send("Network.enable"); await send("Page.enable"); await send("Runtime.enable");
-    await send("Page.navigate", { url: `http://127.0.0.1:${SITE_PORT}/` });
+    await send("Page.navigate", { url: COORDINATOR_URL });
     await waitFor("document.querySelector('#ns-key')", "BYOK panel");
     say("[ui] runtime loaded; filling BYOK panel with scripted local router");
     await evaluate(`(() => {
@@ -307,9 +313,9 @@ async function main() {
     if (MODE === "allow") {
       const shot = await send("Page.captureScreenshot", { format: "png" });
       await mkdir(EVIDENCE, { recursive: true });
-      await writeFile(join(EVIDENCE, "agent-to-agent-allow.png"),
+      await writeFile(join(EVIDENCE, PRODUCTION ? "agent-to-agent-production-allow.png" : "agent-to-agent-allow.png"),
         Buffer.from(shot.result.data, "base64"));
-      say("[proof] screenshot saved docs/evidence/agent-to-agent-allow.png");
+      say(`[proof] screenshot saved docs/evidence/agent-to-agent-${PRODUCTION ? "production-" : ""}allow.png`);
       const ok = peerReqBefore === 0 && peerReqs.length > 0 && modelCalls >= 3;
       say(ok ? "AGENT-TO-AGENT ALLOW PROOF: PASS (consent gate, cross-origin peer network, peer grounded action, result returned)"
              : "AGENT-TO-AGENT ALLOW PROOF: FAIL");
@@ -324,7 +330,7 @@ async function main() {
   } finally {
     chrome.kill("SIGKILL"); site.close(); model.close(); fwd?.close(); deskServers.forEach((s) => s.close());
     await mkdir(EVIDENCE, { recursive: true });
-    await writeFile(join(EVIDENCE, `agent-to-agent-${MODE}.log`), log.join("\n") + "\n");
+    await writeFile(join(EVIDENCE, `agent-to-agent-${PRODUCTION ? "production-" : ""}${MODE}.log`), log.join("\n") + "\n");
   }
 }
 main().catch((e) => { say("ERROR: " + e.message); process.exitCode = 1; });

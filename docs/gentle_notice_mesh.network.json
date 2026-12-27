@@ -14,9 +14,9 @@
   },
   "max_steps": 12,
   "link_labels": {
-    "https://raw.githack.com/candaraz/gentle-notice-mesh/7a1870e/docs/peers/bank/bank_desk": "Demo Bank bereavement desk",
-    "https://rawcdn.githack.com/candaraz/gentle-notice-mesh/7a1870e/docs/peers/telco/telco_desk": "Demo Telco & ISP bereavement desk",
-    "https://esm.sh/gh/candaraz/gentle-notice-mesh@7a1870e/docs/peers/utility/utility_desk": "Demo Utility bereavement desk"
+    "https://gentle-notice-bank.pages.dev/peers/bank/bank_desk": "Demo Bank bereavement desk",
+    "https://gentle-notice-telco.pages.dev/peers/telco/telco_desk": "Demo Telco & ISP bereavement desk",
+    "https://gentle-notice-utility.pages.dev/peers/utility/utility_desk": "Demo Utility bereavement desk"
   },
   "tools": [
     {
@@ -45,9 +45,9 @@
         "website_fetch_checklist",
         "website_prepare_packet",
         "website_get_state",
-        "https://raw.githack.com/candaraz/gentle-notice-mesh/7a1870e/docs/peers/bank/bank_desk",
-        "https://rawcdn.githack.com/candaraz/gentle-notice-mesh/7a1870e/docs/peers/telco/telco_desk",
-        "https://esm.sh/gh/candaraz/gentle-notice-mesh@7a1870e/docs/peers/utility/utility_desk"
+        "https://gentle-notice-bank.pages.dev/peers/bank/bank_desk",
+        "https://gentle-notice-telco.pages.dev/peers/telco/telco_desk",
+        "https://gentle-notice-utility.pages.dev/peers/utility/utility_desk"
       ],
       "allow": {
         "to_downstream": {

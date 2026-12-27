@@ -26,9 +26,9 @@
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
-    "https://raw.githack.com",
-    "https://rawcdn.githack.com",
-    "https://esm.sh"
+    "https://gentle-notice-bank.pages.dev",
+    "https://gentle-notice-telco.pages.dev",
+    "https://gentle-notice-utility.pages.dev"
   ],
   "peer_policy": {
     "mode": "closed",

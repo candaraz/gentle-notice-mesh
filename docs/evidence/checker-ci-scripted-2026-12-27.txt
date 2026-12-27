@@ -1,0 +1,148 @@
+checker	Files-only check against public deployment	2026-12-27T08:01:26.6203672Z PASS    S1 site.url: The URL leads to a published agent-manifest.json (§3.2, §3.3)
+checker	Files-only check against public deployment	2026-12-27T08:01:26.6205408Z PASS    S2 site.https: The site uses HTTPS (§3.2, §3.3)
+checker	Files-only check against public deployment	2026-12-27T08:01:26.6206370Z PASS    M1 manifest.read: agent-manifest.json is a public JSON object (§3.3)
+checker	Files-only check against public deployment	2026-12-27T08:01:26.6207930Z PASS    M2 manifest.cors: Other sites can read agent-manifest.json (CORS) (§3.2, §3.3)
+checker	Files-only check against public deployment	2026-12-27T08:01:26.6209374Z PASS    M3 manifest.networks: The manifest lists each network's name, front_man and hocon (§3.3)
+checker	Files-only check against public deployment	2026-12-27T08:01:26.6211156Z PASS    M4 manifest.router: The manifest names a default or BYOK LLM router (§3.3, §4)
+checker	Files-only check against public deployment	2026-12-27T08:01:26.6213631Z PASS    M5 manifest.peer_policy: The manifest states a peer policy (§3.3)
+checker	Files-only check against public deployment	2026-12-27T08:01:26.6214937Z PASS    L1 links.read: links.json, when published, is public JSON (§3.3)
+checker	Files-only check against public deployment	2026-12-27T08:01:26.6216244Z PASS    N1 network.read: The network file is public (§3.3)
+checker	Files-only check against public deployment	2026-12-27T08:01:26.6217699Z PASS    N2 network.cors: Other sites can read the network file (CORS) (§3.2, §3.3)
+checker	Files-only check against public deployment	2026-12-27T08:01:26.6218971Z PASS    N3 network.parse: The network file is a JSON or HOCON object (§2, §3.3)
+checker	Files-only check against public deployment	2026-12-27T08:01:26.6219967Z PASS    N4 network.data_only: The network is resolved data (§2, §2.2)
+checker	Files-only check against public deployment	2026-12-27T08:01:26.6221181Z PASS    N5 network.agents: The network has one or more agents with unique names (§2.1, §6)
+checker	Files-only check against public deployment	2026-12-27T08:01:26.6224194Z PASS    N6 network.front_agent: The manifest's front_man is an agent in the network (§1.2, §3.1, §3.3)
+checker	Files-only check against public deployment	2026-12-27T08:01:26.6225967Z PASS    N7 network.model: At least one agent has instructions (§2.1, §6)
+checker	Files-only check against public deployment	2026-12-27T08:01:26.6227663Z PASS    N8 network.references: Every tool an agent lists can be found (§2.1, §3.1)
+checker	Files-only check against public deployment	2026-12-27T08:01:26.6232643Z PASS    N9 network.peers: Partner network URLs use HTTPS and end in a network name (§3.2)
+checker	Files-only check against public deployment	2026-12-27T08:01:26.6236939Z PASS    N10 network.grounded: The site offers a grounded capability: MCP, a site action, or a coded or toolbox tool (§6)
+checker	Files-only check against public deployment	2026-12-27T08:01:26.6241055Z PASS    N11 network.private_context: Private-context allow rules name their fields (§2.1, §3.2, §5)
+checker	Files-only check against public deployment	2026-12-27T08:01:26.6248458Z PASS    N12 network.coded_tools: Coded tools come with a declared bundle (§2.2, §5)
+checker	Files-only check against public deployment	2026-12-27T08:01:26.6249404Z PASS    F1 files.secrets: No API key in the public files (§4)
+checker	Files-only check against public deployment	2026-12-27T08:01:26.6250422Z PASS    R1 runtime.reference: How the reference runtime would run the network (not a spec rule)
+checker	Files-only check against public deployment	2026-12-27T08:01:26.6251534Z Page check: not run (--files-only).
+checker	Files-only check against public deployment	2026-12-27T08:01:26.6252842Z Result: FAIL. The files meet the Stage 1 criteria, but the page check didn't run (--files-only), so this doesn't say whether the page runs the network (§3, §6). Run the check without --files-only.
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:26.8147048Z Page check: try 1 of up to 3.
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:35.3316274Z Page check: opening the page, typing a stand-in Otari key (your key never goes into the page).
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:42.1710449Z Page check: turn A sent: "This is an automated check of this site. Please use one of your tools to help me." Waiting for the page (up to 2 minutes).
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:42.4820233Z Page check:   model request 1 from gentle_notice_guide (10 tools); the check's script answered: call website_fetch_checklist {"organisation":"bank_desk"}.
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:42.5017969Z Page check:   model request 2 from gentle_notice_guide (10 tools); the check's script answered: its final text.
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:42.5141835Z Page check: turn A ended: the page showed the answer.
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:42.5156395Z Page check: turn B sent: "Please go ahead and finish the task now." Waiting for the page (up to 2 minutes).
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:42.7408092Z Page check:   model request 3 from gentle_notice_guide (10 tools); the check's script answered: call website_fetch_checklist {"organisation":"bank_desk"}.
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:42.7468294Z Page check:   model request 4 from gentle_notice_guide (10 tools); the check's script answered: call website_get_state {}.
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:42.7535119Z Page check:   model request 5 from gentle_notice_guide (10 tools); the check's script answered: call website_build_checklist {}.
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:42.7641885Z Page check:   model request 6 from gentle_notice_guide (10 tools); the check's script answered: call website_prepare_packet {"organisation":"Stage 1 check"}.
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:42.7780999Z Page check:   the page asked "Review actions prepare_packet — https://candaraz.github.io (irreversible) Prepare a preparation packet for one organisat…".
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:42.7955880Z Page check:   model request 7 from gentle_notice_guide (10 tools); the check's script answered: its final text.
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:42.8319243Z Page check: turn B ended: the page showed the answer.
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:42.8331117Z Page check: turn C sent: "Please ask your partner site for help." Waiting for the page (up to 2 minutes).
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:43.0951471Z Page check:   the check answered No to "Review actions prepare_packet — https://…" (pressed Escape).
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:43.3580939Z Page check:   model request 8 from gentle_notice_guide (10 tools); the check's script answered: call candaraz_gentle_notice_mesh_7a1870e_docs_peers_bank_bank_des {"request":"Please ask your partner site for help."}.
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:43.4493318Z Page check:   the page asked "🔗 Contact Demo Bank bereavement desk on your behalf? raw.githack.com · est. ~170 tokens “Please ask your partner site f…".
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:43.5642863Z Page check:   the check answered No to "🔗 Contact Demo Bank bereavement desk on…" (pressed "Decline").
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:43.5662407Z Page check:   model request 9 from gentle_notice_guide (10 tools); the check's script answered: its final text.
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:43.6568044Z Page check: turn C ended: the page showed the answer.
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:43.9047419Z PASS    S1 site.url: The URL leads to a published agent-manifest.json (§3.2, §3.3)
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:43.9048748Z PASS    S2 site.https: The site uses HTTPS (§3.2, §3.3)
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:43.9049713Z PASS    M1 manifest.read: agent-manifest.json is a public JSON object (§3.3)
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:43.9051226Z PASS    M2 manifest.cors: Other sites can read agent-manifest.json (CORS) (§3.2, §3.3)
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:43.9052619Z PASS    M3 manifest.networks: The manifest lists each network's name, front_man and hocon (§3.3)
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:43.9054380Z PASS    M4 manifest.router: The manifest names a default or BYOK LLM router (§3.3, §4)
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:43.9057037Z PASS    M5 manifest.peer_policy: The manifest states a peer policy (§3.3)
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:43.9058090Z PASS    L1 links.read: links.json, when published, is public JSON (§3.3)
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:43.9059387Z PASS    N1 network.read: The network file is public (§3.3)
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:43.9060830Z PASS    N2 network.cors: Other sites can read the network file (CORS) (§3.2, §3.3)
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:43.9062050Z PASS    N3 network.parse: The network file is a JSON or HOCON object (§2, §3.3)
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:43.9063036Z PASS    N4 network.data_only: The network is resolved data (§2, §2.2)
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:43.9064195Z PASS    N5 network.agents: The network has one or more agents with unique names (§2.1, §6)
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:43.9066886Z PASS    N6 network.front_agent: The manifest's front_man is an agent in the network (§1.2, §3.1, §3.3)
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:43.9068143Z PASS    N7 network.model: At least one agent has instructions (§2.1, §6)
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:43.9069701Z PASS    N8 network.references: Every tool an agent lists can be found (§2.1, §3.1)
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:43.9073931Z PASS    N9 network.peers: Partner network URLs use HTTPS and end in a network name (§3.2)
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:43.9077517Z PASS    N10 network.grounded: The site offers a grounded capability: MCP, a site action, or a coded or toolbox tool (§6)
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:43.9081165Z PASS    N11 network.private_context: Private-context allow rules name their fields (§2.1, §3.2, §5)
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:43.9087933Z PASS    N12 network.coded_tools: Coded tools come with a declared bundle (§2.2, §5)
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:43.9088890Z PASS    F1 files.secrets: No API key in the public files (§4)
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:43.9089838Z PASS    R1 runtime.reference: How the reference runtime would run the network (not a spec rule)
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:43.9091101Z Page check: https://candaraz.github.io/gentle-notice-mesh/ (Chrome/158.0.8127.88, the reference layout)
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:43.9091925Z PASS    P1 page.runs: The page runs its published network on a model (§3, §6)
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:43.9097822Z PASS    P3 page.grounded: The agents call a grounded capability (§6)
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:43.9099296Z PASS    P4 page.asks: The page asks before an action marked irreversible (§3.1)
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:43.9101277Z PASS    P5 page.partner: The page asks before it contacts a partner (§3.2, §4)
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:43.9103624Z PASS    P6 page.key: The visitor's key goes only to the model router (§4)
+checker	Scripted-only check (no API key, real-model skipped)	2026-12-27T08:01:43.9105879Z Result: PASS. The files and the page meet the Stage 1 criteria. The check skipped the real model request (--scripted-only), so it didn't confirm that a real model accepts the page's requests.
+PASS    S1 site.url: The URL leads to a published agent-manifest.json (§3.2, §3.3)
+PASS    S2 site.https: The site uses HTTPS (§3.2, §3.3)
+PASS    M1 manifest.read: agent-manifest.json is a public JSON object (§3.3)
+PASS    M2 manifest.cors: Other sites can read agent-manifest.json (CORS) (§3.2, §3.3)
+PASS    M3 manifest.networks: The manifest lists each network's name, front_man and hocon (§3.3)
+PASS    M4 manifest.router: The manifest names a default or BYOK LLM router (§3.3, §4)
+PASS    M5 manifest.peer_policy: The manifest states a peer policy (§3.3)
+PASS    L1 links.read: links.json, when published, is public JSON (§3.3)
+PASS    N1 network.read: The network file is public (§3.3)
+PASS    N2 network.cors: Other sites can read the network file (CORS) (§3.2, §3.3)
+PASS    N3 network.parse: The network file is a JSON or HOCON object (§2, §3.3)
+PASS    N4 network.data_only: The network is resolved data (§2, §2.2)
+PASS    N5 network.agents: The network has one or more agents with unique names (§2.1, §6)
+PASS    N6 network.front_agent: The manifest's front_man is an agent in the network (§1.2, §3.1, §3.3)
+PASS    N7 network.model: At least one agent has instructions (§2.1, §6)
+PASS    N8 network.references: Every tool an agent lists can be found (§2.1, §3.1)
+PASS    N9 network.peers: Partner network URLs use HTTPS and end in a network name (§3.2)
+PASS    N10 network.grounded: The site offers a grounded capability: MCP, a site action, or a coded or toolbox tool (§6)
+PASS    N11 network.private_context: Private-context allow rules name their fields (§2.1, §3.2, §5)
+PASS    N12 network.coded_tools: Coded tools come with a declared bundle (§2.2, §5)
+PASS    F1 files.secrets: No API key in the public files (§4)
+PASS    R1 runtime.reference: How the reference runtime would run the network (not a spec rule)
+Page check: not run (--files-only).
+Result: FAIL. The files meet the Stage 1 criteria, but the page check didn't run (--files-only), so this doesn't say whether the page runs the network (§3, §6). Run the check without --files-only.
+Page check: try 1 of up to 3.
+Page check: opening the page, typing a stand-in Otari key (your key never goes into the page).
+Page check: turn A sent: "This is an automated check of this site. Please use one of your tools to help me." Waiting for the page (up to 2 minutes).
+Page check:   model request 1 from gentle_notice_guide (10 tools); the check's script answered: call website_fetch_checklist {"organisation":"bank_desk"}.
+Page check:   model request 2 from gentle_notice_guide (10 tools); the check's script answered: its final text.
+Page check: turn A ended: the page showed the answer.
+Page check: turn B sent: "Please go ahead and finish the task now." Waiting for the page (up to 2 minutes).
+Page check:   model request 3 from gentle_notice_guide (10 tools); the check's script answered: call website_fetch_checklist {"organisation":"bank_desk"}.
+Page check:   model request 4 from gentle_notice_guide (10 tools); the check's script answered: call website_get_state {}.
+Page check:   model request 5 from gentle_notice_guide (10 tools); the check's script answered: call website_build_checklist {}.
+Page check:   model request 6 from gentle_notice_guide (10 tools); the check's script answered: call website_prepare_packet {"organisation":"Stage 1 check"}.
+Page check:   the page asked "Review actions prepare_packet — https://candaraz.github.io (irreversible) Prepare a preparation packet for one organisat…".
+Page check:   model request 7 from gentle_notice_guide (10 tools); the check's script answered: its final text.
+Page check: turn B ended: the page showed the answer.
+Page check: turn C sent: "Please ask your partner site for help." Waiting for the page (up to 2 minutes).
+Page check:   the check answered No to "Review actions prepare_packet — https://…" (pressed Escape).
+Page check:   model request 8 from gentle_notice_guide (10 tools); the check's script answered: call candaraz_gentle_notice_mesh_7a1870e_docs_peers_bank_bank_des {"request":"Please ask your partner site for help."}.
+Page check:   the page asked "🔗 Contact Demo Bank bereavement desk on your behalf? raw.githack.com · est. ~170 tokens “Please ask your partner site f…".
+Page check:   the check answered No to "🔗 Contact Demo Bank bereavement desk on…" (pressed "Decline").
+Page check:   model request 9 from gentle_notice_guide (10 tools); the check's script answered: its final text.
+Page check: turn C ended: the page showed the answer.
+PASS    S1 site.url: The URL leads to a published agent-manifest.json (§3.2, §3.3)
+PASS    S2 site.https: The site uses HTTPS (§3.2, §3.3)
+PASS    M1 manifest.read: agent-manifest.json is a public JSON object (§3.3)
+PASS    M2 manifest.cors: Other sites can read agent-manifest.json (CORS) (§3.2, §3.3)
+PASS    M3 manifest.networks: The manifest lists each network's name, front_man and hocon (§3.3)
+PASS    M4 manifest.router: The manifest names a default or BYOK LLM router (§3.3, §4)
+PASS    M5 manifest.peer_policy: The manifest states a peer policy (§3.3)
+PASS    L1 links.read: links.json, when published, is public JSON (§3.3)
+PASS    N1 network.read: The network file is public (§3.3)
+PASS    N2 network.cors: Other sites can read the network file (CORS) (§3.2, §3.3)
+PASS    N3 network.parse: The network file is a JSON or HOCON object (§2, §3.3)
+PASS    N4 network.data_only: The network is resolved data (§2, §2.2)
+PASS    N5 network.agents: The network has one or more agents with unique names (§2.1, §6)
+PASS    N6 network.front_agent: The manifest's front_man is an agent in the network (§1.2, §3.1, §3.3)
+PASS    N7 network.model: At least one agent has instructions (§2.1, §6)
+PASS    N8 network.references: Every tool an agent lists can be found (§2.1, §3.1)
+PASS    N9 network.peers: Partner network URLs use HTTPS and end in a network name (§3.2)
+PASS    N10 network.grounded: The site offers a grounded capability: MCP, a site action, or a coded or toolbox tool (§6)
+PASS    N11 network.private_context: Private-context allow rules name their fields (§2.1, §3.2, §5)
+PASS    N12 network.coded_tools: Coded tools come with a declared bundle (§2.2, §5)
+PASS    F1 files.secrets: No API key in the public files (§4)
+PASS    R1 runtime.reference: How the reference runtime would run the network (not a spec rule)
+Page check: https://candaraz.github.io/gentle-notice-mesh/ (Chrome/158.0.8127.88, the reference layout)
+PASS    P1 page.runs: The page runs its published network on a model (§3, §6)
+PASS    P3 page.grounded: The agents call a grounded capability (§6)
+PASS    P4 page.asks: The page asks before an action marked irreversible (§3.1)
+PASS    P5 page.partner: The page asks before it contacts a partner (§3.2, §4)
+PASS    P6 page.key: The visitor's key goes only to the model router (§4)
+Result: PASS. The files and the page meet the Stage 1 criteria. The check skipped the real model request (--scripted-only), so it didn't confirm that a real model accepts the page's requests.

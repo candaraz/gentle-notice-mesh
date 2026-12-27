@@ -198,13 +198,14 @@ async function start() {
 if (typeof window !== "undefined") await start();
 `;
 
-const RULES_VIEW_JS = `const r = await fetch("./rules.json").then(x => x.json());
+const RULES_VIEW_JS = `const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const r = await fetch("./rules.json").then(x => x.json());
 document.getElementById("rules").innerHTML =
-  "<div class=\"card\"><strong>Official channel</strong><br>" + r.officialChannel + "</div>" +
-  "<div class=\"card\"><strong>Documents commonly asked for</strong><ul>" +
-  r.documents.map(d => "<li>" + d.label + "</li>").join("") + "</ul></div>" +
-  "<div class=\"card\"><strong>Steps</strong><ol>" +
-  r.steps.map(s => "<li>" + s.label + "</li>").join("") + "</ol></div>";
+  "<div class='card'><strong>Official channel</strong><br>" + esc(r.officialChannel) + "</div>" +
+  "<div class='card'><strong>Documents commonly asked for</strong><ul>" +
+  r.documents.map(d => "<li>" + esc(d.label) + "</li>").join("") + "</ul></div>" +
+  "<div class='card'><strong>Steps</strong><ol>" +
+  r.steps.map(s => "<li>" + esc(s.label) + "</li>").join("") + "</ol></div>";
 `;
 
 function siteActions(coreSource, callerOrigin) {
@@ -276,7 +277,7 @@ function orgPage(name, desk, blurb) {
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https:; worker-src 'self' blob:; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https: http://127.0.0.1:* http://localhost:*; worker-src 'self' blob:; base-uri 'self'; form-action 'self'">
 <title>${esc(name)} — GentleNotice Mesh desk</title>
 <link rel="agent-manifest" href="./agent-manifest.json">
 <style>body{font-family:Georgia,serif;margin:0;background:#f6f3ec;color:#22281f}

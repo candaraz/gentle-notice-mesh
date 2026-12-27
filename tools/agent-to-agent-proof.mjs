@@ -142,8 +142,10 @@ const model = createServer((req, res) => {
         const partner = tools.find((t) => t === DESK.tool) ||
           tools.find((t) => !known.includes(t));
         say(`[scripted-model] front guide delegates to partner tool: ${partner}`);
+        // Short enough that the runtime consent card shows the COMPLETE
+        // payload without truncating the quote.
         return call(partner, { request:
-          `Category-only situation — relationship: spouse; categories: ${DESK.category}; country: Indonesia; death certificate: yes; will: no; timeframe: within-a-month. Please return your bereavement checklist. No names or numbers.` });
+          `relationship: spouse; categories: ${DESK.category}; country: Indonesia; death certificate: yes; will: no; timeframe: within-a-month` });
       }
       const last = toolResults.at(-1)?.content || "";
       say(`[scripted-model] front guide received partner result (${last.length} chars), answering`);
@@ -330,8 +332,16 @@ async function main() {
       i.value = 'I am the spouse. My partner had ${DESK.category} accounts in Indonesia. We have the death certificate and no will. Please ask the ${DESK.name} desk what it needs.';
       document.querySelector('#ns-send').click(); return true; })()`);
     await waitFor("document.querySelector('.ns-consent [data-d]')", "partner consent card");
-    say("[ui] consent card shown: " + String(await evaluate(
-      "document.querySelector('.ns-consent').innerText.replace(/\\n/g,' | ').slice(0,300)")));
+    const consentText = String(await evaluate(
+      "document.querySelector('.ns-consent').innerText"));
+    say("[ui] consent card shown: " + consentText.replace(/\n/g, " | ").slice(0, 500));
+    const payloadFields = ["relationship: spouse", `categories: ${DESK.category}`,
+      "country: Indonesia", "death certificate: yes", "will: no",
+      "timeframe: within-a-month", DESK.host];
+    const missing = payloadFields.filter((f) => !consentText.includes(f));
+    say(missing.length
+      ? `[proof] consent payload INCOMPLETE, missing: ${missing.join(", ")}`
+      : "[proof] consent card shows the complete payload (all category fields + destination origin)");
     const peerReqBefore = requests.filter((u) => /pages\.dev|127\.0\.0\.1:810[123]/.test(u)).length;
     say(`[proof] peer-origin requests BEFORE consent decision: ${peerReqBefore}`);
     await evaluate(`document.querySelector('.ns-consent [data-d="${MODE === "allow" ? "allow" : "decline"}"]').click()`);

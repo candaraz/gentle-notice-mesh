@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https: http://127.0.0.1:* http://localhost:*; worker-src 'self' blob:; base-uri 'self'; form-action 'self'">
+<title>Example Insurance — Bereavement Desk — GentleNotice Mesh desk</title>
+<link rel="agent-manifest" href="./agent-manifest.json">
+<style>body{font-family:Georgia,serif;margin:0;background:#f6f3ec;color:#22281f}
+main{max-width:720px;margin:0 auto;padding:2rem 1.25rem 3rem}h1{font-size:1.8rem}
+.tag{color:#3f4a3c;font-weight:bold;letter-spacing:.08em;text-transform:uppercase;font-size:.75rem}
+.card{background:#fff;border:1px solid #ddd6c4;border-radius:10px;padding:1rem 1.25rem;margin:.75rem 0}
+small{color:#5c665a}code{background:#eee8d8;padding:.1rem .35rem;border-radius:4px}</style></head>
+<body><main><p class="tag">GentleNotice Mesh organisation desk</p>
+<h1>Example Insurance — Bereavement Desk</h1><p>Fictional example insurer. Generic bereavement guidance only; not any real insurer&#39;s policy and not legal advice.</p>
+<p>This desk publishes an agent network (<code>insurance_desk</code>) so a family's
+assistant can ask, with the family's consent and categories only, what this organisation
+needs after a death. No names or document numbers are ever requested here; identity is
+verified through the official channel. Not legal advice.</p>
+<p>Manifest: <a href="./agent-manifest.json">agent-manifest.json</a> ·
+Network: <a href="./insurance_desk.network.json">insurance_desk.network.json</a> ·
+Rules: <a href="./rules.json">rules.json</a></p>
+<div id="rules"><p><small>Loading published rules…</small></p></div>
+<section id="assistant" aria-labelledby="assistant-heading">
+<h2 id="assistant-heading">Ask this desk</h2>
+<p>Your messages go to the LLM provider you choose below. Categories only — never names or document numbers.</p>
+<p id="assistant-status" role="status">Connecting the desk assistant…</p>
+<div id="agent-app"><div data-ns-slot="header"></div>
+<div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
+<div data-ns-slot="settings"></div></div>
+</section></main>
+<script type="module" src="./site.js"></script>
+<script type="module" src="./rules-view.js"></script></body></html>

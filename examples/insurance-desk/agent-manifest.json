@@ -1,0 +1,74 @@
+{
+  "brand": "Example Insurance — Bereavement Desk",
+  "networks": [
+    {
+      "name": "insurance_desk",
+      "front_man": "insurance_desk_agent",
+      "hocon": "./insurance_desk.network.json",
+      "description": "Ask Example Insurance — Bereavement Desk for its bereavement checklist rules, with a category-only situation and the family's consent.",
+      "tags": [
+        "bereavement",
+        "organisation-desk"
+      ],
+      "sample_queries": [
+        "I am the spouse. We have the death certificate and no will. What do you need from me?",
+        "What is your bereavement process and official channel?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This desk answers category-only checklist queries; it contacts no peers itself."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "insurance_desk",
+    "front_man": "insurance_desk_agent",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#3f4a3c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "insurance_desk",
+        "front_man": "insurance_desk_agent",
+        "aliases": [
+          "insurance_desk",
+          "insurance_desk_agent"
+        ],
+        "url": "insurance_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_bereavement_rules",
+      "get_org_state"
+    ]
+  }
+}

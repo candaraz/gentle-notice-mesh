@@ -1,0 +1,157 @@
+[t+0.1s] kit generated Example Insurance desk from examples/org.example.json + copied reference runtime (Apache-2.0)
+[t+0.1s] desk origin http://127.0.0.1:8201/ · coordinator origin http://127.0.0.1:8202/ (separate origins)
+[cors] GET /agent-manifest.json -> 200, access-control-allow-origin: *
+[cors] GET /insurance_desk.network.json -> 200, access-control-allow-origin: *
+[cors] GET /rules.json -> 200, access-control-allow-origin: *
+[net] 200 http://127.0.0.1:8202/
+[net] 200 http://127.0.0.1:8202/styles.css
+[net] 200 http://127.0.0.1:8202/site.js
+[net] 200 http://127.0.0.1:8202/app.js
+[net] 200 http://127.0.0.1:8202/state.js
+[net] 200 http://127.0.0.1:8202/lib/gentle-notice-core.js
+[net] 200 http://127.0.0.1:8202/links.json
+[net] 200 http://127.0.0.1:8202/runtime/index.js
+[net] 200 http://127.0.0.1:8202/runtime/trace.js
+[net] 200 http://127.0.0.1:8202/runtime/ui.js
+[net] 200 http://127.0.0.1:8202/runtime/engine.js
+[net] 200 http://127.0.0.1:8202/runtime/hocon.js
+[net] 200 http://127.0.0.1:8202/runtime/kernel.js
+[net] 200 http://127.0.0.1:8202/runtime/actions.js
+[net] 200 http://127.0.0.1:8202/runtime/otari-connect.js
+[net] 200 http://127.0.0.1:8202/runtime/openrouter-connect.js
+[net] 200 http://127.0.0.1:8202/runtime/byok.js
+[net] 200 http://127.0.0.1:8202/favicon.svg
+[net] 200 http://127.0.0.1:8202/runtime/model.js
+[net] 200 http://127.0.0.1:8202/runtime/cruse.js
+[net] 200 http://127.0.0.1:8202/runtime/trusted-types.js
+[net] 200 http://127.0.0.1:8202/runtime/cruse-render.js
+[net] 200 http://127.0.0.1:8202/runtime/remote.js
+[net] 200 http://127.0.0.1:8202/runtime/runner.js
+[net] 200 http://127.0.0.1:8202/runtime/mcp.js
+[net] 200 http://127.0.0.1:8202/runtime/turn-status.js
+[net] 200 http://127.0.0.1:8202/runtime/enter-key.js
+[net] 200 http://127.0.0.1:8202/runtime/turn-control.js
+[net] 200 http://127.0.0.1:8202/runtime/web-crypto.js
+[net] 200 http://127.0.0.1:8202/runtime/execution-stream.js
+[net] 200 http://127.0.0.1:8202/runtime/action-transport.js
+[net] 200 http://127.0.0.1:8202/runtime/generated/validation.gen.mjs
+[net] 200 http://127.0.0.1:8202/runtime/in-use-line.js
+[net] 200 http://127.0.0.1:8202/runtime/generated/graph.gen.mjs
+[net] 200 http://127.0.0.1:8202/runtime/llm.js
+[net] 200 http://127.0.0.1:8202/runtime/sandbox.js
+[net] 200 http://127.0.0.1:8202/runtime/form-actions.js
+[net] 200 http://127.0.0.1:8202/runtime/discovered-actions.js
+[net] 200 http://127.0.0.1:8202/runtime/provider-http-error.js
+[net] 200 http://127.0.0.1:8202/runtime/provider-error.js
+[net] 200 http://127.0.0.1:8202/agent-manifest.json
+[net] 200 http://127.0.0.1:8202/gentle_notice_mesh.network.json
+[net] 200 http://127.0.0.1:8202/links.json
+[net] 200 http://127.0.0.1:8202/site-actions.js
+[t+2.9s] coordinator loaded; kit desk is its insurance partner
+[net] 200 http://127.0.0.1:8794/v1/models
+[net] 204 http://127.0.0.1:8794/v1/models
+[net] 200 http://127.0.0.1:8202/
+[net] 200 http://127.0.0.1:8202/styles.css
+[net] 200 http://127.0.0.1:8202/app.js
+[net] 200 http://127.0.0.1:8202/site.js
+[net] 200 http://127.0.0.1:8202/state.js
+[net] 200 http://127.0.0.1:8202/lib/gentle-notice-core.js
+[net] 200 http://127.0.0.1:8202/links.json
+[net] 200 http://127.0.0.1:8202/runtime/index.js
+[net] 200 http://127.0.0.1:8202/runtime/trace.js
+[net] 200 http://127.0.0.1:8202/runtime/kernel.js
+[net] 200 http://127.0.0.1:8202/runtime/hocon.js
+[net] 200 http://127.0.0.1:8202/runtime/actions.js
+[net] 200 http://127.0.0.1:8202/runtime/engine.js
+[scripted-model #1] tools=[] toolResults=0 bodyKeys= msgs=0
+[net] 200 http://127.0.0.1:8202/runtime/ui.js
+[net] 200 http://127.0.0.1:8202/runtime/otari-connect.js
+[net] 200 http://127.0.0.1:8202/runtime/byok.js
+[net] 200 http://127.0.0.1:8202/runtime/openrouter-connect.js
+[net] 200 http://127.0.0.1:8202/runtime/model.js
+[net] 200 http://127.0.0.1:8202/runtime/generated/validation.gen.mjs
+[net] 200 http://127.0.0.1:8202/runtime/generated/graph.gen.mjs
+[net] 200 http://127.0.0.1:8202/runtime/llm.js
+[net] 200 http://127.0.0.1:8202/runtime/sandbox.js
+[net] 200 http://127.0.0.1:8202/runtime/remote.js
+[net] 200 http://127.0.0.1:8202/runtime/mcp.js
+[net] 200 http://127.0.0.1:8202/runtime/cruse.js
+[net] 200 http://127.0.0.1:8202/runtime/runner.js
+[net] 200 http://127.0.0.1:8202/runtime/turn-status.js
+[net] 200 http://127.0.0.1:8202/runtime/execution-stream.js
+[net] 200 http://127.0.0.1:8202/runtime/web-crypto.js
+[net] 200 http://127.0.0.1:8202/runtime/action-transport.js
+[net] 200 http://127.0.0.1:8202/runtime/turn-control.js
+[net] 200 http://127.0.0.1:8202/runtime/cruse-render.js
+[net] 200 http://127.0.0.1:8202/runtime/in-use-line.js
+[net] 200 http://127.0.0.1:8202/runtime/enter-key.js
+[net] 200 http://127.0.0.1:8202/runtime/trusted-types.js
+[net] 200 http://127.0.0.1:8202/favicon.svg
+[net] 200 http://127.0.0.1:8202/runtime/provider-error.js
+[net] 200 http://127.0.0.1:8202/runtime/form-actions.js
+[net] 200 http://127.0.0.1:8202/runtime/provider-http-error.js
+[net] 200 http://127.0.0.1:8202/runtime/discovered-actions.js
+[net] 200 http://127.0.0.1:8202/agent-manifest.json
+[net] 200 http://127.0.0.1:8794/agent-manifest.json
+[net] 200 http://127.0.0.1:8202/gentle_notice_mesh.network.json
+[net] 200 http://127.0.0.1:8202/links.json
+[net] 200 http://127.0.0.1:8202/site-actions.js
+[ui] status: Assistant connected to this page. | Ready when you are.
+[net] 204 http://127.0.0.1:8794/v1/models
+[net] 200 http://127.0.0.1:8794/v1/models
+[scripted-model #2] tools=[situation_analyst, organisation_scout, packet_guardian, website_build_checklist, website_fetch_checklist, website_prepare_packet, website_get_state, insurance_desk, peers_telco_telco_desk, peers_utility_utility_desk] toolResults=0 bodyKeys=model,messages,stream,tools,tool_choice msgs=2
+[scripted-model] front guide delegates to kit-desk partner tool: insurance_desk
+[net] 204 http://127.0.0.1:8794/v1/chat/completions
+[net] 200 http://127.0.0.1:8794/v1/chat/completions
+[ui] consent card: 🔗 Contact Example Insurance bereavement desk on your behalf? | 127.0.0.1:8201 · est. ~212 tokens | “relationship: spouse; categories: insurance; country: Indonesia; death certificate: yes; will: no; timeframe: within-a-month” | Allow | Always allow | Decline
+[proof] consent card names the kit-desk origin with complete payload
+[ui] clicked Allow
+[net] 200 http://127.0.0.1:8201/agent-manifest.json
+[net] 200 http://127.0.0.1:8201/insurance_desk.network.json
+[net] 200 http://127.0.0.1:8201/links.json
+[net] 200 http://127.0.0.1:8201/bridge/action-bridge.html
+[net] 200 http://127.0.0.1:8201/runtime/action-bridge.js
+[net] 200 http://127.0.0.1:8201/runtime/action-transport.js
+[net] 200 http://127.0.0.1:8201/runtime/form-actions.js
+[net] 200 http://127.0.0.1:8201/runtime/discovered-actions.js
+[net] 200 http://127.0.0.1:8201/runtime/actions.js
+[net] 200 http://127.0.0.1:8201/runtime/trusted-types.js
+[net] 200 http://127.0.0.1:8201/runtime/web-crypto.js
+[net] 200 http://127.0.0.1:8201/bridge/agent-manifest.json
+[net] 200 http://127.0.0.1:8201/bridge/bridge-actions.js
+[net] 200 http://127.0.0.1:8201/site-actions.js
+[net] 200 http://127.0.0.1:8201/gentle-notice-core.js
+[scripted-model #3] tools=[website_get_bereavement_rules, website_get_org_state] toolResults=0 bodyKeys=model,messages,stream,tools,tool_choice msgs=2
+[scripted-model] desk agent calls grounded website_get_bereavement_rules
+[net] 200 http://127.0.0.1:8794/v1/chat/completions
+[net] 200 http://127.0.0.1:8201/bridge/action-bridge.html
+[net] 200 http://127.0.0.1:8201/runtime/action-bridge.js
+[net] 200 http://127.0.0.1:8201/runtime/action-transport.js
+[net] 200 http://127.0.0.1:8201/runtime/form-actions.js
+[net] 200 http://127.0.0.1:8201/runtime/actions.js
+[net] 200 http://127.0.0.1:8201/runtime/discovered-actions.js
+[net] 200 http://127.0.0.1:8201/runtime/trusted-types.js
+[net] 200 http://127.0.0.1:8201/runtime/web-crypto.js
+[net] 200 http://127.0.0.1:8201/bridge/agent-manifest.json
+[net] 200 http://127.0.0.1:8201/bridge/bridge-actions.js
+[net] 200 http://127.0.0.1:8201/site-actions.js
+[net] 200 http://127.0.0.1:8201/gentle-notice-core.js
+[net] 200 http://127.0.0.1:8201/rules.json
+[scripted-model #4] tools=[website_get_bereavement_rules, website_get_org_state] toolResults=1 bodyKeys=model,messages,stream,tools,tool_choice msgs=4
+[net] 200 http://127.0.0.1:8794/v1/chat/completions
+[scripted-model #5] tools=[situation_analyst, organisation_scout, packet_guardian, website_build_checklist, website_fetch_checklist, website_prepare_packet, website_get_state, insurance_desk, peers_telco_telco_desk, peers_utility_utility_desk] toolResults=1 bodyKeys=model,messages,stream,tools,tool_choice msgs=4
+[net] 200 http://127.0.0.1:8794/v1/chat/completions
+[ui] chat transcript (tail):
+I ask each organisation's own desk only after you approve a consent card, and deterministic code builds the checklist. The demo organisations are fictional; this is preparation help, not legal advice.
+I am the spouse, in Indonesia. We have the death certificate and no will. Please ask the Example Insurance desk what it needs.
+🔗 Contact Example Insurance bereavement desk on your behalf?
+127.0.0.1:8201 · est. ~212 tokens
+“relationship: spouse; categories: insurance; country: Indonesia; death certificate: yes; will: no; timeframe: within-a-month”
+✓ Allowed
+
+Here is what the Example Insurance desk returned.
+
+Example Insurance — Bereavement Desk (fictional example) checklist. First: Notify the insurer and ask for the claim reference Documents: Death certificate (certified copy); Your own identity document; Statement of heirs / beneficiary proof. Steps: Notify the insurer and ask for the claim reference → Submit the claim through the insurer's own channel with identity details entered there only → Confirm who the payout goes to and the estate process. Preparation checklist from the organisation's published rules. Not legal advice; the organisation verifies identity and documents itself.
+[proof] no raw JSON in chat
+[t+8.9s] screenshot saved docs/evidence/org-kit-proof.png
+ORG-KIT PROOF: PASS (one JSON -> generated desk -> separate origin -> CORS -> agent + grounded action -> readable checklist; scripted local model, not a real model; not external adoption)

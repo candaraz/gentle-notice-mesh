@@ -33,7 +33,13 @@ the mesh.
 > manifest/network fetched cross-origin, peer agent runs in the caller's
 > browser and calls its grounded `website_get_bereavement_rules` action
 > through the bridge iframe on the desk origin, deterministic checklist
-> returned. Evidence: `docs/evidence/agent-to-agent-production-*.log`.
+> returned. Evidence: `docs/evidence/agent-to-agent-production-*.log` (all three desks,
+desktop + mobile, allow + decline). Consent cards show the complete payload
+as a readable table — no raw JSON anywhere in the user interface. The
+organisation kit is proven end-to-end (`tools/org-kit-proof.mjs`): one rules
+JSON generates a fictional Example Insurance desk that joins the mesh from
+its own origin. Screenshots: `docs/evidence/screenshots/`; video storyboard:
+`docs/VIDEO-STORYBOARD.md`.
 
 ## How it works
 

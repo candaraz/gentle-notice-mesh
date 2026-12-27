@@ -44,7 +44,8 @@ function situationRows(fields) {
     ["Your relationship", label(RELATIONSHIP_LABELS, fields.relationship)],
     ["Held in their name",
       (fields.categories ?? []).map((c) => label(CATEGORY_LABELS, c)).join(", ") || "Nothing selected"],
-    ["Country", fields.country ?? "Not stated"],
+    ["Country", fields.country
+      ? fields.country.replace(/\b\w/g, (c) => c.toUpperCase()) : "Not stated"],
     ["Will exists", label(YES_NO_LABELS, fields.hasWill)],
     ["Death certificate available", label(YES_NO_LABELS, fields.hasDeathCertificate)],
     ["When they died", fields.timeframe ? label(TIMEFRAME_LABELS, fields.timeframe) : "Not stated"],
@@ -95,7 +96,8 @@ function askModal({ title, bodyHtml, allowLabel = "Allow contact", denyLabel = "
     allow.textContent = allowLabel;
     deny.textContent = denyLabel;
     backdrop.hidden = false;
-    allow.focus();
+    backdrop.querySelector(".modal").scrollTop = 0;
+    deny.focus({ preventScroll: true });
     const done = (value) => {
       backdrop.hidden = true;
       allow.onclick = deny.onclick = null;

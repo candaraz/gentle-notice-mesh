@@ -193,3 +193,26 @@ Muse will verify whichever layout is deployed.
 - Remaining: real-model check (separate approval), screenshots, video
   (<2 min, Han's own voice), Devpost draft polish, final submission only
   with Han's explicit approval.
+
+## Refinement 27 Dec 2026 (evening)
+
+- No raw JSON in any user surface: consent payload, minimised situation,
+  packet and audit trail render as readable tables/lists; checklist shows
+  plain-word status, conditions, dependencies and relative deadlines.
+  Scripted-model evidence replies format checklists as text and are labelled
+  "SCRIPTED LOCAL MODEL (test double, NOT a real model)".
+- Consent completeness: deterministic consent card lists all six category
+  fields + origin + summary; agent partner request format fixed in the guide
+  instructions to all six fields under 140 chars so the runtime consent card
+  shows the complete payload untruncated (asserted in proof).
+- E2E production matrix PASS 12/12: bank/telco/utility x desktop/mobile x
+  allow/decline (`docs/evidence/agent-to-agent-production-<desk>-<vp>-<mode>.log`).
+- Organisation kit proof PASS (`tools/org-kit-proof.mjs`, ~9 s): fictional
+  Example Insurance desk generated from examples/org.example.json, separate
+  origin, CORS, consent, bridge grounded action, readable checklist. Kit bugs
+  fixed: rules-view.js quoting/XSS escaping, desk CSP loopback router.
+  Generated desk committed at examples/insurance-desk/. Not external adoption.
+- Screenshots desktop+mobile in docs/evidence/screenshots/ (live demo,
+  deterministic flow). Storyboard docs/VIDEO-STORYBOARD.md (Han's own voice).
+- Tests 20/20. Real-model check still NOT run (separate approval + $0 route
+  research reported to Han). No freeze, no submission.

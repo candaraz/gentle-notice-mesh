@@ -217,6 +217,7 @@ async function main() {
   } catch { /* no VM CA: plain Chrome trust store */ }
   const chrome = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${CDP_PORT}`,
     "--no-first-run", "--disable-gpu", "--no-sandbox", "--disable-popup-blocking",
+    ...(process.env.WINDOW_SIZE ? [`--window-size=${process.env.WINDOW_SIZE}`] : []),
     ...(fwd ? ["--proxy-server=http://127.0.0.1:8793", "--proxy-bypass-list=127.0.0.1;localhost"] : []),
     `--user-data-dir=/tmp/gnm-proof-${MODE}`,
     "about:blank"], { stdio: "ignore", env: { ...process.env, HOME: chromeHome } });
@@ -281,7 +282,7 @@ async function main() {
     await waitFor("document.querySelector('.ns-consent [data-d]')", "partner consent card");
     say("[ui] consent card shown: " + String(await evaluate(
       "document.querySelector('.ns-consent').innerText.replace(/\\n/g,' | ').slice(0,300)")));
-    const peerReqBefore = requests.filter((u) => /githack|esm\.sh|127\.0\.0\.1:810[123]/.test(u)).length;
+    const peerReqBefore = requests.filter((u) => /pages\.dev|127\.0\.0\.1:810[123]/.test(u)).length;
     say(`[proof] peer-origin requests BEFORE consent decision: ${peerReqBefore}`);
     await evaluate(`document.querySelector('.ns-consent [data-d="${MODE === "allow" ? "allow" : "decline"}"]').click()`);
     say(`[ui] clicked ${MODE === "allow" ? "Allow" : "Decline"}`);
@@ -305,12 +306,14 @@ async function main() {
     } else {
       await new Promise((r) => setTimeout(r, 6000));
     }
-    const peerReqs = requests.filter((u) => /githack|esm\.sh|127\.0\.0\.1:810[123]/.test(u));
+    const peerReqs = requests.filter((u) => /pages\.dev|127\.0\.0\.1:810[123]/.test(u));
     say(`[proof] peer-origin requests total: ${peerReqs.length}`);
     peerReqs.forEach((u) => say(`[proof]   ${u}`));
     const chat = String(await evaluate("document.querySelector('#ns-msgs').innerText"));
     say("[ui] chat transcript (tail):\n" + chat.slice(-1800));
     if (MODE === "allow") {
+      await evaluate("document.querySelector('#assistant').scrollIntoView()");
+      await new Promise((r) => setTimeout(r, 600));
       const shot = await send("Page.captureScreenshot", { format: "png" });
       await mkdir(EVIDENCE, { recursive: true });
       await writeFile(join(EVIDENCE, PRODUCTION ? "agent-to-agent-production-allow.png" : "agent-to-agent-allow.png"),

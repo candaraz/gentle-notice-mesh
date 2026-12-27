@@ -1,0 +1,139 @@
+=== Agent-to-agent proof (allow) — scripted LOCAL model, real runtime, real cross-origin desks ===
+coordinator: https://candaraz.github.io/gentle-notice-mesh/ (PUBLIC deployment; desks on Cloudflare Pages origins)
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/styles.css
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/app.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/state.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/lib/gentle-notice-core.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/site.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/index.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/favicon.svg
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/trace.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/links.json
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/engine.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/actions.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/hocon.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/ui.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/otari-connect.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/openrouter-connect.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/byok.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/kernel.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/llm.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/sandbox.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/remote.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/model.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/turn-control.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/cruse.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/action-transport.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/runner.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/mcp.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/web-crypto.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/cruse-render.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/execution-stream.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/in-use-line.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/enter-key.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/turn-status.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/trusted-types.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/generated/graph.gen.mjs
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/provider-error.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/generated/validation.gen.mjs
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/provider-http-error.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/discovered-actions.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/form-actions.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/agent-manifest.json
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/gentle_notice_mesh.network.json
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/links.json
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/site-actions.js
+[ui] runtime loaded; filling BYOK panel with scripted local router
+[net] 204 http://127.0.0.1:8792/v1/models
+[net] 200 http://127.0.0.1:8792/v1/models
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/styles.css
+[scripted-model #1] agent=other tools=[] toolResults=0
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/app.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/site.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/lib/gentle-notice-core.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/state.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/index.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/engine.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/trace.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/ui.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/kernel.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/hocon.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/actions.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/byok.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/openrouter-connect.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/otari-connect.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/llm.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/sandbox.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/remote.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/runner.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/mcp.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/model.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/cruse.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/execution-stream.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/turn-control.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/action-transport.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/web-crypto.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/cruse-render.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/turn-status.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/in-use-line.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/enter-key.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/trusted-types.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/generated/graph.gen.mjs
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/generated/validation.gen.mjs
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/provider-error.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/provider-http-error.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/form-actions.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/discovered-actions.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/links.json
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/agent-manifest.json
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/favicon.svg
+[net] 200 http://127.0.0.1:8792/agent-manifest.json
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/gentle_notice_mesh.network.json
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/links.json
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/site-actions.js
+[ui] sending category-only request to front guide
+[net] 204 http://127.0.0.1:8792/v1/models
+[net] 200 http://127.0.0.1:8792/v1/models
+[scripted-model #2] agent=gentle_notice_guide (FRONT) tools=[situation_analyst, organisation_scout, packet_guardian, website_build_checklist, website_fetch_checklist, website_prepare_packet, website_get_state, peers_bank_bank_desk, peers_telco_telco_desk, peers_utility_utility_desk] toolResults=0
+[scripted-model] front guide delegates to partner tool: peers_bank_bank_desk
+[net] 204 http://127.0.0.1:8792/v1/chat/completions
+[net] 200 http://127.0.0.1:8792/v1/chat/completions
+[ui] consent card shown: 🔗 Contact Demo Bank bereavement desk on your behalf? | gentle-notice-bank.pages.dev · est. ~242 tokens | “Category-only situation: relationship spouse, categories bank, country Indonesia, death certificate available, no will. Please return your b” | Allow | Always allow | Decline
+[proof] peer-origin requests BEFORE consent decision: 0
+[ui] clicked Allow
+[net] 200 https://gentle-notice-bank.pages.dev/peers/bank/agent-manifest.json
+[net] 200 https://gentle-notice-bank.pages.dev/peers/bank/bank_desk.network.json
+[net] 200 https://gentle-notice-bank.pages.dev/peers/bank/links.json
+[net] 200 https://gentle-notice-bank.pages.dev/peers/bank/bridge/action-bridge
+[scripted-model #3] agent=bank_desk_agent (PEER) tools=[website_get_bereavement_rules, website_get_org_state] toolResults=0
+[scripted-model] peer agent calls its grounded action website_get_bereavement_rules via bridge
+[net] 204 http://127.0.0.1:8792/v1/chat/completions
+[net] 200 http://127.0.0.1:8792/v1/chat/completions
+[net] 200 https://gentle-notice-bank.pages.dev/peers/bank/bridge/action-bridge
+[scripted-model #4] agent=bank_desk_agent (PEER) tools=[website_get_bereavement_rules, website_get_org_state] toolResults=1
+[scripted-model] peer agent received grounded result (2726 chars), answering
+[net] 200 http://127.0.0.1:8792/v1/chat/completions
+[scripted-model #5] agent=gentle_notice_guide (FRONT) tools=[situation_analyst, organisation_scout, packet_guardian, website_build_checklist, website_fetch_checklist, website_prepare_packet, website_get_state, peers_bank_bank_desk, peers_telco_telco_desk, peers_utility_utility_desk] toolResults=1
+[scripted-model] front guide received partner result (1210 chars), answering
+[net] 200 http://127.0.0.1:8792/v1/chat/completions
+[proof] peer-origin requests total: 7
+[proof]   https://gentle-notice-bank.pages.dev/peers/bank/agent-manifest.json
+[proof]   https://gentle-notice-bank.pages.dev/peers/bank/bank_desk.network.json
+[proof]   https://gentle-notice-bank.pages.dev/peers/bank/links.json
+[proof]   https://gentle-notice-bank.pages.dev/peers/bank/bridge/action-bridge.html
+[proof]   https://gentle-notice-bank.pages.dev/peers/bank/bridge/action-bridge
+[proof]   https://gentle-notice-bank.pages.dev/peers/bank/bridge/action-bridge.html
+[proof]   https://gentle-notice-bank.pages.dev/peers/bank/bridge/action-bridge
+[ui] chat transcript (tail):
+ to each one. Tell me the situation in categories only — your relationship, which kinds of accounts they had, and whether you have the death certificate or a will. Never share names or document or account numbers here. I ask each organisation's own desk only after you approve a consent card, and deterministic code builds the checklist. The demo organisations are fictional; this is preparation help, not legal advice.
+I am the spouse. My partner had a bank account in Indonesia. We have the death certificate and no will. Please ask the Demo Bank desk what it needs.
+🔗 Contact Demo Bank bereavement desk on your behalf?
+gentle-notice-bank.pages.dev · est. ~242 tokens
+“Category-only situation: relationship spouse, categories bank, country Indonesia, death certificate available, no will. Please return your b”
+✓ Allowed
+
+Here is what the Demo Bank desk returned for your category-only situation. {"cruse":1,"text":"Demo Bank bereavement desk (fictional demo) checklist result: {\"action\":\"https://gentle-notice-bank.pages.dev/peers/bank/bank_desk#get_bereavement_rules\",\"requestId\":\"085e93f7-b9a8-40c7-a035-29f50a40d1f1:0\",\"status\":\"succeeded\",\"result\":{\"ok\":true,\"organisation\":\"Demo Bank — Bereavement Desk\",\"demo\":true,\"situation\":{\"relationship\":\"spouse\",\"categories\":[\"bank\"],\"country\":\"indonesia\",\"hasWill\":\"no\",\"hasDeathCertificate\":\"yes\",\"timeframe\":null,\"summary\":\"spouse of the deceased; categories: bank; country: indonesia; will: no; death certificate: yes\",\"piiRemoved\":[],\"adversarialFlags\":[]},\"checklist\":{\"organisation\":\"Demo Bank — Bereavement Desk\",\"category\":\"bank\",\"officialChannel\":\"Branch visit or the bank's official bereavement phone line (demo).\",\"deadlineNote\":\"No fixed deadline in this demo guidan
+[proof] screenshot saved docs/evidence/agent-to-agent-production-allow.png
+AGENT-TO-AGENT ALLOW PROOF: PASS (consent gate, cross-origin peer network, peer grounded action, result returned)

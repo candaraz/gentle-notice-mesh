@@ -19,19 +19,21 @@ the mesh.
 > **Honest status:** live prototype at
 > https://candaraz.github.io/gentle-notice-mesh/ — demo organisations are
 > fictional and clearly labelled; guidance is generic, not legal advice, and
-> nothing is submitted anywhere. The official conformance checker was run
-> in bubblewrap namespace isolation (no credentials, read-only mounts):
-> `--files-only` against a local copy reports **"The files meet the Stage 1
-> criteria"** (all file checks PASS; S2 warns only because local is http).
-> The scripted page check could not finish in that sandbox — Chrome is
-> killed by SIGTRAP inside a user namespace on this VM — and the public
-> `--files-only` run cannot reach the internet from the sandbox (VM egress
-> needs an authenticated proxy whose credentials we do not pass in). So
-> **no full conformance PASS is claimed**; the real-model check has not
-> been run. Evidence: `docs/evidence/`. Cross-origin interoperability is
-> proven in a real browser against the live site: deny = zero peer
-> requests; allow = rules fetched from all three CDN origins and three
-> checklists rendered (`docs/evidence/interop-log.txt`).
+> nothing is submitted anywhere. The three demo desks each live on their own
+> Cloudflare Pages origin (gentle-notice-bank / -telco / -utility .pages.dev),
+> so consent, CORS and the action bridge run genuinely cross-origin in
+> production. The official conformance checker (pinned to audited commit
+> a5efcf5) runs in GitHub Actions against the public deployment on every
+> push: **scripted-only PASS** — all file checks and page checks P1/P3/P4/
+> P5/P6 pass. The real-model request is skipped in that mode, so this is
+> **not a full conformance PASS claim**; the real-model check has not been
+> run. Agent-to-agent interoperability is proven against the public
+> deployment with a scripted local model (labelled as such; not a real
+> model): consent card first, decline = zero peer requests, allow = peer
+> manifest/network fetched cross-origin, peer agent runs in the caller's
+> browser and calls its grounded `website_get_bereavement_rules` action
+> through the bridge iframe on the desk origin, deterministic checklist
+> returned. Evidence: `docs/evidence/agent-to-agent-production-*.log`.
 
 ## How it works
 
@@ -72,7 +74,7 @@ dependencies):
 |---|---|
 | `docs/agent-manifest.json` | Network index, router (Otari, `mock: false`), closed peer policy, actions with effect marks |
 | `docs/gentle_notice_mesh.network.json` | Neuro SAN data-model network: `gentle_notice_guide` front agent, 3 specialists, `website_*` toolbox entries, partner desk URLs as tools, explicit `sly_data` field allowlists |
-| `docs/links.json` | Binds `bank_desk` / `telco_desk` / `utility_desk` to their peer network URLs on three different free CDN origins |
+| `docs/links.json` | Binds `bank_desk` / `telco_desk` / `utility_desk` to their peer network URLs on three separate Cloudflare Pages origins |
 | `docs/runtime/` | Reference open-agentic-web browser runtime (Apache-2.0), one documented edit: minified LangChain bundle removed (see Attribution) |
 | `docs/site.js`, `docs/site-actions.js`, `docs/state.js` | Assistant mount, grounded `website_*` actions, shared page state |
 | `docs/bridge/` | Action bridge sharing a static public read with other agent sites |
@@ -80,9 +82,11 @@ dependencies):
 | `docs/peers/{bank,telco,utility}/` | Demo organisation desks, each with its own manifest, network, `rules.json`, page and site actions |
 | `docs/.well-known/nsdeploy.json` | Discovery metadata |
 
-Demo desks are folders in this repo, but the coordinator reaches them
-through three different free CDN origins (jsDelivr, Statically, githack), so
-consent, CORS and the action bridge are exercised genuinely cross-origin.
+Demo desks are folders in this repo, deployed as three separate
+Cloudflare Pages sites (gentle-notice-bank.pages.dev,
+gentle-notice-telco.pages.dev, gentle-notice-utility.pages.dev), so
+consent, CORS and the action bridge are exercised genuinely cross-origin
+in production.
 In production each organisation hosts its desk on its own origin; the
 organisation kit (below) generates exactly that.
 
@@ -110,14 +114,14 @@ node tools/serve.mjs 8080 docs
 ```
 
 The deterministic demo works immediately (it fetches desk rules from the
-CDN origins in `links.json`; add `?peer=local` to use the local peer folders
+desk origins in `links.json`; add `?peer=local` to use the local peer folders
 instead). For the agent conversation, add your own API key in the
 assistant's AI model settings and chat.
 
 ## Testing
 
 ```sh
-node --test                 # 17 tests: core, validator, org kit, runtime integration
+node --test                 # 18 tests: core, validator, org kit, runtime integration
 node tools/validate.mjs docs
 ```
 
@@ -129,9 +133,8 @@ SHA-256 test vectors, hash-chain tamper detection, structural validation of
 the main site and all three peers, and org-kit generation. The validator is
 our own structural self-check written from the spec text. The official
 checker results and their limits are in the status note above and
-`docs/evidence/`; a full PASS still needs its page check (scripted and
-real-model) against the public deployment from a network that can reach
-it.
+`docs/evidence/`; the scripted page check passes in CI, and a full PASS
+still needs the real-model request, which has not been run.
 
 ## Privacy and safety, briefly
 

@@ -163,3 +163,33 @@ outside docs/peers/<desk>; if Pages output is only that folder the import
 breaks. Safer output directory: docs (whole site) with project names
 above; desk URL then is https://<project>.pages.dev/peers/bank/bank_desk.
 Muse will verify whichever layout is deployed.
+
+## Update 27 Dec 2026 (Cloudflare Pages desks + production proof)
+
+- Han created three Cloudflare Pages projects from this repo (output
+  `docs`, GitHub access limited to this repo): gentle-notice-bank,
+  gentle-notice-telco, gentle-notice-utility .pages.dev. Peer URLs,
+  links.json, allowed_peers and coordinator CSP frame-src rewired from
+  the CDN origins to these; desk bridge stays `./bridge/action-bridge.html`
+  on each desk origin; partner tool names are distinct
+  (peers_bank_bank_desk / peers_telco_telco_desk /
+  peers_utility_utility_desk).
+- Official checker scripted-only PASS in GitHub Actions against the
+  public deployment (all file checks + P1/P3/P4/P5/P6). Real-model check
+  NOT run (Han's separate approval); no full PASS claimed.
+- Production agent-to-agent proof (`PRODUCTION=1 node
+  tools/agent-to-agent-proof.mjs allow|decline`, scripted LOCAL model
+  labelled as such): consent card naming gentle-notice-bank.pages.dev,
+  0 peer requests before decision and after Decline; after Allow the
+  bank manifest/network/links fetched cross-origin, peer agent ran in
+  the caller browser, called grounded `website_get_bereavement_rules`
+  through the bridge iframe on the desk origin (status succeeded),
+  deterministic checklist returned. Evidence:
+  docs/evidence/agent-to-agent-production-{allow,decline}.log + .png.
+  Verified at desktop 1280x900 and mobile 390x844 viewports; assistant
+  status reads "Assistant connected to this page." (initial copy no
+  longer pre-announces a load failure).
+- Tests 18/18, structural validator PASS, secret scan clean. Cost $0.
+- Remaining: real-model check (separate approval), screenshots, video
+  (<2 min, Han's own voice), Devpost draft polish, final submission only
+  with Han's explicit approval.

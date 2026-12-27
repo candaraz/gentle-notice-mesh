@@ -20,6 +20,18 @@ import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const MODE = process.argv[2] === "decline" ? "decline" : "allow";
+// DESK=bank|telco|utility selects which production desk to prove;
+// VIEWPORT=mobile uses a 390x844 window (default desktop 1280x900).
+const DESKS = {
+  bank: { key: "bank", name: "Demo Bank", category: "bank",
+    host: "gentle-notice-bank.pages.dev", tool: "peers_bank_bank_desk" },
+  telco: { key: "telco", name: "Demo Telco & ISP", category: "telco",
+    host: "gentle-notice-telco.pages.dev", tool: "peers_telco_telco_desk" },
+  utility: { key: "utility", name: "Demo Utility", category: "utility",
+    host: "gentle-notice-utility.pages.dev", tool: "peers_utility_utility_desk" },
+};
+const DESK = DESKS[process.env.DESK] || DESKS.bank;
+const MOBILE = process.env.VIEWPORT === "mobile";
 // LOCAL_DESKS=1: serve the three desks from three separate loopback origins
 // (8101/8102/8103) and rewrite the coordinator's peer URLs to them. This
 // proves the runtime mechanism end-to-end (consent, cross-origin network
@@ -93,7 +105,7 @@ const model = createServer((req, res) => {
     const sys = msgs.filter((m) => m.role === "system").map((m) => m.content).join("\n");
     const tools = (body.tools || []).map((t) => t.function?.name).filter(Boolean);
     const toolResults = msgs.filter((m) => m.role === "tool");
-    const agent = /bereavement desk agent for Demo Bank/.test(sys) ? "bank_desk_agent (PEER)"
+    const agent = /bereavement desk agent for Demo/.test(sys) ? `${DESK.key}_desk_agent (PEER)`
       : /GentleNotice Mesh guide/.test(sys) ? "gentle_notice_guide (FRONT)" : "other";
     say(`[scripted-model #${modelCalls}] agent=${agent} tools=[${tools.join(", ")}] toolResults=${toolResults.length}`);
     const reply = (message, finish = "stop") => {
@@ -111,36 +123,74 @@ const model = createServer((req, res) => {
       tool_calls: [{ id: `call_${modelCalls}`, type: "function",
         function: { name, arguments: JSON.stringify(args) } }] }, "tool_calls");
 
-    if (agent.startsWith("bank_desk_agent")) {
+    if (agent.endsWith("_desk_agent (PEER)")) {
       if (!toolResults.length && tools.includes("website_get_bereavement_rules")) {
         say("[scripted-model] peer agent calls its grounded action website_get_bereavement_rules via bridge");
         return call("website_get_bereavement_rules", {
-          relationship: "spouse", categories: ["bank"], country: "Indonesia",
+          relationship: "spouse", categories: [DESK.category], country: "Indonesia",
           has_death_certificate: "yes", has_will: "no" });
       }
       const last = toolResults.at(-1)?.content || "";
       say(`[scripted-model] peer agent received grounded result (${last.length} chars), answering`);
-      return reply({ role: "assistant",
-        content: `Demo Bank bereavement desk (fictional demo) checklist result: ${last.slice(0, 900)}` });
+      return reply({ role: "assistant", content: formatDeskAnswer(last) });
     }
     if (agent.startsWith("gentle_notice_guide")) {
       if (!toolResults.length) {
         const known = ["situation_analyst", "organisation_scout", "packet_guardian",
           "website_build_checklist", "website_fetch_checklist",
           "website_prepare_packet", "website_get_state"];
-        const partner = tools.find((t) => !known.includes(t)); // first partner = bank desk
+        const partner = tools.find((t) => t === DESK.tool) ||
+          tools.find((t) => !known.includes(t));
         say(`[scripted-model] front guide delegates to partner tool: ${partner}`);
         return call(partner, { request:
-          "Category-only situation: relationship spouse, categories bank, country Indonesia, death certificate available, no will. Please return your bereavement checklist. No names or numbers." });
+          `Category-only situation — relationship: spouse; categories: ${DESK.category}; country: Indonesia; death certificate: yes; will: no; timeframe: within-a-month. Please return your bereavement checklist. No names or numbers.` });
       }
       const last = toolResults.at(-1)?.content || "";
       say(`[scripted-model] front guide received partner result (${last.length} chars), answering`);
       return reply({ role: "assistant",
-        content: `Here is what the Demo Bank desk returned for your category-only situation. ${last.slice(0, 900)}` });
+        content: `Here is what the ${DESK.name} desk returned for your category-only situation.\n\n${extractDeskText(last)}` });
     }
     return reply({ role: "assistant", content: "Scripted local model: no rule for this agent." });
   });
 });
+
+// Render a grounded checklist result as readable text. The scripted model
+// must never echo raw JSON into the chat (a real model summarises; this
+// test double formats deterministically and says so).
+function parseMaybeJson(text) {
+  try { return JSON.parse(text); } catch { return null; }
+}
+function findChecklist(value, depth = 0) {
+  if (!value || depth > 6) return null;
+  if (typeof value === "string") return findChecklist(parseMaybeJson(value), depth + 1);
+  if (typeof value !== "object") return null;
+  if (value.checklist?.documents) return value.checklist;
+  for (const v of Object.values(value)) {
+    const found = findChecklist(v, depth + 1);
+    if (found) return found;
+  }
+  return null;
+}
+const STATUS_TEXT = { prepare: "prepare", ready: "ready",
+  "to-obtain-first": "obtain this first", "to-locate": "locate if it exists",
+  "blocked-until-death-certificate": "waiting for the death certificate" };
+function formatDeskAnswer(toolResultText) {
+  const c = findChecklist(toolResultText);
+  if (!c) return `${DESK.name} bereavement desk (fictional demo): the desk answered, but no checklist could be read from its reply.`;
+  const docs = c.documents.map((d) => `- ${d.label} (${STATUS_TEXT[d.status] || d.status})`).join("\n");
+  const steps = c.steps.map((s, i) =>
+    `${i + 1}. ${s.label} (${STATUS_TEXT[s.status] || s.status})` +
+    (s.deadlineText ? ` ${s.deadlineText}` : "")).join("\n");
+  return `${c.organisation} (fictional demo) — bereavement checklist, built by deterministic code from the desk's published rules.\n` +
+    `First: ${c.firstAction}\n\nDocuments to prepare:\n${docs}\n\nSteps, in order:\n${steps}\n\n` +
+    `Official channel: ${c.officialChannel || "see the organisation"}. ${c.disclaimer}`;
+}
+function extractDeskText(partnerResultText) {
+  const parsed = parseMaybeJson(partnerResultText);
+  const text = parsed?.text || partnerResultText;
+  return String(text).replace(/\{"cruse"[\s\S]*$/, "").trim() ||
+    "The desk answered; see the checklist panel on this page.";
+}
 
 // ---------- CDP driver ---------------------------------------------------
 async function cdpClient() {
@@ -168,7 +218,7 @@ async function main() {
     say("[proof] LOCAL_DESKS: desks on http://127.0.0.1:8101/8102/8103 (separate origins)");
   }
   await new Promise((r) => model.listen(MODEL_PORT, "127.0.0.1", r));
-  say(`=== Agent-to-agent proof (${MODE}) — scripted LOCAL model, real runtime, real cross-origin desks ===`);
+  say(`=== Agent-to-agent proof (${MODE}, desk=${DESK.key}, viewport=${MOBILE ? "mobile 390x844" : "desktop 1280x900"}) — SCRIPTED LOCAL MODEL (test double, NOT a real model; real-model check not run), real runtime, real cross-origin desks ===`);
   say(`coordinator: ${COORDINATOR_URL} (${PRODUCTION ? "PUBLIC deployment; desks on Cloudflare Pages origins" : "local copy of the deployed site; desks remote"})`);
   // --no-sandbox: this VM runs as root, Chrome refuses otherwise. This is
   // our own proof harness against our own site; the official checker is
@@ -217,9 +267,9 @@ async function main() {
   } catch { /* no VM CA: plain Chrome trust store */ }
   const chrome = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${CDP_PORT}`,
     "--no-first-run", "--disable-gpu", "--no-sandbox", "--disable-popup-blocking",
-    ...(process.env.WINDOW_SIZE ? [`--window-size=${process.env.WINDOW_SIZE}`] : []),
+    `--window-size=${process.env.WINDOW_SIZE || (MOBILE ? "390,844" : "1280,900")}`,
     ...(fwd ? ["--proxy-server=http://127.0.0.1:8793", "--proxy-bypass-list=127.0.0.1;localhost"] : []),
-    `--user-data-dir=/tmp/gnm-proof-${MODE}`,
+    `--user-data-dir=/tmp/gnm-proof-${MODE}-${DESK.key}-${MOBILE ? 'mobile' : 'desktop'}`,
     "about:blank"], { stdio: "ignore", env: { ...process.env, HOME: chromeHome } });
   try {
     const ws = new WebSocket(await cdpClient());
@@ -277,7 +327,7 @@ async function main() {
     await new Promise((r) => setTimeout(r, 1500));
     say("[ui] sending category-only request to front guide");
     await evaluate(`(() => { const i = document.querySelector('#ns-input');
-      i.value = 'I am the spouse. My partner had a bank account in Indonesia. We have the death certificate and no will. Please ask the Demo Bank desk what it needs.';
+      i.value = 'I am the spouse. My partner had ${DESK.category} accounts in Indonesia. We have the death certificate and no will. Please ask the ${DESK.name} desk what it needs.';
       document.querySelector('#ns-send').click(); return true; })()`);
     await waitFor("document.querySelector('.ns-consent [data-d]')", "partner consent card");
     say("[ui] consent card shown: " + String(await evaluate(
@@ -291,7 +341,7 @@ async function main() {
       // grounded actions; approve that too (it is part of the consent flow).
       for (let i = 0; i < 40; i++) {
         const done = await evaluate(
-          "/Here is what the Demo Bank desk returned/.test(document.querySelector('#ns-msgs').innerText)");
+          `/Here is what the ${DESK.name} desk returned/.test(document.querySelector('#ns-msgs').innerText)`);
         if (done) break;
         const opened = await evaluate(`(() => {
           const b = [...document.querySelectorAll('#ns-msgs button')]
@@ -300,7 +350,7 @@ async function main() {
         if (opened) say(`[ui] clicked partner-window button: ${opened}`);
         await new Promise((r) => setTimeout(r, 1000));
       }
-      await waitFor("/Here is what the Demo Bank desk returned/.test(document.querySelector('#ns-msgs').innerText)",
+      await waitFor(`/Here is what the ${DESK.name} desk returned/.test(document.querySelector('#ns-msgs').innerText)`,
         "partner result in chat", 60000);
       await new Promise((r) => setTimeout(r, 2000));
     } else {
@@ -316,15 +366,20 @@ async function main() {
       await new Promise((r) => setTimeout(r, 600));
       const shot = await send("Page.captureScreenshot", { format: "png" });
       await mkdir(EVIDENCE, { recursive: true });
-      await writeFile(join(EVIDENCE, PRODUCTION ? "agent-to-agent-production-allow.png" : "agent-to-agent-allow.png"),
-        Buffer.from(shot.result.data, "base64"));
-      say(`[proof] screenshot saved docs/evidence/agent-to-agent-${PRODUCTION ? "production-" : ""}allow.png`);
-      const ok = peerReqBefore === 0 && peerReqs.length > 0 && modelCalls >= 3;
+      const shotName = `agent-to-agent-${PRODUCTION ? "production-" : ""}${DESK.key}-${MOBILE ? "mobile" : "desktop"}-allow.png`;
+      await writeFile(join(EVIDENCE, shotName), Buffer.from(shot.result.data, "base64"));
+      say(`[proof] screenshot saved docs/evidence/${shotName}`);
+      const rawJsonInChat = /\{"cruse"|"checklist":\{|"organisation":/.test(chat);
+      say(rawJsonInChat ? "[proof] FAIL: raw JSON visible in chat"
+        : "[proof] no raw JSON visible in chat; checklist rendered as readable text");
+      const deskReqs = peerReqs.filter((u) => u.includes(DESK.host) || /127\.0\.0\.1:810[123]/.test(u));
+      const ok = peerReqBefore === 0 && deskReqs.length > 0 && modelCalls >= 3 &&
+        !missing.length && !rawJsonInChat;
       say(ok ? "AGENT-TO-AGENT ALLOW PROOF: PASS (consent gate, cross-origin peer network, peer grounded action, result returned)"
              : "AGENT-TO-AGENT ALLOW PROOF: FAIL");
       if (!ok) process.exitCode = 1;
     } else {
-      const ok = peerReqs.length === 0;
+      const ok = peerReqs.length === 0 && !missing.length;
       say(ok ? "AGENT-TO-AGENT DECLINE PROOF: PASS (peer never contacted)"
              : "AGENT-TO-AGENT DECLINE PROOF: FAIL (peer contacted after decline)");
       if (!ok) process.exitCode = 1;
@@ -333,7 +388,9 @@ async function main() {
   } finally {
     chrome.kill("SIGKILL"); site.close(); model.close(); fwd?.close(); deskServers.forEach((s) => s.close());
     await mkdir(EVIDENCE, { recursive: true });
-    await writeFile(join(EVIDENCE, `agent-to-agent-${PRODUCTION ? "production-" : ""}${MODE}.log`), log.join("\n") + "\n");
+    await writeFile(join(EVIDENCE,
+      `agent-to-agent-${PRODUCTION ? "production-" : ""}${DESK.key}-${MOBILE ? "mobile" : "desktop"}-${MODE}.log`),
+      log.join("\n") + "\n");
   }
 }
 main().catch((e) => { say("ERROR: " + e.message); process.exitCode = 1; });

@@ -170,3 +170,35 @@ test("audit receipts hash-chain and tampering is detected", () => {
     i === 1 ? { ...r, detail: { approved: false } } : r);
   assert.ok(!verifyChain(tampered));
 });
+
+test("checklist exposes condition and dependencies for structured display", () => {
+  const s = extractSituation({
+    relationship: "spouse", categories: ["bank"],
+    hasWill: "unknown", hasDeathCertificate: "no",
+  });
+  const c = buildChecklist(s, bankRules);
+  for (const d of c.documents) {
+    assert.equal(typeof d.condition, "string");
+    assert.ok(Array.isArray(d.dependsOn));
+  }
+  for (const step of c.steps) {
+    assert.equal(typeof step.condition, "string");
+    assert.ok(Array.isArray(step.dependsOn));
+  }
+  assert.ok(c.steps.some((x) => x.status === "blocked-until-death-certificate"));
+});
+
+test("consent payload contains exactly the six category fields, nothing hidden", () => {
+  const s = extractSituation({
+    relationship: "spouse", categories: ["bank", "telco"], country: "Indonesia",
+    hasWill: "no", hasDeathCertificate: "yes", timeframe: "within-a-month",
+    notes: "My name is Jane Doe, account number 123456789",
+  });
+  const payload = buildConsentPayload(
+    { name: "Demo Bank", origin: "https://gentle-notice-bank.pages.dev" }, s);
+  assert.deepEqual(Object.keys(payload.fields).sort(),
+    ["categories", "country", "hasDeathCertificate", "hasWill", "relationship", "timeframe"]);
+  assert.equal(payload.origin, "https://gentle-notice-bank.pages.dev");
+  assert.ok(!JSON.stringify(payload).includes("Jane"));
+  assert.ok(!JSON.stringify(payload).includes("123456789"));
+});

@@ -175,6 +175,8 @@ export function buildChecklist(situation, orgRules) {
       id: d.id,
       label: d.label,
       note: d.note ?? null,
+      condition: d.requiredWhen ?? "always",
+      dependsOn: d.dependsOn ?? [],
       // A document the family does not have yet blocks later steps, and
       // the checklist says so instead of pretending everything is ready.
       status:
@@ -221,6 +223,8 @@ export function buildChecklist(situation, orgRules) {
         ? `Aim to do this within about ${s.deadlineDays} days (organisation's published guidance, not a legal deadline).`
         : null,
       note: s.note ?? null,
+      condition: s.requiredWhen ?? "always",
+      dependsOn: s.dependsOn ?? [],
       status: blockedByDeathCert && (s.dependsOn ?? []).includes("death-certificate")
         ? "blocked-until-death-certificate"
         : "ready",

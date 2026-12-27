@@ -100,10 +100,19 @@ button:disabled { opacity: 0.55; cursor: wait; }
 .status.blocked-until-death-certificate { color: var(--blocked); }
 .deadline { color: var(--muted); font-size: 0.9rem; }
 
-pre.packet {
-  white-space: pre-wrap; word-break: break-word; background: #f0ede2;
-  border: 1px solid var(--line); border-radius: 8px; padding: 1rem;
-  font-size: 0.85rem; max-height: 24rem; overflow: auto;
+.field-list {
+  margin: 0.8rem 0; border: 1px solid var(--line); border-radius: 8px;
+  background: #f0ede2; padding: 0.4rem 1rem;
+}
+.field-list > div {
+  display: grid; grid-template-columns: minmax(8rem, 42%) 1fr; gap: 0.8rem;
+  padding: 0.45rem 0; border-bottom: 1px solid var(--line);
+}
+.field-list > div:last-child { border-bottom: none; }
+.field-list dt { color: var(--muted); font-size: 0.9rem; }
+.field-list dd { margin: 0; font-weight: bold; overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .field-list > div { grid-template-columns: 1fr; gap: 0.1rem; }
 }
 
 .chat-log { display: grid; gap: 0.6rem; margin: 1rem 0; }
@@ -130,10 +139,6 @@ a { color: var(--accent); }
   padding: 1.5rem; max-height: 90vh; overflow: auto;
 }
 .modal h2 { margin-top: 0; font-size: 1.25rem; }
-.modal pre {
-  white-space: pre-wrap; word-break: break-word; background: #f0ede2;
-  border: 1px solid var(--line); border-radius: 8px; padding: 0.8rem; font-size: 0.85rem;
-}
 .modal-actions { display: flex; gap: 0.8rem; justify-content: flex-end; margin-top: 1.2rem; }
 .modal-actions .primary { width: auto; margin-top: 0; }
 

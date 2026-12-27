@@ -6,7 +6,7 @@
 // and asks the visitor to confirm the irreversible action before it runs.
 
 import {
-  extractSituation, buildPreparationPacket,
+  extractSituation, buildPreparationPacket, buildChecklist, buildConsentPayload,
 } from "./lib/gentle-notice-core.js";
 import { ORGANISATIONS, state, hooks } from "./state.js";
 
@@ -60,6 +60,29 @@ class SiteActions {
       effect: "read",
       inputSchema: SITUATION_SCHEMA,
       execute: SiteActions.buildChecklist,
+    });
+    actions.register({
+      name: "fetch_checklist",
+      description: "After an organisation desk has answered (or instead of " +
+        "asking it), record that organisation's deterministic checklist on " +
+        "this page: the visitor approves a consent card with the exact " +
+        "origin and category payload, then code fetches the desk's " +
+        "published rules cross-origin and builds the checklist. Call " +
+        "website_build_checklist first. Deny means nothing is fetched.",
+      effect: "read",
+      inputSchema: {
+        type: "object",
+        additionalProperties: false,
+        required: ["organisation"],
+        properties: {
+          organisation: {
+            type: "string",
+            enum: ["bank_desk", "telco_desk", "utility_desk"],
+            description: "Which organisation desk to fetch rules from.",
+          },
+        },
+      },
+      execute: SiteActions.fetchChecklist,
     });
     actions.register({
       name: "prepare_packet",
@@ -116,6 +139,43 @@ class SiteActions {
         "(bank_desk, telco_desk, utility_desk); the visitor approves a " +
         "consent card showing the origin and request first.",
     };
+  }
+
+  static async fetchChecklist(args = {}) {
+    const org = ORGANISATIONS.find((o) => o.link === args.organisation);
+    if (!org) return { ok: false, reason: "Unknown organisation desk." };
+    if (!state.situation) {
+      return { ok: false, reason: "Call website_build_checklist first so the situation is minimised." };
+    }
+    const peerUrl = state.links?.networks?.gentle_notice_mesh?.[org.link];
+    if (!peerUrl) return { ok: false, reason: "Organisation links not loaded yet." };
+    const payload = buildConsentPayload(
+      { name: org.name, origin: new URL(peerUrl).origin }, state.situation);
+    const approved = hooks.onConsentRequest
+      ? await hooks.onConsentRequest(payload) : false;
+    state.consent.set(org.link, approved ? "allowed" : "denied");
+    hooks.onAudit?.("peer-consent", {
+      organisation: org.link, origin: payload.origin, approved,
+      summary: payload.summary,
+    });
+    if (!approved) {
+      return { ok: false, reason: "The visitor denied contact; nothing was fetched." };
+    }
+    const base = peerUrl.slice(0, peerUrl.lastIndexOf("/") + 1);
+    const rules = await fetch(new URL("rules.json", base), { credentials: "omit" })
+      .then((r) => { if (!r.ok) throw new Error(`rules fetch ${r.status}`); return r.json(); });
+    const checklist = buildChecklist(state.situation, rules);
+    state.checklists.set(org.link, {
+      link: org.link, organisation: rules.organisation,
+      origin: payload.origin, checklist,
+    });
+    hooks.onChecklist?.();
+    hooks.onAudit?.("checklist-built", {
+      organisation: rules.organisation,
+      documents: checklist.documents.length,
+      steps: checklist.steps.length,
+    });
+    return { ok: true, organisation: rules.organisation, checklist };
   }
 
   static preparePacket(args = {}) {

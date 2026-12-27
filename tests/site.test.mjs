@@ -124,6 +124,7 @@ test("site actions expose the runtime registerActions contract", async () => {
   main.registerActions({ register: (d) => registered.push(d) });
   assert.deepEqual(registered.map((d) => [d.name, d.effect]), [
     ["build_checklist", "read"],
+    ["fetch_checklist", "read"],
     ["prepare_packet", "irreversible"],
     ["get_state", "read"],
   ]);
@@ -134,6 +135,18 @@ test("site actions expose the runtime registerActions contract", async () => {
   });
   assert.equal(built.ok, true);
   assert.ok(!JSON.stringify(built.situation).includes("a@b.example"));
-  const refused = registered[1].execute({ organisation: "bank_desk" });
+  const refused = registered[2].execute({ organisation: "bank_desk" });
   assert.equal(refused.ok, false); // no checklist yet: refuses, changes nothing
+});
+
+test("desk instructions embed their published rules (grounded without bridge)", async () => {
+  for (const peer of ["bank", "telco", "utility"]) {
+    const rules = JSON.parse(
+      await readFile(path.join(docs, "peers", peer, "rules.json"), "utf8"));
+    const net = JSON.parse(await readFile(
+      path.join(docs, "peers", peer, `${peer}_desk.network.json`), "utf8"));
+    const instructions = net.tools[0].instructions;
+    for (const d of rules.documents) assert.ok(instructions.includes(d.label), peer);
+    assert.ok(instructions.includes(rules.officialChannel), peer);
+  }
 });

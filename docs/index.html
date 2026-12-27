@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https:; frame-src https://cdn.jsdelivr.net https://cdn.statically.io https://rawcdn.githack.com; worker-src 'self' blob:; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https:; frame-src 'self'; worker-src 'self' blob:; base-uri 'self'; form-action 'self'">
 
 <title>GentleNotice Mesh — tell it once, gently</title>
 <meta name="description" content="A privacy-preserving bereavement-admin mesh: tell your situation once in categories only, approve each organisation before contact, and get a deterministic checklist per organisation.">
@@ -99,7 +99,8 @@
   <section class="panel" aria-labelledby="orgs-heading">
     <h2 id="orgs-heading">2 · Organisations</h2>
     <p class="hint">Each organisation publishes its own agent network and bereavement rules.
-    In this demo they are fictional and served from three different free CDN origins to prove
+    In this demo they are fictional and served from three different free CDN origins (jsDelivr, Statically,
+    raw.githubusercontent) to prove
     cross-origin interoperability; in production each would live on the organisation's own
     origin (see the organisation kit).</p>
     <div id="org-cards" class="org-cards"></div>

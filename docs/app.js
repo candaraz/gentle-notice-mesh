@@ -250,6 +250,12 @@ async function runDemo(event) {
 hooks.onSituation = renderSituation;
 hooks.onPacket = renderPacket;
 hooks.onAudit = audit;
+hooks.onChecklist = () => { renderChecklists(); renderOrgs(); };
+hooks.onConsentRequest = async (payload) => {
+  const approved = await consentCard(payload);
+  renderOrgs();
+  return approved;
+};
 $("situation-form").addEventListener("submit", runDemo);
 renderAudit();
 

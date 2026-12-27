@@ -27,4 +27,5 @@ export const hooks = {
   onPacket: null,
   onAudit: null,
   onChecklist: null,
+  onConsentRequest: null, // async (payload) -> bool, registered by app.js
 };

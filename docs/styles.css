@@ -1,4 +1,4 @@
-/* AfterLoss Mesh — quiet, paper-like, readable under stress.
+/* GentleNotice Mesh — quiet, paper-like, readable under stress.
    No gradients, no glass, no decoration competing with the words. */
 
 :root {
@@ -142,3 +142,30 @@ a { color: var(--accent); }
   .row { grid-template-columns: 1fr; }
   h1 { font-size: 1.9rem; }
 }
+
+/* Assistant mount (reference runtime reads these variables) */
+#agent-app {
+  --ns-font: system-ui, sans-serif;
+  --ns-bg: #ffffff;
+  --ns-fg: #22281f;
+  --ns-primary: #3f4a3c;
+  --ns-accent: #3f4a3c;
+  --ns-border: #ddd6c4;
+  --ns-panelbg: #ffffff;
+  --ns-msgbg: #f6f3ec;
+  --ns-muted: #5c665a;
+}
+.assistant-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 16px;
+  margin-top: 16px;
+}
+@media (max-width: 760px) {
+  .assistant-panels { grid-template-columns: minmax(0, 1fr); }
+}
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 640px; }
+#agent-app .ns-chat { background: var(--ns-bg); }
+#agent-app input[type="checkbox"], #agent-app input[type="radio"] { width: auto; }
+#agent-app .ns-header { flex-wrap: wrap; }
+#agent-app .ns-settings-body label { margin: 4px 0; font-weight: 400; }

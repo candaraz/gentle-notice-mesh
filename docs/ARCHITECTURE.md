@@ -1,4 +1,4 @@
-# AfterLoss Mesh — Architecture
+# GentleNotice Mesh — Architecture
 
 ## Principle
 
@@ -12,8 +12,8 @@ results. If the model disappeared, the deterministic demo would still work.
 flowchart TB
   subgraph Browser["Visitor's browser (coordinator origin)"]
     UI[Page UI<br/>form, consent cards, checklists, packet, audit]
-    CORE[afterloss-core.js<br/>minimise, checklist, consent payload,<br/>packet, hash-chained receipts]
-    RT[runtime.js<br/>manifest/network validation, BYOK,<br/>agent loop, tool dispatch, limits]
+    CORE[gentle-notice-core.js<br/>minimise, checklist, consent payload,<br/>packet, hash-chained receipts]
+    RT[reference runtime<br/>manifest/network validation, BYOK,<br/>agent loop, tool dispatch, limits]
     ACT[site-actions.js<br/>website_build_checklist<br/>website_prepare_packet · website_get_state]
     UI --- CORE
     UI --- RT
@@ -29,7 +29,7 @@ flowchart TB
 
 ## Components
 
-- **`docs/lib/afterloss-core.js`** — dependency-free ES module (browser +
+- **`docs/lib/gentle-notice-core.js`** — dependency-free ES module (browser +
   Node). `extractSituation` minimises to categories and reports stripped PII
   types and adversarial flags; notes are discarded. `buildChecklist`
   evaluates an organisation's published rules (conditional documents,
@@ -37,10 +37,10 @@ flowchart TB
   certificate states). `buildConsentPayload` produces the exact fields and a
   ≤140-char summary. `buildPreparationPacket` makes a not-submitted packet
   with no identity details. Pure-JS SHA-256 + hash-chained audit receipts.
-- **`docs/runtime.js`** — our browser runtime for the MVP Profile 0.3 data
+- **`docs/runtime/` (reference runtime)** — our browser runtime for the MVP Profile 0.3 data
   model: loads and validates manifest/network/links (duplicate names, front
   agent, reference resolution, `sly_data` field allowlists), BYOK settings in
-  `sessionStorage`, OpenAI-compatible chat completions with tool calls,
+  `local storage (runtime BYOK profile)`, OpenAI-compatible chat completions with tool calls,
   internal-agent delegation, grounded `website_*` dispatch, confirmation
   dialog before `website_prepare_packet`, consent card before any peer
   fetch (deny = no fetch), peer manifest → exact network selection →
@@ -83,6 +83,6 @@ see the visitor's key anywhere except the router request it already rides on.
 Static files, $0 hosting. Coordinator and each desk need HTTPS and
 `Access-Control-Allow-Origin: *` on manifest/network/rules so peer browsers
 can read them. Production peer URLs are bound in `links.json`; demo desks in
-this repo are same-origin folders, which proves the data model but not
+this repo are folders served to the coordinator via three different free CDN origins, which proves the data model but not
 cross-origin behaviour — that needs the multi-origin deployment and the
 official checker against it.

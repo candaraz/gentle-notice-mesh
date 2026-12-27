@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "gentle_notice_mesh"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

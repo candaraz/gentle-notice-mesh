@@ -1,4 +1,4 @@
-// AfterLoss Mesh core library.
+// GentleNotice Mesh core library.
 // Deterministic, dependency-free, runs in the browser and in Node.
 //
 // A bereaved family tells their situation once. This code — never the
@@ -259,7 +259,7 @@ export function buildConsentPayload(organisation, situation) {
 // the organisation's own site or at its desk, never through the mesh.
 export function buildPreparationPacket({ situation, organisation, checklist, preparedAt }) {
   return {
-    kind: "afterloss-preparation-packet",
+    kind: "gentle-notice-preparation-packet",
     version: 1,
     status: "prepared_not_submitted",
     preparedAt: preparedAt ?? new Date().toISOString(),
@@ -343,7 +343,7 @@ export function canonicalStringify(value) {
   return `{${keys.map((k) => `${JSON.stringify(k)}:${canonicalStringify(value[k])}`).join(",")}}`;
 }
 
-export const AUDIT_GENESIS = "afterloss-mesh-genesis";
+export const AUDIT_GENESIS = "gentle-notice-mesh-genesis";
 
 export function appendReceipt(chain, event) {
   const prevHash = chain.length ? chain[chain.length - 1].hash : AUDIT_GENESIS;

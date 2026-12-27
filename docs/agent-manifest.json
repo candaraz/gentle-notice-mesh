@@ -1,10 +1,10 @@
 {
-  "brand": "AfterLoss Mesh",
+  "brand": "GentleNotice Mesh",
   "networks": [
     {
-      "name": "afterloss_mesh",
-      "front_man": "afterloss_guide",
-      "hocon": "./afterloss_mesh.network.json",
+      "name": "gentle_notice_mesh",
+      "front_man": "gentle_notice_guide",
+      "hocon": "./gentle_notice_mesh.network.json",
       "description": "A privacy-preserving bereavement-admin mesh. A family tells their situation once, in categories only; with consent, each organisation's own agent shares its published bereavement rules, deterministic code builds the checklist, and a preparation packet is made only after human confirmation. Not legal advice.",
       "tags": [
         "bereavement",
@@ -26,34 +26,32 @@
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
-    "https://candaraz.github.io"
+    "https://cdn.jsdelivr.net",
+    "https://cdn.statically.io",
+    "https://rawcdn.githack.com"
   ],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Contacts only the organisation origins in allowed_peers, and only after the visitor approves a consent card showing the origin and the exact category-only payload."
+    "note": "Contacts only the three organisation-desk origins in allowed_peers, and only after the visitor approves the runtime consent card showing the origin and the exact request."
   },
   "theme": {
     "primary": "#3f4a3c"
   },
   "linking": {
-    "protocol": "afterloss-link/v1",
+    "protocol": "nsdeploy-link/v1",
     "exports": [
       {
-        "network": "afterloss_mesh",
-        "front_man": "afterloss_guide",
+        "network": "gentle_notice_mesh",
+        "front_man": "gentle_notice_guide",
         "aliases": [
-          "afterloss_mesh",
-          "afterloss_guide"
+          "gentle_notice_mesh",
+          "gentle_notice_guide"
         ],
-        "url": "afterloss_mesh"
+        "url": "gentle_notice_mesh"
       }
     ],
-    "imports": [
-      "bank_desk",
-      "telco_desk",
-      "utility_desk"
-    ],
+    "imports": [],
     "link_updates": {
       "mode": "browser-local"
     }
@@ -64,7 +62,7 @@
     "browser_mock": false,
     "direct_byok": true,
     "public_mcp_facade": false,
-    "note": "Static site. The visitor's key stays in sessionStorage and is sent only to the router they choose. No identity details are collected."
+    "note": "Static site with the reference open-agentic-web runtime (Apache-2.0; minified LangChain bundle removed, see README). The visitor's key is stored by the runtime in this origin's local storage and sent only to the router they choose. No identity details are collected."
   },
   "actions": {
     "version": 1,
@@ -74,27 +72,13 @@
       "prepare_packet",
       "get_state"
     ],
-    "effects": {
-      "build_checklist": "read",
-      "prepare_packet": "irreversible",
-      "get_state": "read"
-    },
-    "catalog": [
-      {
-        "name": "build_checklist",
-        "effect": "read",
-        "description": "Minimise a family's situation to categories only and list organisations that can be asked. Contacts nobody."
-      },
-      {
-        "name": "prepare_packet",
-        "effect": "irreversible",
-        "description": "Prepare a preparation packet for one organisation. The visitor confirms first; nothing is submitted and no identity details are included."
-      },
-      {
-        "name": "get_state",
-        "effect": "read",
-        "description": "Read current page state: organisations, minimised situation, checklists, audit count."
-      }
-    ]
+    "bridge": "./bridge/action-bridge.html"
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "gentle_notice_mesh",
+    "front_man": "gentle_notice_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
   }
 }

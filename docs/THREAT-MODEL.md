@@ -1,4 +1,4 @@
-# AfterLoss Mesh — Threat Model
+# GentleNotice Mesh — Threat Model
 
 Scope: the static prototype in this repo. Assets: the family's situation
 (categories), any personal data they might type into notes, the visitor's
@@ -48,7 +48,7 @@ Repeated queries could map an organisation's bereavement process.
   individual account. No account existence is ever confirmed or denied.
 
 ### 5. Key theft
-- Mitigation: BYOK key in `sessionStorage` only (tab-scoped), sent only as
+- Mitigation: BYOK key in `local storage (runtime BYOK profile)` only (tab-scoped), sent only as
   the Authorization header to the visitor-chosen router, never in URLs,
   prompts, tool arguments, peer requests or audit receipts. No third-party
   scripts on the page. Secret scan in the validator and tests.

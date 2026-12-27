@@ -1,4 +1,4 @@
-// AfterLoss Mesh structural validator (our own, written from the spec
+// GentleNotice Mesh structural validator (our own, written from the spec
 // text). It checks the published artifacts the way a peer runtime would
 // read them. It is NOT the official conformance checker and passing it
 // does not claim official conformance.
@@ -41,8 +41,14 @@ export function checkNetwork(manifest, network, links, label, problems) {
   if (!/^https:\/\//.test(router.base_url ?? "")) fail("llm_router.base_url must be https");
   if (router.mock !== false) fail("llm_router.mock must be false");
   if (!/^https:\/\//.test(router.byok_router ?? "")) fail("llm_router.byok_router must be https");
-  if (!Array.isArray(manifest.allowed_peers) || !manifest.allowed_peers.length) {
-    fail("allowed_peers must list peer origins");
+  if (!Array.isArray(manifest.allowed_peers)) {
+    fail("allowed_peers must be a list of peer origins (empty for a desk that calls nobody)");
+  }
+  for (const [slot, url] of Object.entries(links?.networks?.[manifest.networks[0].name] ?? {})) {
+    const origin = new URL(url).origin;
+    if (!(manifest.allowed_peers ?? []).includes(origin)) {
+      fail(`links binding ${slot} origin ${origin} is not in allowed_peers`);
+    }
   }
   for (const origin of manifest.allowed_peers ?? []) {
     if (!/^https:\/\/[^/]+$/.test(origin)) fail(`allowed_peers entry is not an https origin: ${origin}`);
@@ -117,6 +123,19 @@ export async function validateSite(docsDir) {
     let links = { version: 1, networks: {} };
     try { links = await readJson(path.join(dir, "links.json")); } catch { /* optional */ }
     checkNetwork(manifest, network, links, label, problems);
+    for (const rel of ["runtime/index.js", "runtime/LICENSE.txt",
+                       "bridge/action-bridge.html", "bridge/agent-manifest.json",
+                       "bridge/bridge-actions.js", "site.js", "site-actions.js"]) {
+      try { await readFile(path.join(dir, rel), "utf8"); }
+      catch { problems.push(`${label}: missing ${rel}`); }
+    }
+    try {
+      const bundle = await readFile(
+        path.join(dir, "runtime/generated/agent-runner.bundle.js"), "utf8");
+      if (bundle.length > 4096) {
+        problems.push(`${label}: minified LangChain bundle present (must stay removed)`);
+      }
+    } catch { /* absent is also fine */ }
     checked.push(label);
     return { manifest, entry };
   };

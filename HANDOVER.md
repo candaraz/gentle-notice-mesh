@@ -1,4 +1,4 @@
-# HANDOVER — AfterLoss Mesh vertical slice
+# HANDOVER — GentleNotice Mesh vertical slice
 
 Date: 27 Dec 2026. Status: prototype built and locally tested. Not deployed,
 no GitHub repo created/pushed, nothing registered or submitted. Cost: $0.
@@ -6,7 +6,7 @@ no GitHub repo created/pushed, nothing registered or submitted. Cost: $0.
 ## What exists
 
 - `docs/` — deploy root (GitHub Pages-ready): page, styles, app, our runtime,
-  manifest, `afterloss_mesh.network.json`, `links.json`, `.nojekyll`,
+  manifest, `gentle_notice_mesh.network.json`, `links.json`, `.nojekyll`,
   `.well-known/nsdeploy.json`, deterministic core in `docs/lib/`.
 - `docs/peers/{bank,telco,utility}/` — fictional demo desks, each with own
   manifest/network/rules/page/site-actions, labelled demo.
@@ -23,7 +23,7 @@ no GitHub repo created/pushed, nothing registered or submitted. Cost: $0.
 cd docs && python3 -m http.server 8080   # http://localhost:8080/
 node --test
 node tools/validate.mjs docs
-node tools/org-kit.mjs examples/org.example.json /tmp/insurance-desk --core docs/lib/afterloss-core.js
+node tools/org-kit.mjs examples/org.example.json /tmp/insurance-desk --core docs/lib/gentle-notice-core.js
 ```
 
 ## Decisions
@@ -42,7 +42,7 @@ node tools/org-kit.mjs examples/org.example.json /tmp/insurance-desk --core docs
 - Official conformance checker not run; no PASS claimed. Needs public HTTPS
   deployment first (CORS `Access-Control-Allow-Origin: *` on manifest /
   network / links, page check in headless Chrome, one real-model request).
-- Demo desks are same-origin folders; production multi-origin deployment
+- Demo desks are folders served to the coordinator via three different free CDN origins; production multi-origin deployment
   (separate free hosts per desk) still to do — cross-origin consent/CORS not
   yet proven live. Consent card shows production origin; localhost reads
   relative peer folders.
@@ -50,7 +50,7 @@ node tools/org-kit.mjs examples/org.example.json /tmp/insurance-desk --core docs
   `website_get_bereavement_rules`; deterministic demo path always renders.
 - No MCP capability (grounding is via website_* site actions, which Stage 1
   accepts); no coded-tool bundle; no CRUSE.
-- Name availability ("AfterLoss Mesh") not yet checked on Devpost/web.
+- Name availability ("GentleNotice Mesh") not yet checked on Devpost/web.
 - Screenshots, video (<2 min, Han's own voice), final Devpost text pending.
 
 ## Next steps (need Han approval where noted)
@@ -62,3 +62,20 @@ node tools/org-kit.mjs examples/org.example.json /tmp/insurance-desk --core docs
    result including real-model request status.
 4. Browser E2E + adversarial peer fixture; screenshots; video storyboard.
 5. Final submission only with Han's explicit approval.
+
+## Update 27 Dec 2026 (GO from Han)
+
+- Renamed AfterLoss Mesh -> GentleNotice Mesh: "AfterLoss" is a live UK
+  bereavement platform with a registered UK trademark and another Devpost
+  estate project. Exact "GentleNotice" searches found no similar product;
+  not a trademark clearance.
+- Reference runtime integrated (main + 3 desks) after static audit;
+  minified LangChain bundle replaced with fail-closed stub,
+  langchain-runner.mjs removed; LICENSE.txt/README retained. Our earlier
+  hand-written runtime was deleted — the reference runtime's consent cards,
+  irreversible confirmation, BYOK panel and action bridge are exactly what
+  the Stage 1 page check exercises.
+- Partner desks are URLs in the front agent's tools (not link_slots),
+  served from jsDelivr / Statically / githack origins; allowed_peers lists
+  those three origins; peer_policy closed.
+- Secret scan (tree + git history) clean before first push.

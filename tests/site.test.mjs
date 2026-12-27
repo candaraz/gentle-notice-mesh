@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { validateSite, checkNetwork } from "../tools/validate.mjs";
 import { generateOrgSite, validateOrgInput } from "../tools/org-kit.mjs";
-import { buildChecklist, extractSituation } from "../docs/lib/afterloss-core.js";
+import { buildChecklist, extractSituation } from "../docs/lib/gentle-notice-core.js";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const docs = path.join(root, "docs");
@@ -18,19 +18,25 @@ test("published site passes the structural validator (main + 3 peers)", async ()
 
 test("main network: front agent, specialists, peer links, explicit sly_data", async () => {
   const manifest = JSON.parse(await readFile(path.join(docs, "agent-manifest.json"), "utf8"));
-  const network = JSON.parse(await readFile(path.join(docs, "afterloss_mesh.network.json"), "utf8"));
+  const network = JSON.parse(await readFile(path.join(docs, "gentle_notice_mesh.network.json"), "utf8"));
   const links = JSON.parse(await readFile(path.join(docs, "links.json"), "utf8"));
-  assert.equal(manifest.networks[0].front_man, "afterloss_guide");
-  const front = network.tools.find((t) => t.name === "afterloss_guide");
+  assert.equal(manifest.networks[0].front_man, "gentle_notice_guide");
+  const front = network.tools.find((t) => t.name === "gentle_notice_guide");
   for (const ref of ["situation_analyst", "organisation_scout", "packet_guardian",
                      "website_build_checklist", "website_prepare_packet",
-                     "website_get_state", "bank_desk", "telco_desk", "utility_desk"]) {
+                     "website_get_state"]) {
     assert.ok(front.tools.includes(ref), `front agent missing ${ref}`);
   }
-  assert.equal(
-    links.networks.afterloss_mesh.bank_desk,
-    "https://candaraz.github.io/afterloss-mesh/peers/bank/bank_desk");
-  assert.ok(manifest.actions.effects.prepare_packet === "irreversible");
+  for (const url of Object.values(links.networks.gentle_notice_mesh)) {
+    assert.ok(front.tools.includes(url), `front agent missing peer ${url}`);
+  }
+  assert.ok(!("link_slots" in network), "partners are URLs in tools, not link slots");
+  // Peers live on three different free CDN origins (cross-origin proof).
+  const peerUrls = Object.values(links.networks.gentle_notice_mesh);
+  assert.equal(new Set(peerUrls.map((u) => new URL(u).origin)).size, 3);
+  for (const url of peerUrls) {
+    assert.ok(manifest.allowed_peers.includes(new URL(url).origin), url);
+  }
   const serialised = JSON.stringify(network);
   assert.ok(!serialised.includes('"sly_data":true'));
   assert.ok(!serialised.includes('"*"'));
@@ -76,11 +82,13 @@ test("org kit generates a complete desk from one rules JSON", async () => {
     await readFile(path.join(root, "examples/org.example.json"), "utf8"));
   assert.deepEqual(validateOrgInput(org), []);
   const coreSource = await readFile(
-    path.join(docs, "lib/afterloss-core.js"), "utf8");
+    path.join(docs, "lib/gentle-notice-core.js"), "utf8");
   const files = generateOrgSite(org, { coreSource });
   for (const name of ["agent-manifest.json", "insurance_desk.network.json",
-                      "rules.json", "links.json", "index.html",
-                      "site-actions.js", "afterloss-core.js"]) {
+                      "rules.json", "links.json", "index.html", "site.js",
+                      "rules-view.js", "bridge/action-bridge.html",
+                      "bridge/agent-manifest.json", "bridge/bridge-actions.js",
+                      "site-actions.js", "gentle-notice-core.js"]) {
     assert.ok(files[name], `missing ${name}`);
   }
   const manifest = JSON.parse(files["agent-manifest.json"]);
@@ -88,10 +96,44 @@ test("org kit generates a complete desk from one rules JSON", async () => {
   const problems = [];
   checkNetwork(manifest, network, JSON.parse(files["links.json"]), "kit", problems);
   assert.deepEqual(problems, []);
-  assert.match(files["site-actions.js"], /from "\.\/afterloss-core\.js"/);
+  assert.match(files["site-actions.js"], /from "\.\/gentle-notice-core\.js"/);
 });
 
 test("org kit rejects incomplete input", () => {
   assert.ok(validateOrgInput({ organisation: "X" }).length >= 3);
   assert.throws(() => generateOrgSite({ organisation: "X" }), /Invalid organisation/);
+});
+
+test("reference runtime integrated; minified LangChain bundle removed", async () => {
+  for (const dir of [docs, ...["bank", "telco", "utility"].map(
+      (o) => path.join(docs, "peers", o))]) {
+    const index = await readFile(path.join(dir, "runtime/index.js"), "utf8");
+    assert.match(index, /export async function boot/);
+    await readFile(path.join(dir, "runtime/LICENSE.txt"), "utf8");
+    const bundle = await readFile(
+      path.join(dir, "runtime/generated/agent-runner.bundle.js"), "utf8");
+    assert.ok(bundle.length < 4096, "bundle stub only");
+    assert.match(bundle, /removed from this static deployment/);
+  }
+});
+
+test("site actions expose the runtime registerActions contract", async () => {
+  const main = await import("../docs/site-actions.js");
+  assert.equal(typeof main.registerActions, "function");
+  const registered = [];
+  main.registerActions({ register: (d) => registered.push(d) });
+  assert.deepEqual(registered.map((d) => [d.name, d.effect]), [
+    ["build_checklist", "read"],
+    ["prepare_packet", "irreversible"],
+    ["get_state", "read"],
+  ]);
+  const built = registered[0].execute({
+    relationship: "spouse", categories: ["bank"], country: "Indonesia",
+    has_will: "unknown", has_death_certificate: "yes",
+    description: "mail me at a@b.example, account 123456789012",
+  });
+  assert.equal(built.ok, true);
+  assert.ok(!JSON.stringify(built.situation).includes("a@b.example"));
+  const refused = registered[1].execute({ organisation: "bank_desk" });
+  assert.equal(refused.ok, false); // no checklist yet: refuses, changes nothing
 });

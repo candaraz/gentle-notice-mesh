@@ -1,11 +1,11 @@
-# AfterLoss Mesh
+# GentleNotice Mesh
 
 **Tell it once, gently.** A privacy-preserving bereavement-admin mesh for the
 open agentic web.
 
 After a death, a family must repeat the same painful story to the bank, the
 phone company, the utility, the insurer and more — each with different
-documents, steps and deadlines. AfterLoss Mesh lets the family describe the
+documents, steps and deadlines. GentleNotice Mesh lets the family describe the
 situation **once, in categories only** (relationship, account categories,
 country, whether a will and death certificate exist). Deterministic code —
 never the language model — minimises the situation, strips names and numbers
@@ -44,12 +44,13 @@ Two honest paths share the same code:
 1. **Deterministic demo (zero-key):** form → minimised situation → consent
    card per organisation → published rules → checklist → packet. No model is
    called and the UI says so.
-2. **Agent conversation (BYOK):** the published `afterloss_mesh` network
+2. **Agent conversation (BYOK):** the published `gentle_notice_mesh` network
    (guide + situation analyst + organisation scout + packet guardian) runs in
-   the browser via our own runtime. The model coordinates and explains; code
-   decides minimisation, consent payloads, checklists and packets. The
-   visitor's key stays in `sessionStorage` and is sent only to the router
-   they choose.
+   the browser via the reference open-agentic-web runtime (Apache-2.0, see
+   Attribution). The model coordinates and explains; code decides
+   minimisation, consent payloads, checklists and packets. The visitor's key
+   is stored by the runtime in this origin's local storage and sent only to
+   the router they choose — never to an organisation.
 
 ## Open Agentic Web artifacts
 
@@ -59,16 +60,20 @@ dependencies):
 | File | Purpose |
 |---|---|
 | `docs/agent-manifest.json` | Network index, router (Otari, `mock: false`), closed peer policy, actions with effect marks |
-| `docs/afterloss_mesh.network.json` | Neuro SAN data-model network: `afterloss_guide` front agent, 3 specialists, `website_*` toolbox entries, peer link slots, explicit `sly_data` field allowlists |
-| `docs/links.json` | Binds `bank_desk` / `telco_desk` / `utility_desk` to production peer network URLs |
-| `docs/runtime.js` | Our browser runtime: validation, BYOK, tool dispatch, consent, confirmation, execution limits |
-| `docs/lib/afterloss-core.js` | Deterministic core: minimisation, PII stripping, checklist builder, consent payload, packet, hash-chained audit receipts, adversarial flagging |
+| `docs/gentle_notice_mesh.network.json` | Neuro SAN data-model network: `gentle_notice_guide` front agent, 3 specialists, `website_*` toolbox entries, partner desk URLs as tools, explicit `sly_data` field allowlists |
+| `docs/links.json` | Binds `bank_desk` / `telco_desk` / `utility_desk` to their peer network URLs on three different free CDN origins |
+| `docs/runtime/` | Reference open-agentic-web browser runtime (Apache-2.0), one documented edit: minified LangChain bundle removed (see Attribution) |
+| `docs/site.js`, `docs/site-actions.js`, `docs/state.js` | Assistant mount, grounded `website_*` actions, shared page state |
+| `docs/bridge/` | Action bridge sharing a static public read with other agent sites |
+| `docs/lib/gentle-notice-core.js` | Deterministic core: minimisation, PII stripping, checklist builder, consent payload, packet, hash-chained audit receipts, adversarial flagging |
 | `docs/peers/{bank,telco,utility}/` | Demo organisation desks, each with its own manifest, network, `rules.json`, page and site actions |
 | `docs/.well-known/nsdeploy.json` | Discovery metadata |
 
-Demo desks live as same-origin folders in this repo so the prototype runs
-anywhere; in production each organisation hosts its desk on its own origin.
-The organisation kit (below) generates exactly that.
+Demo desks are folders in this repo, but the coordinator reaches them
+through three different free CDN origins (jsDelivr, Statically, githack), so
+consent, CORS and the action bridge are exercised genuinely cross-origin.
+In production each organisation hosts its desk on its own origin; the
+organisation kit (below) generates exactly that.
 
 ## Organisation kit (reusable contribution)
 
@@ -76,13 +81,15 @@ Any organisation can publish a bereavement desk from one rules JSON:
 
 ```sh
 node tools/org-kit.mjs examples/org.example.json out/insurance-desk \
-  --core docs/lib/afterloss-core.js
+  --core docs/lib/gentle-notice-core.js
 ```
 
 This generates `agent-manifest.json`, the network definition, `rules.json`,
-`links.json`, a human page and grounded site actions. Host the folder on any
-static HTTPS origin with CORS (`Access-Control-Allow-Origin: *`) and it can
-join the mesh as a peer. No server, no database, no identity data.
+`links.json`, a human page, grounded site actions and the action bridge.
+Copy the reference runtime (`docs/runtime/`) into the folder as `runtime/`,
+host it on any static HTTPS origin with CORS
+(`Access-Control-Allow-Origin: *`), and it can join the mesh as a peer.
+No server, no database, no identity data.
 
 ## Run locally
 
@@ -91,15 +98,15 @@ cd docs && python3 -m http.server 8080
 # open http://localhost:8080/
 ```
 
-The deterministic demo works immediately. For the agent conversation, open
-**Model settings**, paste your own API key (session storage only), save, and
-chat. On localhost the runtime reads the demo peer folders relatively; the
-consent card always shows the production origin.
+The deterministic demo works immediately (it fetches desk rules from the
+CDN origins in `links.json`; add `?peer=local` to use the local peer folders
+instead). For the agent conversation, add your own API key in the
+assistant's AI model settings and chat.
 
 ## Testing
 
 ```sh
-node --test                 # 15 tests: core, validator, org kit
+node --test                 # 17 tests: core, validator, org kit, runtime integration
 node tools/validate.mjs docs
 ```
 
@@ -121,13 +128,37 @@ conformance claim.
 - Consent per organisation, with origin and exact fields; deny = no fetch.
 - `sly_data` allow rules name explicit fields only — never `true`/`"*"`.
 - Packet preparation is a confirmed write (`effect: "irreversible"` in the
-  manifest); the runtime, not the model, owns the confirmation dialog.
+  action definition); the runtime, not the model, owns the confirmation
+  dialog. Desk reads shared through the bridge name exact caller origins.
 - Hash-chained audit receipts record minimisation, consent and packets.
 - No keys in the repo; BYOK key only to the chosen router.
 
 See `docs/ARCHITECTURE.md` and `docs/THREAT-MODEL.md`.
 
+## Name
+
+This project was renamed from "AfterLoss Mesh" to **GentleNotice Mesh** on
+27 Dec 2026 after a name check found "AfterLoss" already used by a live UK
+bereavement platform (with a registered UK trademark) and another Devpost
+estate project. Exact-phrase searches for "GentleNotice" found no similar
+bereavement/software product; that is a good-faith check, not a trademark
+clearance.
+
+## Attribution
+
+The browser runtime in `docs/runtime/` and each desk's `runtime/` is the
+reference runtime from
+[cognizant-ai-labs/agentic-web](https://github.com/cognizant-ai-labs/agentic-web)
+(commit `a5efcf59148eebb7f37a97874532f9f6d03637df`), Apache License 2.0 —
+see `docs/runtime/LICENSE.txt` and `docs/runtime/README.md`, retained
+unchanged. Our edits, made after a static security audit: (1) the minified
+`generated/agent-runner.bundle.js` LangChain bundle (1.6 MB, not
+line-auditable, disabled in static mode) was replaced with a small
+fail-closed stub; (2) `langchain-runner.mjs` was removed. No other runtime
+files were changed. A restrictive Content-Security-Policy is set on every
+page and no third-party scripts run on these origins.
+
 ## Licence
 
-MIT. Demo organisation rules are fictional, generic guidance — not any real
-organisation's policy and not legal advice.
+MIT for our code. Demo organisation rules are fictional, generic guidance —
+not any real organisation's policy and not legal advice.

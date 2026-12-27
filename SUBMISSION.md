@@ -1,11 +1,11 @@
-# Devpost Submission Draft — AfterLoss Mesh
+# Devpost Submission Draft — GentleNotice Mesh
 
 > Draft skeleton. Final text, screenshots, video and links are completed
 > after public deployment and the official conformance run. Nothing here is
 > submitted yet.
 
 ## Title
-AfterLoss Mesh — tell it once, gently
+GentleNotice Mesh — tell it once, gently
 
 ## Tagline
 A privacy-preserving bereavement-admin mesh: families describe their

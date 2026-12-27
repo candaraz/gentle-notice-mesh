@@ -1,34 +1,20 @@
-// AfterLoss Mesh page wiring. Two honest paths share the same code:
-//  1. Deterministic demo (no model, no key): form -> minimised situation
-//     -> consent card per organisation -> rules -> checklist -> packet.
-//  2. Agent conversation (BYOK): the published network runs in-browser
-//     via runtime.js; the model coordinates, code decides.
+// GentleNotice Mesh page wiring: the deterministic demo (no model, no
+// key): form -> minimised situation -> consent card per organisation ->
+// cross-origin rules fetch -> checklist -> packet. The agent conversation
+// runs the published network via the reference runtime (site.js); both
+// paths share state.js and the same deterministic core.
 
 import {
   extractSituation, buildChecklist, buildConsentPayload,
   buildPreparationPacket, appendReceipt, verifyChain,
-} from "./lib/afterloss-core.js";
-import {
-  loadSite, loadSettings, saveSettings, clearSettings, runAgent, peerBaseUrl,
-} from "./runtime.js";
-import { ORGANISATIONS, createSiteActions } from "./site-actions.js";
+} from "./lib/gentle-notice-core.js";
+import { ORGANISATIONS, state, hooks } from "./state.js";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
 }[c]));
 
-const state = {
-  situation: null,
-  checklists: new Map(), // link -> {link, organisation, origin, checklist}
-  consent: new Map(),    // link -> "not-asked" | "allowed" | "denied"
-  audit: [],
-  links: null,
-  packet: null,
-};
-for (const org of ORGANISATIONS) state.consent.set(org.link, "not-asked");
-
-let site = null; // {manifest, network, links, entry}
 
 // --- Audit -------------------------------------------------------------------
 function audit(type, detail) {
@@ -96,7 +82,7 @@ async function confirmCard({ text }) {
 function renderOrgs() {
   $("org-cards").innerHTML = ORGANISATIONS.map((org) => {
     const origin = state.links
-      ? new URL(state.links.networks.afterloss_mesh[org.link]).origin : "";
+      ? new URL(state.links.networks.gentle_notice_mesh[org.link]).origin : "";
     const consent = state.consent.get(org.link);
     const label = { "not-asked": "Not contacted yet", allowed: "Contact approved",
                     denied: "Contact denied — nothing was sent" }[consent];
@@ -162,7 +148,7 @@ function renderPacket(packet) {
     const blob = new Blob([JSON.stringify(packet, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "afterloss-preparation-packet.json";
+    a.download = "gentle-notice-preparation-packet.json";
     a.click();
     URL.revokeObjectURL(a.href);
   };
@@ -222,7 +208,7 @@ async function runDemo(event) {
     const relevant = ORGANISATIONS.filter((o) => situation.categories.includes(o.category));
     const toAsk = relevant.length ? relevant : ORGANISATIONS;
     for (const org of toAsk) {
-      const peerUrl = state.links.networks.afterloss_mesh[org.link];
+      const peerUrl = state.links.networks.gentle_notice_mesh[org.link];
       const payload = buildConsentPayload(
         { name: org.name, origin: new URL(peerUrl).origin }, situation);
       const approved = await consentCard(payload);
@@ -234,7 +220,7 @@ async function runDemo(event) {
       renderOrgs();
       if (!approved) continue; // deny = no fetch at all
 
-      const { base } = peerBaseUrl(peerUrl);
+      const base = peerUrl.slice(0, peerUrl.lastIndexOf("/") + 1);
       const rules = await fetch(new URL("rules.json", base), { credentials: "omit" })
         .then((r) => { if (!r.ok) throw new Error(`rules fetch ${r.status}`); return r.json(); });
       const checklist = buildChecklist(situation, rules);
@@ -260,108 +246,28 @@ async function runDemo(event) {
   }
 }
 
-// --- Agent conversation --------------------------------------------------------------
-function chatLine(who, text, kind = "") {
-  const div = document.createElement("div");
-  div.className = `chat-msg ${kind}`;
-  div.innerHTML = `<div class="who">${esc(who)}</div><div>${esc(text)}</div>`;
-  $("chat-log").appendChild(div);
-  div.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  return div;
-}
-
-async function runChat() {
-  const input = $("chat-input");
-  const text = input.value.trim();
-  if (!text) return;
-  input.value = "";
-  chatLine("You", text, "user");
-  const settings = loadSettings({
-    baseUrl: $("router-url").value, model: $("model-name").value,
-  });
-  settings.baseUrl = $("router-url").value;
-  settings.model = $("model-name").value;
-  if (!settings.key) {
-    chatLine("Guide", "No API key saved yet. Open Model settings, paste your own key " +
-      "(it stays in this tab and goes only to your router), save, then send again. " +
-      "Or use the deterministic demo above — it needs no key and calls no model.");
-    return;
-  }
-  const send = $("chat-send");
-  send.disabled = true;
-  try {
-    const hooks = {
-      onConsent: async (payload) => {
-        const approved = await consentCard(payload);
-        const org = ORGANISATIONS.find((o) => o.link === payload.organisation);
-        if (org) { state.consent.set(org.link, approved ? "allowed" : "denied"); renderOrgs(); }
-        return approved;
-      },
-      onConfirm: confirmCard,
-      onAudit: audit,
-      onEvent: (t) => chatLine("Activity", t, "event"),
-      onPeerChecklist: (link, organisation, origin, checklist) => {
-        state.checklists.set(link, { link, organisation, origin, checklist });
-        renderChecklists();
-      },
-    };
-    const actions = createSiteActions(state, {
-      onAudit: audit,
-      onSituation: renderSituation,
-      onPacket: renderPacket,
-    });
-    const answer = await runAgent(
-      { ...site, settings, actions, hooks, state },
-      site.entry.front_man, text);
-    chatLine("Guide", answer);
-  } catch (err) {
-    chatLine("Guide", `I could not complete that: ${err.message}`);
-  } finally {
-    send.disabled = false;
-  }
-}
-
-// --- Settings ---------------------------------------------------------------------------
-function initSettings() {
-  const settings = loadSettings();
-  $("router-url").value = settings.baseUrl;
-  $("model-name").value = settings.model;
-  if (settings.key) $("api-key").value = settings.key;
-  $("settings-status").textContent = settings.key
-    ? "A key is saved for this tab session."
-    : "No key saved. The deterministic demo needs none.";
-  $("key-save").onclick = () => {
-    saveSettings({
-      baseUrl: $("router-url").value.trim(),
-      model: $("model-name").value.trim(),
-      key: $("api-key").value.trim(),
-    });
-    $("settings-status").textContent =
-      "Saved for this tab session. The key is sent only to the router above.";
-  };
-  $("key-clear").onclick = () => {
-    clearSettings();
-    $("api-key").value = "";
-    $("settings-status").textContent = "Key forgotten.";
-  };
-}
-
 // --- Boot ---------------------------------------------------------------------------------
+hooks.onSituation = renderSituation;
+hooks.onPacket = renderPacket;
+hooks.onAudit = audit;
 $("situation-form").addEventListener("submit", runDemo);
-$("chat-send").addEventListener("click", runChat);
-$("chat-input").addEventListener("keydown", (e) => {
-  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); runChat(); }
-});
-initSettings();
 renderAudit();
 
-loadSite("./")
-  .then((loaded) => {
-    site = loaded;
-    state.links = loaded.links;
+fetch("./links.json", { credentials: "omit" })
+  .then((r) => { if (!r.ok) throw new Error(`links fetch ${r.status}`); return r.json(); })
+  .then((links) => {
+    // ?peer=local serves desks from this origin for offline development;
+    // production links point at three different CDN origins.
+    if (new URLSearchParams(location.search).get("peer") === "local") {
+      for (const org of ORGANISATIONS) {
+        links.networks.gentle_notice_mesh[org.link] =
+          new URL(`./peers/${org.folder}/${org.link}`, location.href).href;
+      }
+    }
+    state.links = links;
     renderOrgs();
   })
   .catch((err) => {
     $("org-cards").innerHTML =
-      `<p class="hint">Could not load the agent manifest: ${esc(err.message)}</p>`;
+      `<p class="hint">Could not load organisation links: ${esc(err.message)}</p>`;
   });

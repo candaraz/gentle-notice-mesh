@@ -1,4 +1,4 @@
-// AfterLoss Mesh organisation kit.
+// GentleNotice Mesh organisation kit.
 //
 // Turns one organisation's bereavement-rules JSON into a complete,
 // publishable agent desk: manifest, network definition, rules, links,
@@ -9,7 +9,7 @@
 // Usage:
 //   node tools/org-kit.mjs examples/org.example.json out/my-desk
 //   node tools/org-kit.mjs examples/org.example.json out/my-desk \
-//        --origin https://www.example-bank.org --core docs/lib/afterloss-core.js
+//        --origin https://www.example-bank.org --core docs/lib/gentle-notice-core.js
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -67,14 +67,19 @@ export function generateOrgSite(org, { origin = "https://candaraz.github.io", co
       base_url: "https://api.otari.ai/api/v1", mock: false,
       byok_router: "https://api.otari.ai/api/v1",
     },
-    allowed_peers: [origin],
+    allowed_peers: [],
     peer_policy: {
       mode: "closed", deny_origins: [],
       note: "This desk answers category-only checklist queries; it contacts no peers itself.",
     },
+    agent_mcp: {
+      protocol: "nsdeploy-agent-mcp/v1", network: desk, front_man: agent,
+      available: false,
+      reason: "This is a static bundle; a public MCP facade requires an application host.",
+    },
     theme: { primary: "#3f4a3c" },
     linking: {
-      protocol: "afterloss-link/v1",
+      protocol: "nsdeploy-link/v1",
       exports: [{ network: desk, front_man: agent, aliases: [desk, agent], url: desk }],
       imports: [], link_updates: { mode: "browser-local" },
     },
@@ -83,15 +88,8 @@ export function generateOrgSite(org, { origin = "https://candaraz.github.io", co
       direct_byok: true, public_mcp_facade: false,
     },
     actions: {
-      version: 1, module: "./site-actions.js",
+      version: 1, module: "./site-actions.js", bridge: "./bridge/action-bridge.html",
       agentTools: ["get_bereavement_rules", "get_org_state"],
-      effects: { get_bereavement_rules: "read", get_org_state: "read" },
-      catalog: [
-        { name: "get_bereavement_rules", effect: "read",
-          description: "Build this organisation's deterministic bereavement checklist for a category-only situation." },
-        { name: "get_org_state", effect: "read",
-          description: "Read organisation name, category and official channel." },
-      ],
     },
   };
 
@@ -154,52 +152,111 @@ export function generateOrgSite(org, { origin = "https://candaraz.github.io", co
     "rules.json": JSON.stringify(rules, null, 2) + "\n",
     "links.json": JSON.stringify({ version: 1, networks: { [desk]: {} } }, null, 2) + "\n",
     "index.html": orgPage(name, desk, blurb),
-    "site-actions.js": siteActions(coreSource),
+    "site-actions.js": siteActions(coreSource, origin),
+    "site.js": DESK_SITE_JS,
+    "rules-view.js": RULES_VIEW_JS,
+    "bridge/action-bridge.html": BRIDGE_HTML,
+    "bridge/agent-manifest.json": JSON.stringify({ networks: [{ name: desk }], actions: { version: 1, module: "./bridge-actions.js" } }, null, 2) + "\n",
+    "bridge/bridge-actions.js": 'export { registerActions } from "../site-actions.js";\n',
   };
-  if (coreSource) files["afterloss-core.js"] = coreSource;
+  if (coreSource) files["gentle-notice-core.js"] = coreSource;
   return files;
 }
 
-function siteActions(coreSource) {
-  const corePath = coreSource ? "./afterloss-core.js" : "../../lib/afterloss-core.js";
-  return `// Organisation desk site actions: grounded in this desk's published
-// rules.json. The checklist is deterministic; no model decides documents.
+const BRIDGE_HTML = `<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex"><title>Action bridge</title>
+<script type="module" src="../runtime/action-bridge.js"></script>
+</head><body></body></html>
+`;
+
+const DESK_SITE_JS = `// Mounts this desk's assistant (reference open-agentic-web runtime, Apache-2.0).
+async function start() {
+  const status = document.querySelector("#assistant-status");
+  const siteBase = new URL("./", import.meta.url).href;
+  try {
+    const { boot } = await import("./runtime/index.js");
+    await boot("#agent-app", {
+      originUrl: siteBase,
+      sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href,
+    });
+    if (status) status.textContent = "Desk assistant connected.";
+  } catch (error) {
+    if (status) status.textContent = "The desk assistant could not load; the published rules above still apply.";
+    console.error("Desk assistant startup failed", error);
+  }
+}
+if (typeof window !== "undefined") await start();
+`;
+
+const RULES_VIEW_JS = `const r = await fetch("./rules.json").then(x => x.json());
+document.getElementById("rules").innerHTML =
+  "<div class=\"card\"><strong>Official channel</strong><br>" + r.officialChannel + "</div>" +
+  "<div class=\"card\"><strong>Documents commonly asked for</strong><ul>" +
+  r.documents.map(d => "<li>" + d.label + "</li>").join("") + "</ul></div>" +
+  "<div class=\"card\"><strong>Steps</strong><ol>" +
+  r.steps.map(s => "<li>" + s.label + "</li>").join("") + "</ol></div>";
+`;
+
+function siteActions(coreSource, callerOrigin) {
+  const corePath = coreSource ? "./gentle-notice-core.js" : "../../lib/gentle-notice-core.js";
+  return `// Organisation desk actions for the reference agent runtime. Grounded in
+// this desk's published rules.json; the checklist is deterministic code.
 import { extractSituation, buildChecklist } from "${corePath}";
 
-let rulesPromise = null;
-const rules = () => (rulesPromise ??= fetch("./rules.json").then((r) => r.json()));
+// Exact origins allowed to call these reads through the bridge: the
+// coordinator origin given to the kit, plus loopback for development.
+const CALLERS = [${JSON.stringify(callerOrigin)}, "http://localhost:8080", "http://127.0.0.1:8080"];
 
-export const actions = {
-  async website_get_bereavement_rules(args) {
+let rulesPromise = null;
+const rules = () => (rulesPromise ??= fetch(new URL("./rules.json", import.meta.url))
+  .then((r) => { if (!r.ok) throw new Error("rules fetch " + r.status); return r.json(); }));
+
+class DeskActions {
+  static registerActions(actions) {
+    actions.register({
+      name: "get_bereavement_rules",
+      description: "Build this organisation's deterministic bereavement checklist for a category-only situation. Never send names or document/account numbers.",
+      effect: "read", availability: "shared", callerOrigins: CALLERS,
+      inputSchema: { type: "object", additionalProperties: false, properties: {
+        relationship: { type: "string" },
+        categories: { type: "array", items: { type: "string" } },
+        country: { type: "string" },
+        has_will: { type: "string", enum: ["yes", "no", "unknown"] },
+        has_death_certificate: { type: "string", enum: ["yes", "no", "unknown"] },
+        timeframe: { type: "string" },
+        description: { type: "string" },
+      } },
+      execute: DeskActions.getRules,
+    });
+    actions.register({
+      name: "get_org_state",
+      description: "Read this organisation's name, category, official channel and demo status.",
+      effect: "read", availability: "shared", callerOrigins: CALLERS,
+      inputSchema: { type: "object", properties: {}, additionalProperties: false },
+      execute: DeskActions.getOrgState,
+    });
+  }
+  static async getRules(args = {}) {
     const published = await rules();
     const situation = extractSituation({
-      relationship: args.relationship,
-      categories: args.categories,
-      country: args.country,
-      hasWill: args.has_will,
+      relationship: args.relationship, categories: args.categories,
+      country: args.country, hasWill: args.has_will,
       hasDeathCertificate: args.has_death_certificate,
-      timeframe: args.timeframe,
-      notes: args.description ?? args.request ?? "",
+      timeframe: args.timeframe, notes: args.description ?? "",
     });
-    return {
-      status: "succeeded",
-      organisation: published.organisation,
-      demo: Boolean(published.demo),
-      situation,
-      checklist: buildChecklist(situation, published),
-    };
-  },
-  async website_get_org_state() {
+    return { ok: true, organisation: published.organisation,
+      demo: Boolean(published.demo), situation,
+      checklist: buildChecklist(situation, published) };
+  }
+  static async getOrgState() {
     const published = await rules();
-    return {
-      status: "succeeded",
-      organisation: published.organisation,
-      category: published.category,
-      officialChannel: published.officialChannel,
-      demo: Boolean(published.demo),
-    };
-  },
-};
+    return { ok: true, organisation: published.organisation,
+      category: published.category, officialChannel: published.officialChannel,
+      demo: Boolean(published.demo) };
+  }
+}
+export const registerActions = DeskActions.registerActions;
 `;
 }
 
@@ -210,14 +267,15 @@ function orgPage(name, desk, blurb) {
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(name)} — AfterLoss Mesh desk</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https:; worker-src 'self' blob:; base-uri 'self'; form-action 'self'">
+<title>${esc(name)} — GentleNotice Mesh desk</title>
 <link rel="agent-manifest" href="./agent-manifest.json">
 <style>body{font-family:Georgia,serif;margin:0;background:#f6f3ec;color:#22281f}
 main{max-width:720px;margin:0 auto;padding:2rem 1.25rem 3rem}h1{font-size:1.8rem}
 .tag{color:#3f4a3c;font-weight:bold;letter-spacing:.08em;text-transform:uppercase;font-size:.75rem}
 .card{background:#fff;border:1px solid #ddd6c4;border-radius:10px;padding:1rem 1.25rem;margin:.75rem 0}
 small{color:#5c665a}code{background:#eee8d8;padding:.1rem .35rem;border-radius:4px}</style></head>
-<body><main><p class="tag">AfterLoss Mesh organisation desk</p>
+<body><main><p class="tag">GentleNotice Mesh organisation desk</p>
 <h1>${esc(name)}</h1><p>${esc(blurb)}</p>
 <p>This desk publishes an agent network (<code>${esc(desk)}</code>) so a family's
 assistant can ask, with the family's consent and categories only, what this organisation
@@ -226,23 +284,24 @@ verified through the official channel. Not legal advice.</p>
 <p>Manifest: <a href="./agent-manifest.json">agent-manifest.json</a> ·
 Network: <a href="./${esc(desk)}.network.json">${esc(desk)}.network.json</a> ·
 Rules: <a href="./rules.json">rules.json</a></p>
-<div id="rules"><p><small>Loading published rules…</small></p></div></main>
-<script type="module">
-const r = await fetch("./rules.json").then(x => x.json());
-document.getElementById("rules").innerHTML =
-  \`<div class="card"><strong>Official channel</strong><br>\${r.officialChannel}</div>\` +
-  \`<div class="card"><strong>Documents commonly asked for</strong><ul>\` +
-  r.documents.map(d => \`<li>\${d.label}</li>\`).join("") + \`</ul></div>\` +
-  \`<div class="card"><strong>Steps</strong><ol>\` +
-  r.steps.map(s => \`<li>\${s.label}</li>\`).join("") + \`</ol></div>\`;
-</script></body></html>
+<div id="rules"><p><small>Loading published rules…</small></p></div>
+<section id="assistant" aria-labelledby="assistant-heading">
+<h2 id="assistant-heading">Ask this desk</h2>
+<p>Your messages go to the LLM provider you choose below. Categories only — never names or document numbers.</p>
+<p id="assistant-status" role="status">Connecting the desk assistant…</p>
+<div id="agent-app"><div data-ns-slot="header"></div>
+<div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
+<div data-ns-slot="settings"></div></div>
+</section></main>
+<script type="module" src="./site.js"></script>
+<script type="module" src="./rules-view.js"></script></body></html>
 `;
 }
 
 async function main(argv) {
   const [inputPath, outDir, ...rest] = argv;
   if (!inputPath || !outDir) {
-    console.error("Usage: node tools/org-kit.mjs <org.json> <out-dir> [--origin https://…] [--core path/to/afterloss-core.js]");
+    console.error("Usage: node tools/org-kit.mjs <org.json> <out-dir> [--origin https://…] [--core path/to/gentle-notice-core.js]");
     process.exit(2);
   }
   const opts = {};
@@ -252,13 +311,14 @@ async function main(argv) {
   }
   const org = JSON.parse(await readFile(inputPath, "utf8"));
   const files = generateOrgSite(org, opts);
-  await mkdir(outDir, { recursive: true });
+  await mkdir(path.join(outDir, "bridge"), { recursive: true });
   for (const [name, content] of Object.entries(files)) {
     await writeFile(path.join(outDir, name), content);
     console.log(`wrote ${path.join(outDir, name)}`);
   }
-  console.log("Publish this folder on any static HTTPS host with CORS " +
-    "(Access-Control-Allow-Origin: *) and it can join the mesh as a peer.");
+  console.log("Copy the reference runtime (docs/runtime/, Apache-2.0) into this " +
+    "folder as runtime/, publish on any static HTTPS host with CORS " +
+    "(Access-Control-Allow-Origin: *), and it can join the mesh as a peer.");
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {

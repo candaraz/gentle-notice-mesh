@@ -22,9 +22,7 @@
     "mock": false,
     "byok_router": "https://api.otari.ai/api/v1"
   },
-  "allowed_peers": [
-    "https://candaraz.github.io"
-  ],
+  "allowed_peers": [],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
@@ -34,7 +32,7 @@
     "primary": "#3f4a3c"
   },
   "linking": {
-    "protocol": "afterloss-link/v1",
+    "protocol": "nsdeploy-link/v1",
     "exports": [
       {
         "network": "utility_desk",
@@ -65,21 +63,13 @@
       "get_bereavement_rules",
       "get_org_state"
     ],
-    "effects": {
-      "get_bereavement_rules": "read",
-      "get_org_state": "read"
-    },
-    "catalog": [
-      {
-        "name": "get_bereavement_rules",
-        "effect": "read",
-        "description": "Build this organisation's deterministic bereavement checklist for a category-only situation."
-      },
-      {
-        "name": "get_org_state",
-        "effect": "read",
-        "description": "Read organisation name, category and official channel."
-      }
-    ]
+    "bridge": "./bridge/action-bridge.html"
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "utility_desk",
+    "front_man": "utility_desk_agent",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
   }
 }

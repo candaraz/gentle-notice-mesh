@@ -3,18 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AfterLoss Mesh — tell it once, gently</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https:; frame-src https://cdn.jsdelivr.net https://cdn.statically.io https://rawcdn.githack.com; worker-src 'self' blob:; base-uri 'self'; form-action 'self'">
+
+<title>GentleNotice Mesh — tell it once, gently</title>
 <meta name="description" content="A privacy-preserving bereavement-admin mesh: tell your situation once in categories only, approve each organisation before contact, and get a deterministic checklist per organisation.">
 <link rel="agent-manifest" href="./agent-manifest.json">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 <header class="site-header">
   <div class="wrap">
-    <p class="eyebrow">AfterLoss Mesh · Open Agentic Web prototype</p>
+    <p class="eyebrow">GentleNotice Mesh · Open Agentic Web prototype</p>
     <h1>Tell it once, gently.</h1>
     <p class="lede">After a death, families must repeat the same painful story to the bank,
-    the phone company, the utility and more. AfterLoss Mesh lets you describe the situation
+    the phone company, the utility and more. GentleNotice Mesh lets you describe the situation
     <strong>once, in categories only</strong> — no names, no document or account numbers —
     then asks each organisation's own agent, only with your consent, what it needs.
     Checklists are built by deterministic code from each organisation's published rules.</p>
@@ -96,8 +99,9 @@
   <section class="panel" aria-labelledby="orgs-heading">
     <h2 id="orgs-heading">2 · Organisations</h2>
     <p class="hint">Each organisation publishes its own agent network and bereavement rules.
-    In this demo they are fictional and hosted as peer folders; in production each would
-    live on its own origin (see the organisation kit).</p>
+    In this demo they are fictional and served from three different free CDN origins to prove
+    cross-origin interoperability; in production each would live on the organisation's own
+    origin (see the organisation kit).</p>
     <div id="org-cards" class="org-cards"></div>
   </section>
 
@@ -117,34 +121,26 @@
     </div>
   </section>
 
-  <section class="panel" aria-labelledby="assistant-heading">
+  <section class="panel wide assistant" id="assistant" aria-labelledby="assistant-heading">
     <h2 id="assistant-heading">Assistant (bring your own key)</h2>
-    <p class="hint">Runs the published <code>afterloss_mesh</code> agent network in your browser.
-    Your key is kept in session storage and sent only to the router you choose — never to an
-    organisation. The model explains and coordinates; code decides checklists.</p>
-    <details id="model-settings">
-      <summary>Model settings</summary>
-      <label>Router base URL
-        <input id="router-url" type="url" value="https://api.otari.ai/api/v1">
-      </label>
-      <label>Model
-        <input id="model-name" type="text" value="alibaba/qwen3.8-flash">
-      </label>
-      <label>API key
-        <input id="api-key" type="password" data-agent-check="key"
-               placeholder="Your own key — stays in this tab" autocomplete="off">
-      </label>
-      <div class="row">
-        <button type="button" id="key-save" data-agent-check="key-save">Save settings</button>
-        <button type="button" id="key-clear">Forget key</button>
+    <p class="hint">Runs the published <code>gentle_notice_mesh</code> agent network in your
+    browser with the reference open-agentic-web runtime. Your key is stored by the runtime in
+    this origin's local storage and sent only to the router you choose — never to an
+    organisation. The model explains and coordinates; deterministic code decides checklists.
+    You approve a consent card before any organisation is contacted, and confirm before a
+    packet is prepared.</p>
+    <p class="assistant-note">Your messages and this page's category-only data go to the LLM
+    provider you choose in the settings below. Never share names or document numbers.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays,
+    the assistant could not load. The deterministic demo above still works.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
       </div>
-      <p class="hint" id="settings-status"></p>
-    </details>
-    <div id="chat-log" class="chat-log" aria-live="polite"></div>
-    <label class="chat-label" for="chat-input">Ask the guide</label>
-    <textarea id="chat-input" data-agent-check="input" rows="3"
-      placeholder="Ask the guide, e.g. My spouse died recently; they had a bank account and a phone contract. We have the death certificate. Where do I start?"></textarea>
-    <button type="button" class="primary" id="chat-send" data-agent-check="send">Send</button>
+      <div data-ns-slot="settings"></div>
+    </div>
   </section>
 
   <section class="panel" aria-labelledby="audit-heading">
@@ -157,9 +153,9 @@
 </main>
 
 <footer class="wrap site-footer">
-  <p>AfterLoss Mesh is an open prototype for the Cognizant Open Agentic Web Challenge.
+  <p>GentleNotice Mesh is an open prototype for the Cognizant Open Agentic Web Challenge.
   Agent manifest: <a href="./agent-manifest.json">agent-manifest.json</a> ·
-  Network: <a href="./afterloss_mesh.network.json">afterloss_mesh.network.json</a> ·
+  Network: <a href="./gentle_notice_mesh.network.json">gentle_notice_mesh.network.json</a> ·
   Links: <a href="./links.json">links.json</a></p>
   <p>Demo organisations are fictional. Generic guidance only — not legal advice.</p>
 </footer>
@@ -176,5 +172,6 @@
 </div>
 
 <script type="module" src="./app.js"></script>
+<script type="module" src="./site.js"></script>
 </body>
 </html>

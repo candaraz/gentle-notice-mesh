@@ -1,14 +1,16 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Demo Telco & ISP — Bereavement Desk — AfterLoss Mesh desk</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https:; frame-src https://candaraz.github.io; worker-src 'self' blob:; base-uri 'self'; form-action 'self'">
+
+<title>Demo Telco & ISP — Bereavement Desk — GentleNotice Mesh desk</title>
 <link rel="agent-manifest" href="./agent-manifest.json">
 <style>body{font-family:Georgia,serif;margin:0;background:#f6f3ec;color:#22281f}
 main{max-width:720px;margin:0 auto;padding:2rem 1.25rem 3rem}h1{font-size:1.8rem}
 .tag{color:#3f4a3c;font-weight:bold;letter-spacing:.08em;text-transform:uppercase;font-size:.75rem}
 .card{background:#fff;border:1px solid #ddd6c4;border-radius:10px;padding:1rem 1.25rem;margin:.75rem 0}
 small{color:#5c665a}code{background:#eee8d8;padding:.1rem .35rem;border-radius:4px}</style></head>
-<body><main><p class="tag">AfterLoss Mesh organisation desk · demo</p>
+<body><main><p class="tag">GentleNotice Mesh organisation desk · demo</p>
 <h1>Demo Telco & ISP — Bereavement Desk</h1><p>Fictional demo telecom/ISP provider. Generic bereavement guidance only.</p>
 <p>This fictional desk publishes an agent network (<code>telco_desk</code>) so a family's
 assistant can ask, with the family's consent and categories only, what this organisation
@@ -17,14 +19,21 @@ verified through the official channel. Not legal advice.</p>
 <p>Manifest: <a href="./agent-manifest.json">agent-manifest.json</a> ·
 Network: <a href="./telco_desk.network.json">telco_desk.network.json</a> ·
 Rules: <a href="./rules.json">rules.json</a></p>
-<div id="rules"><p><small>Loading published rules…</small></p></div></main>
-<script type="module">
-const r = await fetch("./rules.json").then(x => x.json());
-document.getElementById("rules").innerHTML =
-  `<div class="card"><strong>Official channel</strong><br>${r.officialChannel}</div>` +
-  `<div class="card"><strong>Documents commonly asked for</strong><ul>` +
-  r.documents.map(d => `<li>${d.label}</li>`).join("") + `</ul></div>` +
-  `<div class="card"><strong>Steps</strong><ol>` +
-  r.steps.map(s => `<li>${s.label}</li>`).join("") + `</ol>
-  <small>${r.deadlineNote}</small></div>`;
-</script></body></html>
+<div id="rules"><p><small>Loading published rules…</small></p></div>
+<section id="assistant" aria-labelledby="assistant-heading">
+<h2 id="assistant-heading">Ask this desk</h2>
+<p>Your messages go to the LLM provider you choose in the settings below.
+Share categories only — never names or document numbers.</p>
+<p id="assistant-status" role="status">Connecting the desk assistant…</p>
+<div id="agent-app">
+<div data-ns-slot="header"></div>
+<div class="assistant-panels">
+<div data-ns-slot="chat"></div>
+<div data-ns-slot="agents"></div>
+</div>
+<div data-ns-slot="settings"></div>
+</div>
+</section>
+<script type="module" src="./site.js"></script>
+</main>
+<script type="module" src="./rules-view.js"></script></body></html>

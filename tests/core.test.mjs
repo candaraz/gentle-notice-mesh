@@ -4,7 +4,7 @@ import {
   stripPII, detectAdversarial, extractSituation, buildChecklist,
   buildConsentPayload, buildPreparationPacket, sha256Hex,
   appendReceipt, verifyChain,
-} from "../docs/lib/afterloss-core.js";
+} from "../docs/lib/gentle-notice-core.js";
 
 const bankRules = {
   organisation: "Demo Bank — Bereavement Desk",

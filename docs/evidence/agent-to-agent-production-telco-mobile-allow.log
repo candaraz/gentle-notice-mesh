@@ -1,46 +1,46 @@
 === Agent-to-agent proof (allow, desk=telco, viewport=mobile 390x844) — SCRIPTED LOCAL MODEL (test double, NOT a real model; real-model check not run), real runtime, real cross-origin desks ===
 coordinator: https://candaraz.github.io/gentle-notice-mesh/ (PUBLIC deployment; desks on Cloudflare Pages origins)
 [net] 200 https://candaraz.github.io/gentle-notice-mesh/
-[net] 200 https://candaraz.github.io/gentle-notice-mesh/styles.css
 [net] 200 https://candaraz.github.io/gentle-notice-mesh/app.js
-[net] 200 https://candaraz.github.io/gentle-notice-mesh/site.js
-[net] 200 https://candaraz.github.io/gentle-notice-mesh/lib/gentle-notice-core.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/styles.css
 [net] 200 https://candaraz.github.io/gentle-notice-mesh/state.js
-[scripted-model #1] agent=other tools=[] toolResults=0
-[net] 200 https://candaraz.github.io/gentle-notice-mesh/links.json
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/lib/gentle-notice-core.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/site.js
 [net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/index.js
-[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/engine.js
-[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/hocon.js
-[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/openrouter-connect.js
-[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/otari-connect.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/links.json
 [net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/trace.js
 [net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/kernel.js
-[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/actions.js
-[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/byok.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/engine.js
 [net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/ui.js
-[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/remote.js
-[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/llm.js
-[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/runner.js
-[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/sandbox.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/actions.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/openrouter-connect.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/hocon.js
 [net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/model.js
-[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/cruse.js
-[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/mcp.js
-[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/execution-stream.js
-[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/turn-control.js
-[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/web-crypto.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/byok.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/otari-connect.js
 [net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/generated/graph.gen.mjs
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/llm.js
 [net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/generated/validation.gen.mjs
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/remote.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/sandbox.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/runner.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/execution-stream.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/mcp.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/cruse.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/turn-control.js
 [net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/cruse-render.js
-[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/turn-status.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/action-transport.js
 [net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/in-use-line.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/web-crypto.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/turn-status.js
 [net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/enter-key.js
 [net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/trusted-types.js
-[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/action-transport.js
 [net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/provider-error.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/form-actions.js
 [net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/provider-http-error.js
 [net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/discovered-actions.js
-[net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/form-actions.js
 [net] 200 https://candaraz.github.io/gentle-notice-mesh/agent-manifest.json
+[scripted-model #1] agent=other tools=[] toolResults=0
 [net] 200 http://127.0.0.1:8792/agent-manifest.json
 [net] 200 https://candaraz.github.io/gentle-notice-mesh/gentle_notice_mesh.network.json
 [net] 200 https://candaraz.github.io/gentle-notice-mesh/links.json
@@ -49,7 +49,6 @@ coordinator: https://candaraz.github.io/gentle-notice-mesh/ (PUBLIC deployment; 
 [net] 204 http://127.0.0.1:8792/v1/models
 [net] 200 http://127.0.0.1:8792/v1/models
 [net] 200 https://candaraz.github.io/gentle-notice-mesh/
-[scripted-model #2] agent=other tools=[] toolResults=0
 [net] 200 https://candaraz.github.io/gentle-notice-mesh/styles.css
 [net] 200 https://candaraz.github.io/gentle-notice-mesh/app.js
 [net] 200 https://candaraz.github.io/gentle-notice-mesh/site.js
@@ -69,6 +68,7 @@ coordinator: https://candaraz.github.io/gentle-notice-mesh/ (PUBLIC deployment; 
 [net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/sandbox.js
 [net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/remote.js
 [net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/runner.js
+[scripted-model #2] agent=other tools=[] toolResults=0
 [net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/mcp.js
 [net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/model.js
 [net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/cruse.js
@@ -85,15 +85,15 @@ coordinator: https://candaraz.github.io/gentle-notice-mesh/ (PUBLIC deployment; 
 [net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/generated/validation.gen.mjs
 [net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/provider-error.js
 [net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/provider-http-error.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/links.json
 [net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/form-actions.js
 [net] 200 https://candaraz.github.io/gentle-notice-mesh/runtime/discovered-actions.js
-[net] 200 https://candaraz.github.io/gentle-notice-mesh/links.json
 [net] 200 https://candaraz.github.io/gentle-notice-mesh/agent-manifest.json
 [net] 200 http://127.0.0.1:8792/agent-manifest.json
 [net] 200 https://candaraz.github.io/gentle-notice-mesh/gentle_notice_mesh.network.json
-[net] 200 https://candaraz.github.io/gentle-notice-mesh/favicon.svg
 [net] 200 https://candaraz.github.io/gentle-notice-mesh/links.json
 [net] 200 https://candaraz.github.io/gentle-notice-mesh/site-actions.js
+[net] 200 https://candaraz.github.io/gentle-notice-mesh/favicon.svg
 [ui] sending category-only request to front guide
 [net] 204 http://127.0.0.1:8792/v1/models
 [net] 200 http://127.0.0.1:8792/v1/models
@@ -101,7 +101,8 @@ coordinator: https://candaraz.github.io/gentle-notice-mesh/ (PUBLIC deployment; 
 [scripted-model] front guide delegates to partner tool: peers_telco_telco_desk
 [net] 204 http://127.0.0.1:8792/v1/chat/completions
 [net] 200 http://127.0.0.1:8792/v1/chat/completions
-[ui] consent card shown: 🔗 Contact Demo Telco & ISP bereavement desk on your behalf? | gentle-notice-telco.pages.dev · est. ~210 tokens | “relationship: spouse; categories: telco; country: Indonesia; death certificate: yes; will: no; timeframe: within-a-month” | Allow | Always allow | Decline
+[ui] consent card shown: 🔗 Contact Demo Telco & ISP bereavement desk on your behalf? | gentle-notice-telco.pages.dev · est. ~206 tokens | “relationship: spouse; categories: telco; country: Indonesia; death certificate: yes; timeframe: within-a-month” | Allow | Always allow | Decline
+[proof] field relevance: telco desk receives only relevant fields (will status withheld)
 [proof] consent card shows the complete payload (all category fields + destination origin)
 [proof] peer-origin requests BEFORE consent decision: 0
 [ui] clicked Allow
@@ -129,11 +130,11 @@ coordinator: https://candaraz.github.io/gentle-notice-mesh/ (PUBLIC deployment; 
 [proof]   https://gentle-notice-telco.pages.dev/peers/telco/bridge/action-bridge.html
 [proof]   https://gentle-notice-telco.pages.dev/peers/telco/bridge/action-bridge
 [ui] chat transcript (tail):
-kinds of accounts they had, and whether you have the death certificate or a will. Never share names or document or account numbers here. I ask each organisation's own desk only after you approve a consent card, and deterministic code builds the checklist. The demo organisations are fictional; this is preparation help, not legal advice.
+ip, which kinds of accounts they had, and whether you have the death certificate or a will. Never share names or document or account numbers here. I ask each organisation's own desk only after you approve a consent card, and deterministic code builds the checklist. The demo organisations are fictional; this is preparation help, not legal advice.
 I am the spouse. My partner had telco accounts in Indonesia. We have the death certificate and no will. Please ask the Demo Telco & ISP desk what it needs.
 🔗 Contact Demo Telco & ISP bereavement desk on your behalf?
-gentle-notice-telco.pages.dev · est. ~210 tokens
-“relationship: spouse; categories: telco; country: Indonesia; death certificate: yes; will: no; timeframe: within-a-month”
+gentle-notice-telco.pages.dev · est. ~206 tokens
+“relationship: spouse; categories: telco; country: Indonesia; death certificate: yes; timeframe: within-a-month”
 ✓ Allowed
 
 Here is what the Demo Telco & ISP desk returned for your category-only situation.

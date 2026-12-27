@@ -1,0 +1,27 @@
+=== DENY scenario (expect zero peer requests) ===
+assistant status: Connecting the assistant… If this message stays,
+    the assistant could not load. The deterministic demo above still works.
+consent card 1: Contact Demo Bank — Bereavement Desk? |  This organisation will be contacted at https://cdn.jsdelivr.net. Exactly these category fields will be shared — no names, no document or account numbers: { "re
+consent card 2: Contact Demo Telco & ISP — Bereavement Desk? |  This organisation will be contacted at https://cdn.statically.io. Exactly these category fields will be shared — no names, no document or account numbers: { "r
+consent card 3: Contact Demo Utility — Bereavement Desk? |  This organisation will be contacted at https://raw.githubusercontent.com. Exactly these category fields will be shared — no names, no document or account numbe
+peer requests (0):
+checklists rendered: []
+audit: Hash chain verified · 4 receipt(s).
+DENY PROOF: PASS (0 peer requests)
+=== ALLOW scenario (expect 3 CDN origins + 3 checklists) ===
+assistant status: Connecting the assistant… If this message stays,
+    the assistant could not load. The deterministic demo above still works.
+consent card 1: Contact Demo Bank — Bereavement Desk? |  This organisation will be contacted at https://cdn.jsdelivr.net. Exactly these category fields will be shared — no names, no document or account numbers: { "re
+  response 200 https://cdn.jsdelivr.net/gh/candaraz/gentle-notice-mesh@main/docs/peers/bank/rules.json
+consent card 2: Contact Demo Telco & ISP — Bereavement Desk? |  This organisation will be contacted at https://cdn.statically.io. Exactly these category fields will be shared — no names, no document or account numbers: { "r
+  response 200 https://cdn.statically.io/gh/candaraz/gentle-notice-mesh@main/docs/peers/telco/rules.json
+consent card 3: Contact Demo Utility — Bereavement Desk? |  This organisation will be contacted at https://raw.githubusercontent.com. Exactly these category fields will be shared — no names, no document or account numbe
+  response 200 https://raw.githubusercontent.com/candaraz/gentle-notice-mesh/main/docs/peers/utility/rules.json
+peer requests (3):
+  GET https://cdn.jsdelivr.net/gh/candaraz/gentle-notice-mesh@main/docs/peers/bank/rules.json
+  GET https://cdn.statically.io/gh/candaraz/gentle-notice-mesh@main/docs/peers/telco/rules.json
+  GET https://raw.githubusercontent.com/candaraz/gentle-notice-mesh/main/docs/peers/utility/rules.json
+checklists rendered: ["Demo Bank — Bereavement Desk","Demo Telco & ISP — Bereavement Desk","Demo Utility — Bereavement Desk"]
+audit: Hash chain verified · 7 receipt(s).
+origins contacted: cdn.jsdelivr.net, cdn.statically.io, raw.githubusercontent.com
+ALLOW PROOF: PASS (3 origins, 3 checklists)

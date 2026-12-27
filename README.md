@@ -16,11 +16,22 @@ A preparation packet is made only after human confirmation; identity details
 are entered only on the organisation's own site or at its desk, never through
 the mesh.
 
-> **Honest status:** working vertical-slice prototype. Demo organisations are
+> **Honest status:** live prototype at
+> https://candaraz.github.io/gentle-notice-mesh/ — demo organisations are
 > fictional and clearly labelled; guidance is generic, not legal advice, and
-> nothing is submitted anywhere. The official Open Agentic Web conformance
-> checker has **not** been run yet, so no conformance PASS is claimed. A
-> structural self-check (`tools/validate.mjs`) passes — see Testing.
+> nothing is submitted anywhere. The official conformance checker was run
+> in bubblewrap namespace isolation (no credentials, read-only mounts):
+> `--files-only` against a local copy reports **"The files meet the Stage 1
+> criteria"** (all file checks PASS; S2 warns only because local is http).
+> The scripted page check could not finish in that sandbox — Chrome is
+> killed by SIGTRAP inside a user namespace on this VM — and the public
+> `--files-only` run cannot reach the internet from the sandbox (VM egress
+> needs an authenticated proxy whose credentials we do not pass in). So
+> **no full conformance PASS is claimed**; the real-model check has not
+> been run. Evidence: `docs/evidence/`. Cross-origin interoperability is
+> proven in a real browser against the live site: deny = zero peer
+> requests; allow = rules fetched from all three CDN origins and three
+> checklists rendered (`docs/evidence/interop-log.txt`).
 
 ## How it works
 
@@ -94,8 +105,8 @@ No server, no database, no identity data.
 ## Run locally
 
 ```sh
-cd docs && python3 -m http.server 8080
-# open http://localhost:8080/
+node tools/serve.mjs 8080 docs
+# open http://127.0.0.1:8080/
 ```
 
 The deterministic demo works immediately (it fetches desk rules from the
@@ -116,10 +127,11 @@ deterministic conditional checklists with dependency ordering and
 death-certificate blocking, exact consent payloads, packet contents,
 SHA-256 test vectors, hash-chain tamper detection, structural validation of
 the main site and all three peers, and org-kit generation. The validator is
-our own structural self-check written from the spec text — it is **not** the
-official conformance checker, which still needs to be run against a public
-deployment (including its page check and real-model request) before any
-conformance claim.
+our own structural self-check written from the spec text. The official
+checker results and their limits are in the status note above and
+`docs/evidence/`; a full PASS still needs its page check (scripted and
+real-model) against the public deployment from a network that can reach
+it.
 
 ## Privacy and safety, briefly
 

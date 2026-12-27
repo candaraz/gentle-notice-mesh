@@ -79,3 +79,29 @@ node tools/org-kit.mjs examples/org.example.json /tmp/insurance-desk --core docs
   served from jsDelivr / Statically / githack origins; allowed_peers lists
   those three origins; peer_policy closed.
 - Secret scan (tree + git history) clean before first push.
+
+## Deployment + checker (27 Dec 2026)
+
+- Repo: https://github.com/candaraz/gentle-notice-mesh (public, main)
+- Demo: https://candaraz.github.io/gentle-notice-mesh/ (GitHub Pages, docs/)
+- Desk origins: bank jsDelivr, telco Statically, utility
+  raw.githubusercontent — all ACAO:* verified with Origin header.
+- CDNs serve HTML as text/plain, so desk action bridges cannot run from
+  CDN origins; desk manifests omit `actions.bridge` (bridge files remain
+  for real hosting), desk agents embed published rules, and the
+  coordinator records deterministic checklists via consent-gated
+  `website_fetch_checklist`. A real multi-origin host with HTML (e.g.
+  connecting Vercel) is Han's manual step if wanted.
+- Interop proof (real Chrome, live site): deny = 0 peer requests;
+  allow = 3 CDN rules fetches 200 + 3 checklists + verified audit chain.
+  `docs/evidence/interop-log.txt`, `interop-allow.png`.
+- Official checker in bubblewrap (user/pid/uts/ipc namespaces, read-only
+  binds, tmpfs HOME/TMP, env -i, no credentials): isolation proof in
+  `docs/evidence/checker-isolation-proof.txt`. Files-only local: files
+  meet Stage 1 criteria. Files-only public: S1 FAIL (sandbox cannot reach
+  internet; VM egress proxy credentials not passed in). Scripted-only
+  local: page check stopped, Chrome SIGTRAP in user namespace on this VM.
+  Real-model check NOT run (needs Han's separate approval).
+- Next: page-check from a reachable network / Han connecting a free host
+  for desks; screenshots; video storyboard; Devpost draft polish.
+  No final submission without Han.

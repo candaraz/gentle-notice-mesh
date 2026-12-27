@@ -1,0 +1,58 @@
+{
+  "organisation": "Demo Telco & ISP \u2014 Bereavement Desk",
+  "category": "telco",
+  "demo": true,
+  "officialChannel": "Provider's official support line or service centre (demo).",
+  "deadlineNote": "Bills may keep accruing until the provider is notified; ask about backdating in this demo guidance.",
+  "documents": [
+    {
+      "id": "death-certificate",
+      "label": "Death certificate (copy)",
+      "requiredWhen": "always"
+    },
+    {
+      "id": "your-id",
+      "label": "Your own identity document",
+      "requiredWhen": "always"
+    },
+    {
+      "id": "family-card",
+      "label": "Proof of family relationship",
+      "requiredWhen": "if_not_spouse"
+    }
+  ],
+  "steps": [
+    {
+      "id": "notify-telco",
+      "label": "Notify the provider and ask to stop new charges",
+      "channel": "Official support line",
+      "deadlineDays": 30,
+      "dependsOn": [
+        "death-certificate"
+      ]
+    },
+    {
+      "id": "decide-lines",
+      "label": "Decide per line: close, or transfer to a family member",
+      "dependsOn": [
+        "notify-telco"
+      ]
+    },
+    {
+      "id": "final-bill",
+      "label": "Ask for the final bill and any refund of prepaid credit",
+      "dependsOn": [
+        "decide-lines"
+      ],
+      "deadlineDays": 60
+    },
+    {
+      "id": "keep-number",
+      "label": "If the number matters to the family, ask about keeping it before closure",
+      "dependsOn": [
+        "notify-telco"
+      ]
+    }
+  ],
+  "note": "Fictional demo rules. Generic, reasonable bereavement guidance; not any real organisation's policy and not legal advice. A real organisation publishes its own rules.json from its own origin with the organisation kit."
+}

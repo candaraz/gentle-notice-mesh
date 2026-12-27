@@ -1,0 +1,8 @@
+{
+  "name": "AfterLoss Mesh",
+  "manifest": "./agent-manifest.json",
+  "networks": [
+    "afterloss_mesh"
+  ],
+  "note": "Discovery metadata only; the manifest is the source of truth."
+}

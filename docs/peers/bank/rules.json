@@ -1,0 +1,70 @@
+{
+  "organisation": "Demo Bank \u2014 Bereavement Desk",
+  "category": "bank",
+  "demo": true,
+  "officialChannel": "Branch visit or the bank's official bereavement phone line (demo).",
+  "deadlineNote": "No fixed deadline in this demo guidance; earlier notification helps prevent fees and fraud.",
+  "documents": [
+    {
+      "id": "death-certificate",
+      "label": "Death certificate (certified copy)",
+      "requiredWhen": "always",
+      "note": "Usually the first document every organisation asks for."
+    },
+    {
+      "id": "your-id",
+      "label": "Your own identity document",
+      "requiredWhen": "always"
+    },
+    {
+      "id": "will",
+      "label": "The will, if there is one",
+      "requiredWhen": "if_has_will"
+    },
+    {
+      "id": "heir-statement",
+      "label": "Statement of heirs / family card equivalent",
+      "requiredWhen": "if_no_will",
+      "note": "When there is no will, banks commonly ask who the heirs are."
+    },
+    {
+      "id": "marriage-certificate",
+      "label": "Marriage certificate",
+      "requiredWhen": "if_spouse"
+    }
+  ],
+  "steps": [
+    {
+      "id": "notify-bank",
+      "label": "Notify the bank of the death and ask for accounts to be protected",
+      "channel": "Official bereavement line or branch",
+      "deadlineDays": 14,
+      "dependsOn": [
+        "death-certificate"
+      ]
+    },
+    {
+      "id": "stop-payments",
+      "label": "Ask which standing payments continue and which stop",
+      "dependsOn": [
+        "notify-bank"
+      ]
+    },
+    {
+      "id": "estate-access",
+      "label": "Ask how the estate/heirs access remaining funds and what proof is needed",
+      "dependsOn": [
+        "notify-bank"
+      ],
+      "deadlineDays": 60
+    },
+    {
+      "id": "close-accounts",
+      "label": "Close or transfer accounts once the estate process allows",
+      "dependsOn": [
+        "estate-access"
+      ]
+    }
+  ],
+  "note": "Fictional demo rules. Generic, reasonable bereavement guidance; not any real organisation's policy and not legal advice. A real organisation publishes its own rules.json from its own origin with the organisation kit."
+}

@@ -1,0 +1,11 @@
+# Secrets — never commit keys
+.env
+.env.*
+*.env
+credentials*
+*secret*
+*.pem
+*.key
+node_modules/
+out/
+.DS_Store

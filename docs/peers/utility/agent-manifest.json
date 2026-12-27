@@ -1,0 +1,85 @@
+{
+  "brand": "Demo Utility \u2014 Bereavement Desk",
+  "networks": [
+    {
+      "name": "utility_desk",
+      "front_man": "utility_desk_agent",
+      "hocon": "./utility_desk.network.json",
+      "description": "Ask Demo Utility \u2014 Bereavement Desk for its bereavement checklist rules. Fictional demo organisation; generic guidance, not legal advice.",
+      "tags": [
+        "bereavement",
+        "organisation-desk",
+        "demo"
+      ],
+      "sample_queries": [
+        "I am the spouse. We have the death certificate and no will. What do you need from me?",
+        "What is your bereavement process and official channel?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://candaraz.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This desk answers category-only checklist queries; it contacts no peers itself."
+  },
+  "theme": {
+    "primary": "#3f4a3c"
+  },
+  "linking": {
+    "protocol": "afterloss-link/v1",
+    "exports": [
+      {
+        "network": "utility_desk",
+        "front_man": "utility_desk_agent",
+        "aliases": [
+          "utility_desk",
+          "utility_desk_agent"
+        ],
+        "url": "utility_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "get_bereavement_rules",
+      "get_org_state"
+    ],
+    "effects": {
+      "get_bereavement_rules": "read",
+      "get_org_state": "read"
+    },
+    "catalog": [
+      {
+        "name": "get_bereavement_rules",
+        "effect": "read",
+        "description": "Build this organisation's deterministic bereavement checklist for a category-only situation."
+      },
+      {
+        "name": "get_org_state",
+        "effect": "read",
+        "description": "Read organisation name, category and official channel."
+      }
+    ]
+  }
+}

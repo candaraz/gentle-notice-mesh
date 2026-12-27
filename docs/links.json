@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "networks": {
+    "afterloss_mesh": {
+      "bank_desk": "https://candaraz.github.io/afterloss-mesh/peers/bank/bank_desk",
+      "telco_desk": "https://candaraz.github.io/afterloss-mesh/peers/telco/telco_desk",
+      "utility_desk": "https://candaraz.github.io/afterloss-mesh/peers/utility/utility_desk"
+    }
+  }
+}

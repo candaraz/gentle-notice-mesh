@@ -1,0 +1,100 @@
+{
+  "brand": "AfterLoss Mesh",
+  "networks": [
+    {
+      "name": "afterloss_mesh",
+      "front_man": "afterloss_guide",
+      "hocon": "./afterloss_mesh.network.json",
+      "description": "A privacy-preserving bereavement-admin mesh. A family tells their situation once, in categories only; with consent, each organisation's own agent shares its published bereavement rules, deterministic code builds the checklist, and a preparation packet is made only after human confirmation. Not legal advice.",
+      "tags": [
+        "bereavement",
+        "privacy",
+        "consent",
+        "deterministic-checklist"
+      ],
+      "sample_queries": [
+        "My spouse died recently. They had a bank account, a phone contract and electricity in their name. We have the death certificate; I don't know if there is a will. Where do I start?",
+        "Which organisations can you ask, and exactly what would you send them?",
+        "I am the executor. What documents will the bank ask for?",
+        "Prepare a packet for the bank, but ask me first."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://candaraz.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Contacts only the organisation origins in allowed_peers, and only after the visitor approves a consent card showing the origin and the exact category-only payload."
+  },
+  "theme": {
+    "primary": "#3f4a3c"
+  },
+  "linking": {
+    "protocol": "afterloss-link/v1",
+    "exports": [
+      {
+        "network": "afterloss_mesh",
+        "front_man": "afterloss_guide",
+        "aliases": [
+          "afterloss_mesh",
+          "afterloss_guide"
+        ],
+        "url": "afterloss_mesh"
+      }
+    ],
+    "imports": [
+      "bank_desk",
+      "telco_desk",
+      "utility_desk"
+    ],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "public_mcp_facade": false,
+    "note": "Static site. The visitor's key stays in sessionStorage and is sent only to the router they choose. No identity details are collected."
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "build_checklist",
+      "prepare_packet",
+      "get_state"
+    ],
+    "effects": {
+      "build_checklist": "read",
+      "prepare_packet": "irreversible",
+      "get_state": "read"
+    },
+    "catalog": [
+      {
+        "name": "build_checklist",
+        "effect": "read",
+        "description": "Minimise a family's situation to categories only and list organisations that can be asked. Contacts nobody."
+      },
+      {
+        "name": "prepare_packet",
+        "effect": "irreversible",
+        "description": "Prepare a preparation packet for one organisation. The visitor confirms first; nothing is submitted and no identity details are included."
+      },
+      {
+        "name": "get_state",
+        "effect": "read",
+        "description": "Read current page state: organisations, minimised situation, checklists, audit count."
+      }
+    ]
+  }
+}

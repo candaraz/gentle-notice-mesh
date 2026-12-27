@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AfterLoss Mesh — tell it once, gently</title>
+<meta name="description" content="A privacy-preserving bereavement-admin mesh: tell your situation once in categories only, approve each organisation before contact, and get a deterministic checklist per organisation.">
+<link rel="agent-manifest" href="./agent-manifest.json">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <p class="eyebrow">AfterLoss Mesh · Open Agentic Web prototype</p>
+    <h1>Tell it once, gently.</h1>
+    <p class="lede">After a death, families must repeat the same painful story to the bank,
+    the phone company, the utility and more. AfterLoss Mesh lets you describe the situation
+    <strong>once, in categories only</strong> — no names, no document or account numbers —
+    then asks each organisation's own agent, only with your consent, what it needs.
+    Checklists are built by deterministic code from each organisation's published rules.</p>
+    <p class="disclaimer"><strong>Please note:</strong> this is a prototype with fictional demo
+    organisations and generic guidance. It is not legal advice, it does not submit anything,
+    and identity details belong only on each organisation's own site or at its desk.</p>
+  </div>
+</header>
+
+<main class="wrap layout">
+  <section class="panel" aria-labelledby="situation-heading">
+    <h2 id="situation-heading">1 · Your situation, in categories only</h2>
+    <p class="hint">Nothing you type here is sent anywhere until you approve a consent card
+    for a specific organisation — and even then, only these categories are shared.</p>
+    <form id="situation-form">
+      <label>Your relationship to the person who died
+        <select id="relationship">
+          <option value="spouse" selected>Spouse / partner</option>
+          <option value="child">Child</option>
+          <option value="parent">Parent</option>
+          <option value="sibling">Sibling</option>
+          <option value="executor">Executor</option>
+          <option value="other">Other</option>
+        </select>
+      </label>
+      <fieldset>
+        <legend>What did they hold, in their name?</legend>
+        <label class="check"><input type="checkbox" name="category" value="bank" checked> Bank accounts / loans</label>
+        <label class="check"><input type="checkbox" name="category" value="telco" checked> Phone / internet</label>
+        <label class="check"><input type="checkbox" name="category" value="utility" checked> Electricity / water / gas</label>
+        <label class="check"><input type="checkbox" name="category" value="insurance"> Insurance</label>
+        <label class="check"><input type="checkbox" name="category" value="digital"> Email / online accounts</label>
+        <label class="check"><input type="checkbox" name="category" value="pension"> Pension</label>
+        <label class="check"><input type="checkbox" name="category" value="subscriptions"> Subscriptions</label>
+        <label class="check"><input type="checkbox" name="category" value="government"> Government documents</label>
+      </fieldset>
+      <div class="row">
+        <label>Country
+          <input id="country" type="text" value="Indonesia" autocomplete="country-name">
+        </label>
+        <label>When did they die?
+          <select id="timeframe">
+            <option value="within-a-week">Within the last week</option>
+            <option value="within-a-month" selected>Within the last month</option>
+            <option value="one-to-three-months">1–3 months ago</option>
+            <option value="over-three-months">Over 3 months ago</option>
+          </select>
+        </label>
+      </div>
+      <div class="row">
+        <label>Death certificate
+          <select id="has-death-certificate">
+            <option value="yes" selected>We have it</option>
+            <option value="no">Not yet</option>
+            <option value="unknown">Not sure</option>
+          </select>
+        </label>
+        <label>Will
+          <select id="has-will">
+            <option value="yes">There is a will</option>
+            <option value="no">No will</option>
+            <option value="unknown" selected>Not sure yet</option>
+          </select>
+        </label>
+      </div>
+      <label>Anything else? (optional — please no names or numbers; code strips them and notes never leave this page)
+        <textarea id="notes" rows="3">My spouse died recently. They had a bank account, a phone contract and electricity in their name.</textarea>
+      </label>
+      <button type="submit" class="primary" id="demo-run">
+        Ask the organisations — deterministic demo, no model, no key
+      </button>
+      <p class="hint">Demo mode runs the same minimisation and checklist code with no language
+      model at all. It is labelled as such and never pretends to be an agent. For the agent
+      conversation, use the assistant panel with your own key.</p>
+    </form>
+    <div id="situation-preview" class="preview" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="orgs-heading">
+    <h2 id="orgs-heading">2 · Organisations</h2>
+    <p class="hint">Each organisation publishes its own agent network and bereavement rules.
+    In this demo they are fictional and hosted as peer folders; in production each would
+    live on its own origin (see the organisation kit).</p>
+    <div id="org-cards" class="org-cards"></div>
+  </section>
+
+  <section class="panel wide" aria-labelledby="checklists-heading">
+    <h2 id="checklists-heading">3 · Checklists</h2>
+    <div id="checklists" aria-live="polite">
+      <p class="hint">Checklists appear here after you approve contact with an organisation.</p>
+    </div>
+  </section>
+
+  <section class="panel wide" aria-labelledby="packet-heading">
+    <h2 id="packet-heading">4 · Preparation packet</h2>
+    <div id="packet">
+      <p class="hint">After a checklist exists, you can prepare a packet for that organisation.
+      It contains categories and the checklist only — nothing is submitted, and identity
+      details are entered only on the organisation's own site or at its desk.</p>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Assistant (bring your own key)</h2>
+    <p class="hint">Runs the published <code>afterloss_mesh</code> agent network in your browser.
+    Your key is kept in session storage and sent only to the router you choose — never to an
+    organisation. The model explains and coordinates; code decides checklists.</p>
+    <details id="model-settings">
+      <summary>Model settings</summary>
+      <label>Router base URL
+        <input id="router-url" type="url" value="https://api.otari.ai/api/v1">
+      </label>
+      <label>Model
+        <input id="model-name" type="text" value="alibaba/qwen3.8-flash">
+      </label>
+      <label>API key
+        <input id="api-key" type="password" data-agent-check="key"
+               placeholder="Your own key — stays in this tab" autocomplete="off">
+      </label>
+      <div class="row">
+        <button type="button" id="key-save" data-agent-check="key-save">Save settings</button>
+        <button type="button" id="key-clear">Forget key</button>
+      </div>
+      <p class="hint" id="settings-status"></p>
+    </details>
+    <div id="chat-log" class="chat-log" aria-live="polite"></div>
+    <label class="chat-label" for="chat-input">Ask the guide</label>
+    <textarea id="chat-input" data-agent-check="input" rows="3"
+      placeholder="Ask the guide, e.g. My spouse died recently; they had a bank account and a phone contract. We have the death certificate. Where do I start?"></textarea>
+    <button type="button" class="primary" id="chat-send" data-agent-check="send">Send</button>
+  </section>
+
+  <section class="panel" aria-labelledby="audit-heading">
+    <h2 id="audit-heading">Audit trail</h2>
+    <p class="hint">Every minimisation, consent decision and packet is recorded as a
+    hash-chained receipt you can verify. Receipts contain categories only.</p>
+    <ol id="audit-log" class="audit-log"></ol>
+    <p class="hint" id="audit-status">No receipts yet.</p>
+  </section>
+</main>
+
+<footer class="wrap site-footer">
+  <p>AfterLoss Mesh is an open prototype for the Cognizant Open Agentic Web Challenge.
+  Agent manifest: <a href="./agent-manifest.json">agent-manifest.json</a> ·
+  Network: <a href="./afterloss_mesh.network.json">afterloss_mesh.network.json</a> ·
+  Links: <a href="./links.json">links.json</a></p>
+  <p>Demo organisations are fictional. Generic guidance only — not legal advice.</p>
+</footer>
+
+<div id="modal-backdrop" class="modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <h2 id="modal-title"></h2>
+    <div id="modal-body"></div>
+    <div class="modal-actions">
+      <button type="button" id="modal-deny">Deny</button>
+      <button type="button" id="modal-allow" class="primary">Allow contact</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
